@@ -2,3 +2,4 @@ node_modules
 .client
 .ssr
 rive/__pycache__
+.ruby/

@@ -1,0 +1,278 @@
+<p>
+  <img src="https://raw.githubusercontent.com/Ruby570bocadito/errata/HEAD/docs/banner.png" width="100%" alt="Errata. It knows your wrong answer. Finds the bug behind your mistakes, and proves it. Erra, a red cross with arms and legs, stands by an open envelope holding the answer it sealed: 2/16." />
+</p><p>
+  <a href="https://errata-two.vercel.app"><b>Try it on your phone →</b></a>
+   · 
+  <a href="https://youtu.be/lGfQpL4aVEo">Watch the 77-second video</a>
+   · 
+  <a href="https://github.com/Ruby570bocadito/errata#check-it-yourself-in-two-minutes">Check it in two minutes</a>
+   · 
+  <a href="https://github.com/Ruby570bocadito/errata/blob/HEAD/RESULTS.md">Every number, and how it was made</a>
+</p><p>Students rarely fail at random. They repeat one hidden rule, such as adding the tops and the
+bottoms of two fractions, and a red cross tells them <em>that</em> they were wrong, never <em>how</em>.</p>
+<p><strong>Errata finds the rule, and proves it before you answer.</strong> After three or four answers, Erra
+seals a prediction of your next wrong answer in an envelope. You answer, the envelope opens, and
+there it is: your answer, written down before you gave it. Then Erra shows the rule in words and
+as code, and tests you until it can no longer predict you. That is the day the bug is patched.</p>
+<p>No chatbot and no language model: the diagnosis is classical AI (executable models of wrong
+rules, Bayesian inference, a search for small programs), and all of it runs on the phone.</p>
+<p>
+  <img src="https://raw.githubusercontent.com/Ruby570bocadito/errata/HEAD/docs/seal.gif" height="440" alt="The real app. Before the student answers 1/4 + 1/12, Erra says: I know what you'll write next. I've sealed it. The student types 2/16, the envelope opens: Erra sealed 2/16, you wrote 2/16. Your bug: Top-and-bottom adder. Called it!" />
+    
+  <img src="https://raw.githubusercontent.com/Ruby570bocadito/errata/HEAD/docs/3-bug.png" height="440" alt="Your bug: Top-and-bottom adder. You add the tops together and the bottoms together. As code: (a + c) / (b + d)." />
+</p><h2>How it works</h2>
+<ol>
+<li><strong>It watches.</strong> You answer a few questions of one skill. Erra weighs every explanation at
+once: you know it, one of the bugs it knows for that skill, or a bug it has never seen. Each next question
+is the one that best tells them apart.</li>
+<li><strong>It seals.</strong> When one answer is more likely than all the others put together, Erra seals it:
+a SHA-256 fingerprint of the prediction and a 128-bit secret, which you can copy before you
+answer.</li>
+<li><strong>It opens.</strong> Same answer? Erra names your bug, in words and as code, and runs that code on
+your own answers to show it wrote every one of them. A wrong seal shows up too, and Erra names
+no bug it could not predict.</li>
+<li><strong>You patch it.</strong> You tell Erra what the bug does wrong. It tests you again, sealing what your
+bug would write, and after three right answers in a row it can no longer predict you.</li>
+</ol>
+<pre><code>flowchart LR
+    A(["Your answers"]) --&gt; B["Bayesian diagnoser&lt;br/&gt;picks the next question"]
+    B --&gt; S["Seals your next&lt;br/&gt;wrong answer"]
+    S --&gt; O["Same answer?&lt;br/&gt;Your bug, as code"]
+    O --&gt; P(["Re-tests until it&lt;br/&gt;can't predict you"])
+    B -. "no rule fits" .-&gt; F["Searches for&lt;br/&gt;a small formula"]
+    F -.-&gt; S
+</code></pre>
+<ul>
+<li><strong>140 bugs as executable rules,</strong> in 42 micro-skills of maths, science and English for ages 8
+to 18. Each bug is a small program: it runs on any question, shows its working and can be
+compared with your answer (<code>src/packs</code>).</li>
+<li><strong>A Bayesian diagnoser</strong> predicts your next answer and picks the question that best separates
+the remaining suspects (<code>src/engine/diagnoser.ts</code>).</li>
+<li><strong>A search for small programs</strong> for the bugs nobody wrote down: when your answers fit no rule in
+the library, it builds formulas over the numbers of the question and keeps the simplest that
+reproduces all of them. <em>Fool Erra</em> in the app is this: invent a wrong rule and watch it being
+written as code (<code>src/engine/synth.ts</code>).</li>
+<li><strong>A seal you can check without trusting the app,</strong> with a one-line command for Windows, Mac or
+Linux (<code>src/engine/sha256.ts</code>).</li>
+</ul>
+<h2>Check it yourself in two minutes</h2>
+<p>You do not have to trust this page. Open <strong><a href="https://errata-two.vercel.app/#try">https://errata-two.vercel.app/#try</a></strong> on a phone: it
+opens <em>Adding fractions</em> at once, with the same questions every time.</p>
+<ol>
+<li><strong>Get caught.</strong> Answer like a student who adds the tops and the bottoms: 6/8 + 1/2 → 7/10,
+1/4 + 2/6 → 3/10, 4/10 + 1/6 → 5/16. At the fourth question, 1/4 + 1/12, an envelope is sealed.
+Tap its wax seal and copy the fingerprint <strong>before</strong> you answer 2/16.</li>
+<li><strong>Check the seal outside the app.</strong> After you answer, open <em>How do I know Erra didn't cheat?</em>
+It shows the exact text it sealed and a one-line command. Run it: you get the fingerprint you
+copied.</li>
+<li><strong>Look for a server.</strong> Settings shows the requests made to other servers, counted by the
+browser itself. It reads 0, and your browser's Network tab says the same.</li>
+<li><strong>Fool Erra.</strong> Invent a wrong rule of your own, follow it for three answers, and watch it
+being written as code.</li>
+<li><strong>Take the opening bet.</strong> Open the address without <code>#try</code> (<code>#demo</code> gives a clean start): Erra
+bets on your answer to one question before it knows anything about you. From there, the same
+stop is <em>Skip</em> → <em>Secondary</em> → <em>Path</em> → <em>Fractions</em> → <em>Adding fractions</em>.</li>
+</ol>
+<h2>The numbers, and what they are</h2>
+<table>
+<thead>
+<tr>
+<th align="right"></th>
+<th>What was measured</th>
+<th align="center"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right"><strong>83%</strong></td>
+<td>How often Erra had predicted a simulated student's next wrong answer exactly (students with a bug from the library). When it seals, it is right 80% of the time. Counting which rule explains the most answers gets 84%; always betting on the most common bug, 52%.</td>
+<td align="center">simulated</td>
+</tr>
+<tr>
+<td align="right"><strong>60% quiet</strong><br /><strong>65% right</strong></td>
+<td>With a bug that is not in the library: how often Erra holds back, and how often the seals it does make come true. A counter that always bets is right 23% of the time; one that bets only when a rule explains every answer is right 75% of the time, but catches only a third of the known bugs.</td>
+<td align="center">simulated</td>
+</tr>
+<tr>
+<td align="right"><strong>0 in 25,200</strong></td>
+<td>Visits by simulated students with no bug in which Errata named one.</td>
+<td align="center">simulated</td>
+</tr>
+<tr>
+<td align="right"><strong>42 of 42</strong></td>
+<td>Skills whose answers agree, on 1,000 draws each (14,504 different exercises, every one in the smallest skills), with a second answer key written by a separate AI agent (same model) that never saw ours.</td>
+<td align="center">measured</td>
+</tr>
+<tr>
+<td align="right"><strong>392 of 392</strong></td>
+<td>Whole visits played in a real Chrome on the published site and checked step by step against the engine: all 140 bugs, a right-answers visit and a skipped visit per skill in Spanish, and the first bug of each skill in English, French, Portuguese and Arabic.</td>
+<td align="center">measured</td>
+</tr>
+</tbody></table>
+<p><strong>The honest part:</strong> on bugs in the library, the Bayesian engine predicts no better than plain
+counting (83.3% against 83.7%). What predicts is the library of 140 rules. What the engine adds is
+choosing the questions and deciding when to speak, with one setting that holds up for known and
+unknown bugs alike. Commands, seeds, commits and saved files for every figure:
+<a href="https://github.com/Ruby570bocadito/errata/blob/HEAD/RESULTS.md">RESULTS.md</a>.</p>
+<h2>For a whole class, with no names in the codes</h2>
+<p>A teacher opens <code>#profe</code> (or <em>Prepare a class check</em> in Settings), picks one to three stops and
+shares a link or a QR. Each student plays on their own phone and ends with a short code, such as
+<code>93WX-1T88-DRM</code>, that holds the results and nothing else: which skill, what Erra concluded, how
+many predictions it sealed and whether one came true, and whether the student recognised the
+rule. No name, no answers, no device. The student sends it only if they want, by whatever the
+class already uses.</p>
+<p>The teacher pastes the codes, or the whole class chat, and sees the class: which bugs, how many
+students, what to explain again, and how many of Erra's sealed predictions came true in that
+room. The app stores and sends nothing: the check travels after the <code>#</code> of the link, which
+browsers never send to a server. Codes carry a checksum, and a check number keeps last week's
+codes apart.</p>
+<h2>Made for a student having a bad day</h2>
+<ul>
+<li><strong>The mistake belongs to the bug, not to you.</strong> A bug has a name and a face, and bugs get
+patched. Nothing in the app says you are bad at maths.</li>
+<li><strong>No streaks, lives, rankings, timers or notifications.</strong> Nothing punishes a day off. Late at
+night Erra is asleep and does not ask you to study.</li>
+<li><strong>One slip is called a slip.</strong> Errata only names a bug it has predicted in advance.</li>
+<li><strong>For different readers.</strong> Calm mode, three text sizes, the system's reduced-motion setting, a
+comfortable-reading mode, a listen button that uses only voices on the device, and labels for
+screen readers.</li>
+<li><strong>Five languages.</strong> English and Spanish, plus French, Portuguese and Arabic in beta (machine
+translations nobody has reviewed yet). Arabic reads right to left, with the maths kept in its
+own order.</li>
+</ul>
+<h2>Privacy and security</h2>
+<p>Errata has no backend, no accounts and no analytics. That is enforced and shown, not just said:</p>
+<ul>
+<li><strong>The browser blocks every other server.</strong> The site is served with a Content-Security-Policy
+whose <code>default-src</code> is <code>'none'</code> and whose <code>connect-src</code> is <code>'self'</code> (<code>vercel.json</code>). No inline
+script, no third-party code, no CDN: the font is in the repository.</li>
+<li><strong>A counter in Settings</strong> shows the requests made to other servers since the app was opened, as
+counted by the browser's own Resource Timing list. It reads 0.</li>
+<li><strong>The seal can be checked outside the app.</strong> What is sealed is <code>secret|question|predicted answer</code>, where the secret is 128 random bits, so nobody who sees only the fingerprint can open
+the envelope early by trying every possible answer. Afterwards a one-line command for PowerShell, <code>shasum</code> or <code>sha256sum</code>
+gives the fingerprint you copied. Tests run those commands in real shells.</li>
+<li><strong>It works with no connection</strong> once opened. Progress stays on the device. The answers of a
+visit in progress live only in the open tab (<code>sessionStorage</code>) and are deleted when the visit
+ends or the tab is closed.</li>
+<li><strong>Every push</strong> runs types, tests, a search for keys and tokens, <code>npm audit</code>, the build and a
+size budget: first visit 194 KB compressed in English (the app then keeps about 40 KB more for
+offline use), at most 230 KB in any language, budget 240 KB (<code>.github/workflows/ci.yml</code>).</li>
+</ul>
+<details>
+<summary><b>Threat model</b></summary><ul>
+<li><strong>What there is to protect:</strong> which mistakes a child makes. It never leaves the device, so
+there is no database to breach and nothing to subpoena.</li>
+<li><strong>Input:</strong> what the student types or pastes. It is parsed as a number, a word or a list of
+topic names; it is never run, never put into the page as HTML and never sent.</li>
+<li><strong>A cheating app:</strong> the reason for the seal. The prediction is committed with SHA-256 over a
+128-bit secret from the browser's cryptographic source before the answer, and can be checked
+with tools the app does not control. The green "fingerprint matches" line inside the app is the
+app checking itself: the proof is the fingerprint you copied beforehand.</li>
+<li><strong>Injected code:</strong> the policy allows scripts only from the site itself, with no inline script
+and no third-party code. The policy is set by the host (<code>vercel.json</code>), so the single-file
+build and the development server do not have it.</li>
+<li><strong>Stored data:</strong> what the app reads back from the device is checked field by field, and an
+error while drawing a screen leads to a rescue screen, not a blank page.</li>
+<li><strong>The build:</strong> dependencies are locked and audited by the CI workflow. Three ship to the
+browser: React, React DOM and <code>qrcode-generator</code> (only on the teacher's screen, to draw the QR
+inside the page). The app's own code calls no other server.</li>
+<li><strong>Class codes:</strong> made on the student's phone, sent only by the student, and holding only results
+(skill, outcome, bug, number of sealed predictions, whether the rule was recognised), the check's
+number and a random 16-bit tag. They are pseudonymous, not anonymous: anyone who sees a code
+learns those results, and in a class chat it arrives under the sender's name, which the app
+tells the student before they send it. And they can be forged: the checksum catches typing
+mistakes, not cheating. Without a server nothing can sign them; it is the price of collecting
+nothing, and the check is a teaching aid, not an exam.</li>
+<li><strong>Not protected:</strong> a shared or unlocked phone (anyone holding it can read the progress), a
+hostile browser extension, and a student who looks up the answer. Someone with the browser's
+developer tools on that phone can also read a prediction before answering: it is in the page's
+memory, and its secret stays in the tab until the answer so that a reload shows the same
+fingerprint. The seal protects the student from the app, not the app from the student, and it
+proves when the prediction was made, not that it was clever.</li>
+</ul>
+</details><h2>Limits</h2>
+<ul>
+<li><strong>The students in the figures are simulated,</strong> and they follow rules from our own library, so
+those figures are an upper bound.</li>
+<li><strong>On bugs in the library, the Bayesian reasoning is no better than counting</strong> (83.3% against
+83.7%; <a href="https://github.com/Ruby570bocadito/errata/blob/HEAD/RESULTS.md">RESULTS.md</a>, section 2).</li>
+<li><strong>Its confidence is right only on average, and only at the noise it was built for:</strong> 78% stated
+and 80% came true. With noisier students it is overconfident (76% stated, 59% true).</li>
+<li><strong>Not yet tried on a range of real phones or with a real screen reader.</strong> It was checked in a
+desktop browser at phone sizes, where the main screens fit from 360 × 640 to 430 × 932.</li>
+</ul>
+<details>
+<summary><b>All the limits</b></summary><ul>
+<li>With students who break its assumptions too, its confidence is off as well (77% stated, 65%
+true). It says little about which single prediction will come true: its Brier score (0.169) is
+only slightly better than always saying the average hit rate (0.177).</li>
+<li>Both counters bet on a bug for fewer students who know the skill (0.3% and 0.1% of answers,
+against Errata's 1.2%). Errata names a bug only after a sealed prediction comes true, which
+never happened to a student with no bug, but on this measure the counters are ahead.</li>
+<li>Always betting on the most common bug beats Errata in 5 of the 42 skills; counting is ahead in
+24, Errata in 16, and 2 are tied (noise 10%).</li>
+<li>A student who follows a bug only half the time is told "no bug" in about one visit in five.</li>
+<li>When a student's bug is not in the library, Errata says "not sure" 60% of the time. When it
+seals anyway, it is wrong one time in three, and the opened envelope shows it.</li>
+<li>Most bugs are attributed to the teaching literature from memory. <code>SOURCES.md</code> says exactly how
+far each reference was checked; many are marked <code>plausible</code>.</li>
+<li>Three decimal skills cannot take an exercise typed by the student.</li>
+<li>In subtracting fractions every result is positive, so a rule that takes the smaller fraction
+from the larger writes the right answer there and cannot be caught (a tester found this).</li>
+<li>French, Portuguese and Arabic are machine translations nobody has reviewed. Exam mode reads
+notes written in English or Spanish only. Reading aloud depends on the voices a device has.</li>
+<li>Exam mode has only been tested on exam texts written for the purpose: 22 of ours (7 never
+used to adjust the reader) and 3 by testers. It finds every expected skill and no other in all
+of them.</li>
+</ul>
+</details><h2>Run it</h2>
+<pre><code>npm install
+npm run dev       # the app, on http://localhost:5173
+npm test          # engine, session, rules, content gates and the second answer key
+</code></pre>
+<details>
+<summary><b>Benchmarks and the browser sweep</b></summary><pre><code>npm run quality:report   # per skill: how often each bug applies, fails and differs from the others
+npm run bench            # simulated students, against two baselines, with calibration
+npm run bench:visits     # whole visits
+npm run bench:blind      # mistakes written by an agent that never saw the library
+npm run bench:unlisted   # rules that are not in the library
+npm run build
+npx tsx tools/sweep.ts http://localhost:4173/   # every bug, played in a real Chrome (needs npm run preview)
+</code></pre>
+<p>What each of these measures, and its results: <a href="https://github.com/Ruby570bocadito/errata/blob/HEAD/RESULTS.md">RESULTS.md</a>.</p>
+</details><details>
+<summary><b>Map of the code</b></summary><ul>
+<li><code>src/engine</code>: the diagnosis engine. Exact fractions, answer parsing, and a Bayesian diagnoser
+that keeps a belief over "knows it", each known bug and "unknown bug", predicts the next answer
+and picks the question that best separates the remaining bugs. <code>session.ts</code> is the visit to a
+skill as a state machine, and <code>sha256.ts</code> is the seal.</li>
+<li><code>src/engine/synth.ts</code>: working out a bug nobody wrote down. A plain search (no language model,
+no network) builds small formulas over the numbers of the question, runs each one on the
+answers already given and keeps the simplest that reproduces all of them. Then it has to pass a
+sealed prediction, like any other bug.</li>
+<li><code>src/engine/entry.ts</code>: "I got this one wrong". The student brings one exercise from class and
+what they wrote. Each skill's own exercises are read as shapes ("□/□ + □/□") whose numbers can
+be changed, and a shape is only offered when that is known to be safe. One mistake gives
+suspects, never a verdict. Exercises typed at random are compared with the second answer key in
+every shape of every skill (<code>src/quality/entry.test.ts</code>).</li>
+<li><code>src/engine/exam.ts</code> and <code>src/packs/topics.ts</code>: exam mode. The student pastes what the teacher
+said is on the exam; word lists and exercise patterns, on the device, say which skills are in
+it and show the piece of text that gave each one away. Then a short plan and, on the day, the
+bugs to watch. The pasted text is never stored.</li>
+<li><code>src/packs</code>: 140 bugs as executable rules, in 42 micro-skills: 8 for primary (ages 8–11), 26 for
+secondary (ages 12–15) and 8 for upper secondary (ages 16–18). <code>curriculum.ts</code> is the path:
+stages, units, stops.</li>
+<li><code>src/app</code>: the app. <code>src/i18n</code>: languages; the English phrase is the key of its translation, so
+new content never breaks a language, and <code>npm run i18n:check -- fr</code> finds anything missing.</li>
+<li><code>src/quality</code>: the gates every skill has to pass before it ships (<a href="https://github.com/Ruby570bocadito/errata/blob/HEAD/RESULTS.md">RESULTS.md</a>,
+section 1).</li>
+<li><code>tools/</code>: the benchmarks, the browser sweep and the phone-size check. Results are saved in
+<code>benchmarks/</code>, each with the commit it ran on.</li>
+<li><code>gate/</code>: a 16-question test page made to try the engine with volunteers; nobody has used it
+yet. It stores nothing personal: an optional age band and what was typed, on the volunteer's own device.</li>
+</ul>
+</details><h2>License</h2>
+<p>MIT for the code. The font is Baloo 2 (SIL Open Font License, <code>src/app/fonts/OFL.txt</code>) and is
+served from this repository. The icons, the banner and every drawing of Erra are drawn by code
+made for this project (<code>tools/make-icons.ts</code>, <code>src/app/Erra.tsx</code>); there are no third-party
+images.</p>
+<p><sub>Made for Ryze Hacks 2026 · <a href="https://errata-two.vercel.app">errata-two.vercel.app</a></sub></p>

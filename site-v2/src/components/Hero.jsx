@@ -52,7 +52,7 @@ function BadgeBack() {
       <pre className="term">
         <b>$ whoami</b>{'\n'}{t('term.whoami')}{'\n\n'}
         <b>$ cat {t('term.focusFile')}</b>{'\n'}{t('term.focus')}{'\n\n'}
-        <b>$ ls {t('term.projects')}</b>{'\n'}bluetardigrade  soc-shark{'\n'}sabueso  bastion  friendlypear{'\n\n'}
+        <b>$ ls {t('term.projects')}</b>{'\n'}bluetardigrade  soc-shark{'\n'}sabueso  adarve  ghostrun{'\n'}lapsed  friendlypear{'\n\n'}
         <b>$ status</b>{'\n'}<span className="term-ok">●</span> {t('term.status')}
       </pre>
     </div>

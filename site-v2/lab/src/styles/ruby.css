@@ -1,0 +1,37 @@
+/* Ruby — casi negro cálido y rubí. Clash Display + Satoshi; el arte ASCII en monoespaciada. */
+.v-ruby {
+  --bg: #0D0B0C;
+  --surface: #171315;
+  --surface-2: #221B1F;
+  --ink: #F5F1F2;
+  --muted: #B8ADA8;
+  --accent: #FF2D6F;
+  --accent-fill: #B80D4E;
+  --accent-ink: #FFFFFF;
+  --line: #2D2428;
+  --font-display: 'Clash Display', system-ui, sans-serif;
+  --font-text: 'Satoshi', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --display-weight: 600;
+}
+
+.v-ruby .hero { padding-top: clamp(40px, 6vw, 96px); }
+.v-ruby .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: center; }
+.v-ruby .hero-art { position: relative; aspect-ratio: 1 / 1; margin: 0; }
+.v-ruby .ascii-gem { position: absolute; inset: 0 0 36px; }
+.v-ruby .hero-art figcaption { position: absolute; left: 0; right: 0; bottom: 0; font-size: var(--s-small); color: var(--muted); text-align: center; }
+.v-ruby .hero-proof { margin-top: clamp(56px, 7vw, 104px); }
+
+/* premios: certificado a la izquierda, título grande a la derecha, en tres filas */
+.v-ruby .award { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.v-ruby .award h3 { color: var(--ink); }
+
+/* la línea de tiempo marca los premios en rubí */
+.v-ruby .tl-table .is-win td:nth-child(2) b { color: var(--accent); }
+
+.v-ruby .about-media img { max-height: 640px; width: auto; margin: 0 auto; }
+
+@media (max-width: 900px) {
+  .v-ruby .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .v-ruby .hero-art { max-width: 520px; width: 100%; margin: 24px auto 0; }
+}

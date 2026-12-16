@@ -1,0 +1,40 @@
+/* Blue Team — azul marino, cian y ámbar (solo para premios). IBM Plex Sans + IBM Plex Mono. */
+.v-blueteam {
+  --bg: #06101C;
+  --surface: #0B1A2C;
+  --surface-2: #10243B;
+  --ink: #E7EEF7;
+  --muted: #A1B3C9;
+  --accent: #4CC9F0;
+  --accent-ink: #06101C;
+  --win: #FFC857;
+  --line: #17304C;
+  --font-display: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-text: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --display-weight: 600;
+  --radius: 4px;
+}
+
+.v-blueteam .hero { position: relative; padding: clamp(40px, 6vw, 96px) 0 clamp(48px, 5vw, 80px); isolation: isolate; }
+.v-blueteam .hero-bg { position: absolute; inset: 0; z-index: -1; }
+.v-blueteam .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap); align-items: center; }
+.v-blueteam .hero-copy { padding: 28px 0; }
+.v-blueteam .hero-proof { margin-top: clamp(48px, 6vw, 88px); }
+
+/* colores del terminal, como en Rich */
+.v-blueteam .rich .k { color: var(--accent); }
+.v-blueteam .rich .h { color: var(--accent); font-weight: 600; }
+.v-blueteam .rich .g { color: var(--win); }
+.v-blueteam .rich .m { color: var(--muted); }
+.v-blueteam .rich .r { color: #FF6B6B; }
+.v-blueteam .rich .b { color: var(--ink); }
+
+.v-blueteam .award h3 { color: var(--win); }
+.v-blueteam .hack-award, .v-blueteam .hl-award { color: var(--win); }
+.v-blueteam .about-media .ascii-portrait pre { color: var(--accent); }
+.v-blueteam .about-media { background: #000; }
+
+@media (max-width: 900px) {
+  .v-blueteam .hero-grid { grid-template-columns: minmax(0, 1fr); }
+}

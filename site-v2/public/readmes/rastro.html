@@ -116,6 +116,18 @@
 <p>Rastro follows the live domains of an investigation (<code>--track</code>), every domain the watcher alerts on (<code>rastro watch --track</code>) and any you add by hand. Each check asks the registry (RDAP) and a public resolver about every domain still up, never the domain itself, and records whether it is live, offline, suspended, being deleted, gone or sinkholed (its address's reverse DNS says sinkhole). A domain is taken down the first time it shows up suspended, being deleted, out of its zone or sinkholed before it expired.</p>
 <p><code>--reported</code> stamps when you sent the abuse report, and <code>--from-report</code> times each registrar from that moment. The scoreboard is a Kaplan-Meier estimate: a domain still up counts as up until its last check instead of being dropped, so a registrar that never acts cannot look fast. It fills with time, so run the check every few hours for a couple of weeks.</p>
 <p><img src="https://raw.githubusercontent.com/Ruby570bocadito/rastro/main/docs/demo-scoreboard.png" alt="A takedown scoreboard with made-up registrars: survival curves and the ranking" /></p>
+<h2>Hunt in your own logs</h2>
+<pre><code>rastro investigate "hxxps://fake-domain[.]example/path" --json case.json
+</code></pre>
+<pre><code>rastro hunt case.json --out hunt-pack
+</code></pre>
+<p><code>rastro hunt</code> works offline from the saved case, and writes two kinds of file.</p>
+<ul>
+<li><strong>Searches for your logs</strong>, which look for the case's domains and for any name the crew's pattern would build, so they also catch its next domain: <code>sigma.yml</code> (a Sigma rule for DNS logs), <code>hunt.kql</code> (Microsoft Sentinel and Defender for Endpoint) and <code>hunt.spl</code> (Splunk).</li>
+<li><strong>Indicators for your platform</strong>: <code>iocs.csv</code>, <code>stix.json</code> (a STIX 2.1 bundle), <code>misp.json</code> (a MISP event) and <code>blocklist.txt</code> (the live domains only).</li>
+</ul>
+<p>Each indicator says how sure it is: the seed and its campaign rank above the domains tied by the template alone. A domain now held by a brand-protection registrar, or registered again maybe by somebody else, is never exported. Addresses go along as context, marked as not for detection, and never into the blocklist or the searches: an address is often shared with innocent sites.</p>
+<p><code>--format sigma</code> (or <code>kql</code>, <code>spl</code>, <code>csv</code>, <code>stix</code>, <code>misp</code>, <code>blocklist</code>) prints one of them, and <code>--days</code> sets how far back the searches look. The searches have not been run inside Sentinel, Defender or Splunk: check the field names against your own logs before trusting an empty answer. To try it without a real case: <code>rastro demo --json case.json</code>.</p>
 <h2>Other commands</h2>
 <table>
 <thead>
@@ -188,6 +200,14 @@
 <td>No. The mildest one kept 94.3 % of the listed phishing names, below the 97 % bar, and would not even drop purchase. The plain rule stays</td>
 </tr>
 <tr>
+<td>Does a scheduled job pass for a crew's working day?</td>
+<td>It did: a simulated job at a fixed hour got a map every time. A second test now refuses hours packed tighter than a six-hour shift; from 20 sessions no such job gets a map, and the four real families are untouched. Under 20 sessions a job with jitter can still pass</td>
+</tr>
+<tr>
+<td>Does the map need a minimum number of sessions?</td>
+<td>No: with few sessions the band widens and still holds a working-day crew's offset. But a crew that only works evenings is placed about eight hours west at any size, and a crew that starts two hours late is held by its band 73 to 85 % of the time, not 90 %. Husmo says the first next to every map</td>
+</tr>
+<tr>
 <td>Does one URL expand to its siblings through urlscan?</td>
 <td>Not yet. urlscan had never seen 14 of 20 listed domains, and the newest scan is usually of the dead page. Using the live page, two seeds reached 27 and 95 domains, but almost none could be confirmed, so no expansion ships</td>
 </tr>
@@ -203,6 +223,17 @@
 <ul>
 <li>Expansion from one URL through urlscan, for campaigns whose names change but whose pages do not: experiment 02 failed with old seeds; the next try uses fresh ones and at least two shared files.</li>
 <li>A name model worth shipping: experiments 07 and 07b showed it needs thousands of clean benign names that carry a brand; a week of the watcher collects them, and RDAP sorts them by age.</li>
+<li>For threat hunters:<ul>
+<li>Where the stolen data goes. A scanned phishing page shows the hosts it talked to, among them the server, form service or Telegram bot that receives what victims type. urlscan has those for the pages it visited, so the case could name that destination and tie two domains that send to the same one, without visiting anything. First an experiment with a bar set before the run, since experiment 02 found urlscan had seen few listed domains.</li>
+<li>Malware command-and-control domains as seeds, from public lists. The steps that need no brand already apply (shared certificates, name servers, rare addresses, the clock); first an experiment to see whether those families show the same signals as phishing ones. Rastro will still never connect to them.</li>
+</ul>
+</li>
+<li>For teams:<ul>
+<li>Alerts from the watcher to a channel of your own (a Slack, Teams or generic webhook), off unless you set it. Abuse reports stay drafts.</li>
+<li>An index of cases over the same SQLite store, so a new seed says at once that a colleague already investigated its crew, and a takedown scoreboard that everybody feeds.</li>
+<li>Not planned: users, permissions or a web server. Rastro stays a command-line tool.</li>
+</ul>
+</li>
 </ul>
 <h2>Development</h2>
 <pre><code>git clone https://github.com/Ruby570bocadito/rastro

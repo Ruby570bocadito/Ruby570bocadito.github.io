@@ -11,8 +11,8 @@ import { marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
 
 const USER = 'Ruby570bocadito';
-// Solo los proyectos defensivos y FriendlyPear: el resto de la Biblioteca enlaza a su repositorio.
-const REPOS = ['bluetardigrade', 'soc-shark', 'Sabueso-Framework', 'best-harden', 'ttpblast', 'rastro', 'FriendlyPear'];
+// Los proyectos defensivos y los de hackatón: el resto de la Biblioteca enlaza a su repositorio.
+const REPOS = ['bluetardigrade', 'soc-shark', 'Sabueso-Framework', 'Advare', 'ttpblast', 'rastro', 'FriendlyPear', 'lapsed', 'errata', 'ghostrun', 'throwaway', 'Tinta-Veritas-AI-Hackaton'];
 const out = resolve(dirname(fileURLToPath(import.meta.url)), '../public/readmes');
 mkdirSync(out, { recursive: true });
 

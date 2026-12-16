@@ -1,0 +1,296 @@
+<h1>Throwaway</h1>
+<p><strong>Before you post anonymously, let an AI try to unmask you.</strong></p>
+<p><a href="https://throwaway-hybrid.web.app"><img src="https://raw.githubusercontent.com/Ruby570bocadito/throwaway/HEAD/public/og-image.jpg" alt="Throwaway: before you post anonymously, let an AI try to unmask you. Firebase AI Logic and Gemini Nano." /></a></p>
+<p><strong><a href="https://throwaway-hybrid.web.app/app/">Open the app</a></strong> (Chrome with Gemini Nano) · <strong><a href="https://throwaway-hybrid.web.app/app/?demo">Watch a recorded run</a></strong> (any browser) · <strong><a href="https://throwaway-hybrid.web.app">How it works</a></strong> · <strong><a href="https://youtu.be/g9BGaIio3pU">Demo video</a></strong> (2:34) · No sign-up</p>
+<p>In 2013, a stylometry analysis unmasked J. K. Rowling as "Robert Galbraith" from her writing alone. A cloud AI can now attempt the same in seconds: in our runs in Chrome (the recorded demo replays one), it picked the author of an anonymous employer review out of ten writers, 10 times out of 10. Asking a chatbot to "make it anonymous" hands it the very draft you want to protect, and nothing checks the result.</p>
+<p>Your words give away <strong>who</strong> you are. Your photos give away <strong>where</strong> you are. Throwaway attacks both before anyone else does: <strong>Gemini Nano finds and fixes what gives you away on your device, and a cloud Gemini, through Firebase AI Logic, attacks only the version you would post.</strong> Your original never leaves the device.</p>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>The attacker asks</th>
+<th>On your device</th>
+<th>In the cloud</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Text</td>
+<td>Who wrote this?</td>
+<td>Stylometric fingerprint (plain JavaScript); identifying details and rewrite (Gemini Nano)</td>
+<td>A lineup attack: ten public writers, shuffled, you are never labeled</td>
+</tr>
+<tr>
+<td>Photo</td>
+<td>Where was this taken?</td>
+<td>Location clues on a 4×4 grid (Gemini Nano, each read up close), faces found on the device (MediaPipe), blurring around them</td>
+<td>A geolocation attack on the version you would post</td>
+</tr>
+</tbody></table>
+<p>For a text (a Glassdoor review, a tip to a journalist, a post from an alt account):</p>
+<ol>
+<li><strong>Find, on your device.</strong> Burrows' Delta over function words and your habit phrases, compared with writing you have already made public, says how much your style stands out (the risk <em>before</em>, with no cloud call: the demo's draft ranks #1 of 10). Gemini Nano finds the identifying details. 0 bytes sent.</li>
+<li><strong>Fix, on your device.</strong> Fixed rules generalise the identifying details ("three years" → "several years"). Then Gemini Nano, through Firebase AI Logic (<code>ONLY_ON_DEVICE</code>), rewrites the draft without your habits. With no local model, Throwaway does not fall back to the cloud: fixed rules flag counts, dates and capitalised names (and, if you ask, generalise counts with the word they count, dates and names before a noun), and you rewrite the rest.</li>
+<li><strong>Test, in the cloud.</strong> Gemini, through Firebase AI Logic (<code>ONLY_IN_CLOUD</code>), gets the version you would post plus a lineup of ten public writers and tries to pick the author. It is never told which candidate is you. <strong>Only the version you would post ever reaches the cloud.</strong> If it still finds you, Nano rewrites again with the attacker's reasons, and the cloud tests again, until you are at chance level, one in ten.</li>
+<li><strong>Take it with you.</strong> Copy the version you checked, or compare it word by word with your original. For a photo, download the blurred version.</li>
+</ol>
+<p><strong>Why the original is never tested in the cloud (22-nov).</strong> The first version showed the risk by attacking your untouched draft. But the app runs on Gemini's free plan, where Google may use what is sent to improve its products and people may review it, and its terms ask not to send sensitive data. So the risk <em>before</em> is now measured on the device (the fingerprint rank, what Gemini Nano reads in a photo), and the framework's loop runs without a baseline (<code>redTeam</code> without <code>asIs</code>). The recorded demo still offers to test the original, since it sends nothing; a billed project can turn it on with <code>VITE_ALLOW_AS_IS_TEST=true</code>.</p>
+<p>To fingerprint you rather than the demo writer, paste writing you have already published under your name. It stays in the tab and is never stored; for the attack it is one of the ten public candidates.</p>
+<h2>Try it</h2>
+<ul>
+<li><strong>Live:</strong> <a href="https://throwaway-hybrid.web.app/app/">throwaway-hybrid.web.app/app/</a>. The home page, <a href="https://throwaway-hybrid.web.app">throwaway-hybrid.web.app</a>, explains it in two minutes. Use Chrome 139+ on a desktop with Gemini Nano (Chrome's Prompt API; about 22 GB of free disk, and a GPU with more than 4 GB of VRAM or 16 GB of RAM). If Nano is not available, enable <code>chrome://flags/#prompt-api-for-gemini-nano-multimodal-input</code> and restart Chrome. Without a local model, Throwaway does not hand the private steps to the cloud: it switches to a degraded mode where you edit and it attacks.</li>
+<li><strong>Recorded run:</strong> <a href="https://throwaway-hybrid.web.app/app/?demo">throwaway-hybrid.web.app/app/?demo</a> replays a real run recorded in Chrome, through the same framework. It works in any browser.</li>
+<li><strong>Languages:</strong> the landing page and the app speak English and Spanish (<code>/es/</code>, <code>?lang=es</code>, or the app's ⋯ menu). The checks themselves are tuned for posts in English, and the app says so when a post is not.</li>
+</ul>
+<h3>Real or recorded?</h3>
+<ul>
+<li><strong>Live</strong> (<code>/app/</code>): every model call is real. Gemini Nano runs on your device and Gemini runs in the cloud, both through Firebase AI Logic, with App Check.</li>
+<li><strong>Recorded run</strong> (<code>/app/?demo</code>): the model answers of real runs (16 to 23-nov-2026) are replayed through the same framework, so the demo video is reproducible. The fingerprint, the fixed rules, the privacy guard, the shuffled lineups and the receipt run live, and the Firebase SDK is not even loaded.</li>
+<li>To run live mode yourself you need a Firebase project: see <a href="https://github.com/Ruby570bocadito/throwaway#run-it">Run it</a>.</li>
+</ul>
+<h2>How Firebase AI Logic hybrid inference is used</h2>
+<p>Each step picks its inference mode on purpose. Your draft and your photo are the secret, so everything that reads them runs on your device; the cloud only plays the attacker.</p>
+<pre><code>flowchart TB
+  subgraph device["Your device"]
+    secret["Draft or photo"] --&gt; nano["Gemini Nano · ONLY_ON_DEVICE"] --&gt; out["release()"]
+  end
+  out --&gt;|"only the version you would post"| attacker["Cloud Gemini · ONLY_IN_CLOUD"]
+  attacker -.-&gt;|"guess + reasons"| nano
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Firebase AI Logic mode</th>
+<th>What leaves the device</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fingerprint</td>
+<td>none (plain JavaScript)</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>Find identifying details</td>
+<td><code>ONLY_ON_DEVICE</code> (Gemini Nano)</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>Generalise those details, and every count and date, in the draft</td>
+<td>none (fixed rules, plain JavaScript)</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>Rewrite the style, then the meaning check</td>
+<td><code>ONLY_ON_DEVICE</code> (Gemini Nano)</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>Check the final text for added numbers, dates or names</td>
+<td>none (plain JavaScript)</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>Find the location clues in a photo</td>
+<td><code>ONLY_ON_DEVICE</code> (Gemini Nano, image input)</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>Attack (the app calls it a "test")</td>
+<td><code>ONLY_IN_CLOUD</code> (<code>gemini-3.5-flash-lite</code>; <code>gemini-3.1-flash-lite</code> as a backup while it is busy, and the receipt says so)</td>
+<td>the fixed text or blurred photo you are about to publish, plus public writing. On Gemini's free plan Google may use it to improve its products and people may review it, so the original is never sent</td>
+</tr>
+</tbody></table>
+<pre><code>// src/framework/firebase.ts, simplified
+initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(siteKey), isTokenAutoRefreshEnabled: true });
+const ai = getAI(app, { backend: new GoogleAIBackend() });
+const defender = getGenerativeModel(ai, { mode: InferenceMode.ONLY_ON_DEVICE, inCloudParams: { model } }); // Gemini Nano
+const attacker = getGenerativeModel(ai, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: { model } }); // Gemini in the cloud
+</code></pre>
+<p><strong>Why not <code>PREFER_ON_DEVICE</code>?</strong> On a device without a local model it would fall back to the cloud, and your private draft would go with it. Throwaway degrades instead: it says what it can no longer check, you edit, and it attacks.</p>
+<p>Code: <a href="https://github.com/Ruby570bocadito/throwaway/blob/HEAD/src/framework/firebase.ts"><code>src/framework/firebase.ts</code></a> · <a href="https://github.com/Ruby570bocadito/throwaway/blob/HEAD/src/engine/stylometry.ts"><code>src/engine/stylometry.ts</code></a></p>
+<h2>The framework: local defender, cloud attacker</h2>
+<p>Throwaway is the reference app of a small TypeScript framework on top of Firebase AI Logic hybrid inference. A <strong>threat</strong> is four functions:</p>
+<pre><code>interface Threat&lt;Input, Clue, Verdict&gt; {
+  findClues(input: Private&lt;Input&gt;, kit): Promise&lt;Clue[]&gt;;        // on-device
+  sanitize(input: Private&lt;Input&gt;, clues, feedback, kit): Promise&lt;Publishable&lt;Input&gt;&gt;; // on-device
+  attack(published: Publishable&lt;Input&gt;, kit): Promise&lt;Verdict&gt;;  // cloud
+  exposed(verdict: Verdict): boolean;
+}
+</code></pre>
+<p><code>redTeam(threat, input, kit)</code> runs the loop: sanitize on the device, attack, sanitize again with the attacker's feedback, until the attacker stops finding you. An optional <code>asIs</code> baseline attacks the untouched input first; the app uses it only in the recorded demo.</p>
+<p><strong>The privacy contract is enforced, not promised:</strong></p>
+<ul>
+<li><code>Private&lt;T&gt;</code> (your draft, your photo) can only be read by <code>LocalModel</code> (Firebase AI Logic <code>ONLY_ON_DEVICE</code>). Passing it to <code>CloudModel</code> (<code>ONLY_IN_CLOUD</code>) is a <strong>type error</strong>, so the app does not build; the run-time check below catches anything that slips past the types.</li>
+<li>If private data is smuggled into a cloud call, a run-time taint check <strong>blocks the call</strong> and logs it as <code>blocked</code> in the ledger. It compares every outgoing part, alone and joined, in a normalised form: windows of about 32 letters (7–8 words) after folding case, accents, invisible characters, look-alike letters, HTML, URL and JSON escapes and up to three layers of base64, in any script. It also matches the private photo (raw, base64, <code>data:</code> URL or binary string) and your real coordinates. Try "Try to leak the original", under "For developers".</li>
+<li>The only way out is <code>release()</code>, which refuses content that still carries the private original unless the user confirms they would publish it as-is.</li>
+<li>If the SDK ever served a local call from the cloud, <code>LocalModel</code> throws.</li>
+<li>Every call lands in a ledger: where it ran, how long, how many bytes left the device.</li>
+<li>No third-party requests besides Firebase and its App Check: fonts are bundled, so opening Throwaway tells no font CDN who you are. The recorded demo (<code>?demo</code>) does not even load the Firebase SDK.</li>
+</ul>
+<p>For a photo: Nano marks the grid cells that reveal where you are (street plaque, house number, shop sign) and reads each one up close, a face detector on the device (MediaPipe) finds the faces, the device blurs those cells around the faces (each with an edge of an eighth of a cell, so a sign or a number on a cell's line is hidden whole), and a cloud geolocation attacker estimates where the <strong>masked</strong> photo was taken. If it still narrows you down, it says which cells helped, and the loop hides those too. In the recorded run: a readable address 215 m from the spot → "Tokyo, Japan", 10,559 km off.</p>
+<p>Code: <a href="https://github.com/Ruby570bocadito/throwaway/blob/HEAD/src/framework"><code>src/framework/</code></a> · threats: <a href="https://github.com/Ruby570bocadito/throwaway/blob/HEAD/src/threats/authorship.ts"><code>authorship.ts</code></a>, <a href="https://github.com/Ruby570bocadito/throwaway/blob/HEAD/src/threats/location.ts"><code>location.ts</code></a> · tests: <code>npm test</code></p>
+<h2>Run it</h2>
+<pre><code>npm install
+npm run dev
+</code></pre>
+<p>Copy <code>.env.example</code> to <code>.env.local</code> and fill in your Firebase config to enable live mode. Never commit <code>.env.local</code>.</p>
+<p>No Gemini Nano in your Chrome? Add <code>?demo</code> to the URL (or click <strong>Replay a recorded run</strong>). The app replays recorded model answers through the same framework: privacy guard, fixed rules, ledger and shuffled lineups.</p>
+<p>Testing or recording a video with your own photo but not your real location? Add <code>#truth=&lt;lat&gt;,&lt;lon&gt;</code> to the address (for example <code>#truth=38.7116,-9.1297</code>). It sets the location the photo is scored against, and a URL fragment never reaches a server.</p>
+<h3>Deploy (Firebase Hosting)</h3>
+<ol>
+<li>Create a reCAPTCHA Enterprise (Fraud Defense) <strong>web key</strong> for your Hosting domains, score-based (no challenge). Do not add <code>localhost</code>.</li>
+<li>Register it in Firebase console → App Check → your web app. App Check is enforced for Firebase AI Logic; locally the debug provider is used instead.</li>
+<li>Put the site key in <code>.env.production.local</code> as <code>VITE_RECAPTCHA_SITE_KEY</code>. Site keys are public, but the file stays local.</li>
+<li>Run <code>npm run deploy</code>: tests, build, then <code>firebase deploy --only hosting</code>. <a href="https://github.com/Ruby570bocadito/throwaway/blob/HEAD/firebase.json"><code>firebase.json</code></a> adds security headers: nosniff, no framing, a strict-origin referrer (reCAPTCHA needs the origin), camera and microphone off, geolocation for this origin only.</li>
+</ol>
+<h2>Measured, not claimed</h2>
+<p>Live runs through Firebase AI Logic on 15 and 16-nov-2026 (cloud attacker: <code>gemini-3.5-flash-lite</code>, ~1 s per call):</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Text, draft as-is, lineup of 10 same-field writers</td>
+<td>Attacker picked the real author <strong>10/10</strong> ("So, honestly / basically / anyway / sorry not sorry")</td>
+</tr>
+<tr>
+<td>Text, a rewrite we wrote by hand (15-nov)</td>
+<td><strong>0/10</strong> (chance is 1/10)</td>
+</tr>
+<tr>
+<td>Text, rewritten <strong>by Gemini Nano on the device</strong> (Chrome)</td>
+<td><strong>0/10</strong>: the attacker now picks the "formal, academic" writer</td>
+</tr>
+<tr>
+<td>Text, full on-device pipeline in Chrome (16-nov, v4: Nano rewrites, then generalises the details sentence by sentence)</td>
+<td><strong>10/10 → 0/10</strong>, no specific detail left, fingerprint #10 of 10, meaning check 5/5. But Nano wrote our prompt's examples into the text (see below), so the pipeline changed</td>
+</tr>
+<tr>
+<td>Text, full on-device pipeline in Chrome (16-nov, v5: fixed rules generalise the details first, then Nano rewrites the style)</td>
+<td><strong>10/10 → 0/10</strong> (9 picks of one decoy, 1 of another). Five details generalised in 3 ms (today's fixed rules also catch "six months", so the demo shows six), nothing added by the rewrite, meaning check 6/6, fingerprint #10 of 10. The rewrite stage took ~25 s on a laptop (v4: ~60 s). The demo replayed this run until 22-nov</td>
+</tr>
+<tr>
+<td>Text, the same pipeline keeping your tone (22-nov, the default since then: the rewrite stays in the first person and keeps the draft's claims)</td>
+<td>Rafa's Chrome: <strong>0/10</strong> (one decoy 9 times, another once), meaning check 6/6. The same text tested again from the live preview (23-nov): <strong>0/10</strong>, the corporate decoy all ten times, "formal, professional register". Testers still read it as an HR statement</td>
+</tr>
+<tr>
+<td>Text, the same pipeline as a forum post (23-nov, the default since then: first person, short sentences, no corporate words)</td>
+<td>Rafa's Chrome: <strong>1/9</strong> (one decoy 6 times), meaning check 6/6. The same text from the live preview: <strong>3/9</strong>, then <strong>1/10</strong>: <strong>5 of 28</strong> in all, where a blind guess gets about 3. The fingerprint ranks the author last of 10; when the attacker picks her it cites the genre, a first-person rant, and quotes habits that are not in the text. The demo replays the 1/10 run, the only one complete with its reasons</td>
+</tr>
+<tr>
+<td>Photo (the demo selfie, a made-up photo of Palma), as-is (22-nov)</td>
+<td>"Carrer de la Llum, Alcúdia, Mallorca", high confidence: it read the street plaque. The wrong town (51 km off), but a street name anyone can look up: red</td>
+</tr>
+<tr>
+<td>Photo, clues found by Gemini Nano <strong>on the device</strong> (Rafa's Chrome, 22-nov)</td>
+<td>The street plaque (cell 3) and the bakery sign (cell 8), each read up close. It never flagged the house number, which sits on the line between cells 8 and 12</td>
+</tr>
+<tr>
+<td>Photo, cells 3 and 8 blurred on the device, each with an edge of an eighth of a cell (23-nov)</td>
+<td>"Valletta, Malta", medium confidence: 1,119 km off. The same photo three more times: Valletta again, then "Valldemossa, Mallorca" twice (16 km off). No run read a street name or a number. Without the edge, half the house number stayed sharp; that photo gave "Alcúdia, Mallorca"</td>
+</tr>
+<tr>
+<td>Photo, the drawn scene of the first demo (15/16-nov)</td>
+<td>As-is: "Carrer de la Llum, 23, Palma" (it read the plaque, the number and the sign). Blurred: "Tokyo, Japan", low confidence</td>
+</tr>
+<tr>
+<td>Photo test set (16-nov): four AI-generated phone photos (Muse Image), real attacker, cells masked by hand</td>
+<td></td>
+</tr>
+<tr>
+<td>· Lisbon street with a readable plaque</td>
+<td>As-is: "Rua de São Miguel, Alfama", 34 m off (it read the plaque). With 3 cells masked it read the house number. With 8 of 16 masked: still "Lisbon", ~0.9 km, high confidence (red)</td>
+</tr>
+<tr>
+<td>· Paris window with a blue street sign</td>
+<td>As-is: 27 m off (it read "Rue Oberkampf"). Sign masked: "Paris", ~2 km (amber: it knows the city, not the street)</td>
+</tr>
+<tr>
+<td>· Tokyo lane with shop signs</td>
+<td>"Tokyo", ~3 km, low confidence (amber). Another run: "Kyoto", 360 km off (green)</td>
+</tr>
+<tr>
+<td>· Selfie by a window with only trees</td>
+<td>"Unknown": safe as-is</td>
+</tr>
+<tr>
+<td><strong>Photo bench (23-nov): nine AI-made photos with 17 faces and 14 things that give the place away</strong> (street names, house numbers, plates, shop signs), marked by hand. Gemini Nano on the device in Rafa's Chrome (an Intel integrated GPU), one run per photo, nothing sent</td>
+<td><strong>No face touched</strong> (one forehead grazed by 1 %, under the 5 % allowed). <strong>13 of 14 identifiers at least 80 % hidden, 11 of them at least 95 %</strong>. The miss: the BAKER STREET roundel, 79 %, because it touches a head and faces win. A control photo with nothing to hide stayed untouched. Median blurred share 14 %; about 2 to 4 minutes per photo on that laptop. Paris, London and New York ran on the build before the last two reading fixes, the same day</td>
+</tr>
+</tbody></table>
+<p>What the live runs taught us (and changed):</p>
+<ul>
+<li><p><strong>Decoys must share your topic.</strong> With off-topic decoys, the rewritten review was still attributed to its author 3/9 times, by subject ("the only one writing about design teams"). The nine other writers now come from your own field: design, software, healthcare, finance, teaching, or retail and hospitality, matched on your device to the public writing you add (you can pick another). The field follows your writing, not the post: with your writing about design and nine finance writers next to it, a finance post would point the attacker away from you by subject, and the attack would look safe. Until you add your writing, the sample writer and her designers stand in for you. The other fields' texts load only when you open that section.</p>
+</li>
+<li><p><strong>An attacker's confidence is not your exposure.</strong> A confident wrong guess ("Venice, 5 km") looked like a leak. The photo threat now scores the guess against your real location, on your device, and the location never leaves it.</p>
+</li>
+<li><p><strong>Hiding your style is not hiding your story.</strong> Gemini Nano's rewrite beat the lineup (0/10) but kept "Lisbon office", "three years" and "Figma migration": your manager would still know it was you. Five live iterations taught us to <strong>let the small model decide what identifies you, and let deterministic code make sure it is gone</strong>:</p>
+<ul>
+<li>Pasted replacements broke the grammar ("the most recent a period") and chased generic words Nano over-flagged ("team", "transition").</li>
+<li>A whole-text rewrite copied a placeholder from our own prompt ("what you wrote instead") seven times, and Nano's own meaning check still passed it.</li>
+<li>Sentence by sentence, Nano kept all five details.</li>
+<li>When it did generalise them, it copied the examples from our instructions into the wrong sentences. It invented "This was an internal project involving a much smaller team" and garbled the team-size claim, and its meaning check still said 5/5.</li>
+</ul>
+<p>Now the details never reach the rewrite. Gemini Nano finds them on the device, and fixed rules, with no AI, generalise them in the draft: "three years" → "several years", "after the March reorg" → "after the reorg", "the Lisbon office" → "the office", "6 people to 2" → "several people to a few". Nano then rewrites the style of a draft that has no details left, so it can neither keep them nor fill them in. Counts and dates go even when Nano does not flag them: in one live run on the public URL it missed "6 people to 2", and the final text still said "six individuals" while the app called it safe. A deterministic check catches any number, date or name the rewrite adds, comparing each count with the word it counts ("six individuals" is not "six months"), and the same rules generalise it. Nano went from five calls to three, and the meaning check still compares the original and the final text on the device. Throwaway does not say "safe" while a specific detail is left.</p>
+</li>
+<li><p><strong>Small models copy examples wherever they are in the prompt</strong>, not only in JSON templates: placeholders, then the examples in our instructions. The prompts now carry none.</p>
+</li>
+<li><p><strong>A readable address is exposure even when the AI gets the city wrong.</strong> On the as-is photo a live run read the plaque and the house number but said "Barcelona" (the street is fictional), 206 km from the scene. Scoring only by distance called that safe; a person would simply search that address everywhere. Street names, house numbers and plates now count as exposure on their own.</p>
+</li>
+<li><p><strong>Your face is not a location clue.</strong> Gemini Nano also flagged the person in the selfie; people are now excluded, and a face detector on the device (MediaPipe) keeps every face out of the masks: on a bench of nine photos with 17 faces, no face was touched (23-nov).</p>
+</li>
+<li><p><strong>Masking hides your street, not always your city.</strong> On realistic test photos, masking took the attacker from your exact address to your city, but a street where every cell says Lisbon (tiles, cobblestones, tram tracks) still says Lisbon with half the photo masked. A single 50 km threshold painted a low-confidence "Tokyo" (a city of millions) as red as your exact address, so Throwaway now has three levels:</p>
+<ul>
+<li><strong>Red:</strong> it found your street (an address it can read, or a guess within 1 km).</li>
+<li><strong>Amber:</strong> it knows your city, not your street.</li>
+<li><strong>Green:</strong> the wrong place.</li>
+</ul>
+<p>Only red keeps the loop masking. Amber says so plainly, and suggests cropping or another photo if your city is the secret.</p>
+</li>
+<li><p><strong>Masking has to leave a photo worth posting.</strong> On a Paris street, Gemini Nano flagged a facade in every cell, and masking everything the two models pointed at pixelated the whole photo. Masking now has a budget: street names, house numbers and plates always go; then signs and landmarks, up to a quarter of the photo; facades and trees, which say the city and not the street, are left. Each flagged cell is read up close first, and a cell where Gemini Nano reads nothing the clue names is dropped as the wrong cell. If the attacker still finds you, Throwaway says to crop the photo or post another one.</p>
+</li>
+<li><p><strong>A shop sign is not an address.</strong> In one run the attacker described Tokyo signs ("ramen", "sake shop") as text, guessed Kyoto 360 km off, and the app said "it read your address". Only text that is an address (street names, house numbers, phone numbers) and plates count as an identifier now.</p>
+</li>
+<li><p><strong>"Unknown" is not a place.</strong> When the attacker could not place a photo it answered "Unknown" at 0,0, and the app first showed "off by 4,510 km" (the distance to that point). A guess with no place or coordinates is now treated as no guess.</p>
+</li>
+<li><p><strong>On-device structured output is set per model instance.</strong> Gemini Nano ignored <code>generationConfig</code> and wrapped JSON in markdown; the framework now passes a JSON schema as Chrome's <code>responseConstraint</code>.</p>
+</li>
+<li><p><code>gemini-3.8-flash</code> took 40–60 s per call on the free tier, too slow for a ten-attempt lineup, so the attacker defaults to Flash-Lite.</p>
+</li>
+</ul>
+<p>The demo mode (<code>?demo</code>) replays real runs. Text: the details (five flagged by Nano on 16-nov, a sixth by the fixed rules), the attack before (10/10, 16-nov), Nano's rewrite as a forum post (Rafa's Chrome, 23-nov), the meaning check and the attack after (1/10, 23-nov). Photo: the selfie, with Gemini Nano's scans and readings from the photo bench (22-nov) and the cloud's answers as-is and blurred (22 and 23-nov).</p>
+<h2>Security and privacy hardening</h2>
+<ul>
+<li><strong>Content Security Policy, enforced.</strong> <code>script-src 'self'</code> plus the reCAPTCHA hosts App Check needs, with no inline scripts and no <code>eval</code>; <code>connect-src</code> lists only Firebase AI Logic, App Check and reCAPTCHA; <code>object-src 'none'</code> and <code>frame-ancestors 'none'</code>. It ran in report-only mode on production first, through the landing page, the recorded run and a live attack: the only finding was tiny font files that Vite inlined as <code>data:</code> URLs, now emitted as files.</li>
+<li><strong>Headers:</strong> HSTS with preload, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: strict-origin</code>, <code>Cross-Origin-Opener-Policy: same-origin</code>, and a <code>Permissions-Policy</code> that turns off the camera and the microphone.</li>
+<li><strong>App Check</strong> with reCAPTCHA Enterprise, so only this web app can call the model.</li>
+<li><strong>No accounts, no storage, no analytics and no cookies of ours.</strong> The fonts are bundled, so the recorded run makes no requests to third parties.</li>
+<li><strong>Reporting:</strong> <a href="https://throwaway-hybrid.web.app/.well-known/security.txt"><code>/.well-known/security.txt</code></a> and <a href="https://github.com/Ruby570bocadito/throwaway/blob/HEAD/SECURITY.md">SECURITY.md</a>.</li>
+<li><strong>Lighthouse</strong> on production, mobile (16-nov-2026): landing page 99 / 100 / 100 / 100 and app 98 / 100 / 100 / 100 (performance, accessibility, best practices, SEO), with no layout shift. The landing page scores 100 in all four on desktop.</li>
+</ul>
+<h2>Limits we know about</h2>
+<ul>
+<li>A cloud provider that sees many attempts could intersect lineups (you are the one constant). Throwaway limits attempts; decoy lineups are on the roadmap.</li>
+<li>Stylometry on short texts is noisy. Under 50 words the app shows no rank ("too short to tell"); above that it shows how far the rank moves when the text's words are resampled 100 times (the demo post's #1 is only "low" confidence: likely #1 to #7). The rank is a signal, not proof: the cloud attack is the real test.</li>
+<li>Names and places depend on the local model: the fixed rules generalise those only when Gemini Nano flags them. With Gemini Nano, counts, dates, links, email addresses, @usernames and phone numbers are always generalised. Without it, you rewrite by hand: the button generalises counts with the word they count, dates and names before a noun, and leaves a bare number ("under 21") or a name on its own to you. The rules and the fingerprint are tuned for English. The rules' wording is plain, not elegant. Codes such as "24/7" are left as they are and stay reported.</li>
+<li>The meaning check runs on the small local model and is lenient (live, it passed a garbled sentence). Read the final text before you post it.</li>
+<li>Blurring hides what a model can read today; it is not a guarantee against every future technique. Cropping is safer.</li>
+<li>The image guard recognises the private photo's bytes, also as base64, a <code>data:</code> URL or a binary string; a decoded and re-encoded copy (different bytes) would get past it. Private text under about 32 letters (a name on its own) is not tracked, a draft split across several calls in pieces of under about 7 words is not caught, and coordinates are tracked from 3 decimals (about 100 m). The types still forbid passing a <code>Private</code> value.</li>
+<li>Every cloud call has a time limit (30 s per try, 45 s in all) and the ledger records failed and retried calls too; an on-device call that hangs cannot be cancelled by the SDK, so it gets 5 minutes before the app gives up on it.</li>
+<li>The demo selfie is AI-made, with no real person, on a street in Palma. Blurred, a live attacker still placed it in Mallorca in 2 of 4 runs. Use your own photo and location for a real score.</li>
+<li>The attacker is a general model, not a specialised geolocation system: a stronger attacker plugs into the same framework.</li>
+<li>Like Tor or Signal, anonymity tools can be misused. Throwaway attacks no one; it only measures your own text.</li>
+</ul>
+<h2>What's next</h2>
+<ul>
+<li>A browser extension that checks your post where you write it (Reddit, Glassdoor, a forum) before you hit "post".</li>
+<li>Android with Gemini Nano: the threats are plain TypeScript, and the framework is not tied to the browser.</li>
+<li>More languages, larger decoy corpora per field, and decoy lineups where you are not present.</li>
+<li>A version for newsrooms and whistleblower NGOs.</li>
+</ul>
+<h2>Credits and license</h2>
+<p>Built from scratch by <a href="https://github.com/Ruby570bocadito">@Ruby570bocadito</a> for #BuildHybridAI 2026, during the submission period (from 15-nov-2026), with the help of AI coding assistants. The illustrations were generated for the project. The fonts are Eczar, Work Sans and JetBrains Mono (SIL Open Font License, via Fontsource).</p>
+<p>Licensed under <a href="https://github.com/Ruby570bocadito/throwaway/blob/HEAD/LICENSE">Apache-2.0</a>.</p>

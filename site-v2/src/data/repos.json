@@ -1,8 +1,20 @@
 [
   {
+    "name": "errata",
+    "description": "An app that knows your wrong answer before you write it.",
+    "language": "TypeScript",
+    "stars": 0,
+    "topics": [],
+    "url": "https://github.com/Ruby570bocadito/errata",
+    "homepage": "https://errata-two.vercel.app",
+    "created": "2026-12-11",
+    "pushed": "2026-12-14",
+    "archived": false
+  },
+  {
     "name": "bluetardigrade",
     "description": "Real-time threat detection for Windows endpoints — Go engine, Rust ETW sensor, YAML rules mapped to MITRE ATT&CK, kill-chain correlation, forensic evidence bundles, live SOC console.",
-    "language": "Go",
+    "language": "TypeScript",
     "stars": 0,
     "topics": [
       "edr",
@@ -17,7 +29,65 @@
     "url": "https://github.com/Ruby570bocadito/bluetardigrade",
     "homepage": "",
     "created": "2026-09-29",
-    "pushed": "2026-11-09",
+    "pushed": "2026-12-13",
+    "archived": false
+  },
+  {
+    "name": "lapsed",
+    "description": "When aid ends, its trust goes up for sale. Watching the domains that shut-down aid programs left behind. Built at the Blind Spot hackathon 2026.",
+    "language": "Python",
+    "stars": 0,
+    "topics": [],
+    "url": "https://github.com/Ruby570bocadito/lapsed",
+    "homepage": "",
+    "created": "2026-12-12",
+    "pushed": "2026-12-13",
+    "archived": false
+  },
+  {
+    "name": "ghostrun",
+    "description": "AI ghost players playtest your web game and show you where real players will get stuck, before the jam deadline.",
+    "language": "JavaScript",
+    "stars": 0,
+    "topics": [],
+    "url": "https://github.com/Ruby570bocadito/ghostrun",
+    "homepage": "",
+    "created": "2026-11-21",
+    "pushed": "2026-11-26",
+    "archived": false
+  },
+  {
+    "name": "throwaway",
+    "description": "Before you post anonymously, let an AI try to unmask you. A local-defender, cloud-attacker framework on Firebase AI Logic: Gemini Nano protects your draft on the device; Gemini in the cloud attacks only what you publish.",
+    "language": "TypeScript",
+    "stars": 0,
+    "topics": [
+      "anonymity",
+      "chrome-built-in-ai",
+      "firebase",
+      "firebase-ai-logic",
+      "gemini-nano",
+      "geolocation",
+      "hybrid-ai",
+      "privacy",
+      "stylometry"
+    ],
+    "url": "https://github.com/Ruby570bocadito/throwaway",
+    "homepage": "https://throwaway-hybrid.web.app",
+    "created": "2026-11-16",
+    "pushed": "2026-11-24",
+    "archived": false
+  },
+  {
+    "name": "Tinta-Veritas-AI-Hackaton",
+    "description": "",
+    "language": "TypeScript",
+    "stars": 0,
+    "topics": [],
+    "url": "https://github.com/Ruby570bocadito/Tinta-Veritas-AI-Hackaton",
+    "homepage": "",
+    "created": "2026-11-14",
+    "pushed": "2026-11-24",
     "archived": false
   },
   {
@@ -29,19 +99,31 @@
     "url": "https://github.com/Ruby570bocadito/rastro",
     "homepage": "",
     "created": "2026-10-31",
-    "pushed": "2026-11-07",
+    "pushed": "2026-11-12",
     "archived": false
   },
   {
-    "name": "MegaHackaton-Generacion-FP-DIVERXIA",
-    "description": "",
-    "language": "",
+    "name": "orquesta-rt",
+    "description": "Plataforma Red Team orquestada por IA — consola, orquestador FastAPI, arsenal real (evasión/persistencia/AD), threat-led ART, rutas Neo4j/BloodHound, MISP/NVD, SSO OIDC, RBAC multi-tenant, Docker/K8s",
+    "language": "Python",
+    "stars": 1,
+    "topics": [],
+    "url": "https://github.com/Ruby570bocadito/orquesta-rt",
+    "homepage": "",
+    "created": "2026-09-11",
+    "pushed": "2026-11-11",
+    "archived": false
+  },
+  {
+    "name": "Ruby570bocadito.github.io",
+    "description": "Portfolio — Rafael Gálvez Silipo · Cybersecurity / Offensive Security",
+    "language": "JavaScript",
     "stars": 0,
     "topics": [],
-    "url": "https://github.com/Ruby570bocadito/MegaHackaton-Generacion-FP-DIVERXIA",
-    "homepage": "",
-    "created": "2026-11-04",
-    "pushed": "2026-11-04",
+    "url": "https://github.com/Ruby570bocadito/Ruby570bocadito.github.io",
+    "homepage": "https://ruby570bocadito.github.io",
+    "created": "2026-09-22",
+    "pushed": "2026-11-09",
     "archived": false
   },
   {
@@ -57,27 +139,15 @@
     "archived": false
   },
   {
-    "name": "best-harden",
+    "name": "Advare",
     "description": "",
     "language": "Go",
     "stars": 0,
     "topics": [],
-    "url": "https://github.com/Ruby570bocadito/best-harden",
+    "url": "https://github.com/Ruby570bocadito/Advare",
     "homepage": "",
     "created": "2026-10-15",
     "pushed": "2026-11-02",
-    "archived": false
-  },
-  {
-    "name": "orquesta-rt",
-    "description": "Plataforma Red Team orquestada por IA — consola, orquestador FastAPI, arsenal real (evasión/persistencia/AD), threat-led ART, rutas Neo4j/BloodHound, MISP/NVD, SSO OIDC, RBAC multi-tenant, Docker/K8s",
-    "language": "Python",
-    "stars": 1,
-    "topics": [],
-    "url": "https://github.com/Ruby570bocadito/orquesta-rt",
-    "homepage": "",
-    "created": "2026-09-11",
-    "pushed": "2026-11-01",
     "archived": false
   },
   {
@@ -136,18 +206,6 @@
     "url": "https://github.com/Ruby570bocadito/charon",
     "homepage": "",
     "created": "2026-09-14",
-    "pushed": "2026-10-30",
-    "archived": false
-  },
-  {
-    "name": "Ruby570bocadito.github.io",
-    "description": "Portfolio — Rafael Gálvez Silipo · Cybersecurity / Offensive Security",
-    "language": "JavaScript",
-    "stars": 0,
-    "topics": [],
-    "url": "https://github.com/Ruby570bocadito/Ruby570bocadito.github.io",
-    "homepage": "https://ruby570bocadito.github.io",
-    "created": "2026-09-22",
     "pushed": "2026-10-30",
     "archived": false
   },
@@ -240,7 +298,7 @@
     "name": "Vault-Kernel",
     "description": "Linux LKM rootkit engine for authorized red-team labs — pt_regs syscall hooks, CR0.WP-pinning bypass, file/PID/port hiding, keylogger, magic-packet backdoor, give-root. Go + Python CLIs, JSON contract, CI vs 5.15/6.8. Educational use only.",
     "language": "Python",
-    "stars": 5,
+    "stars": 4,
     "topics": [
       "c",
       "cybersecurity",
@@ -267,7 +325,7 @@
     "name": "Auto-Privilege",
     "description": "AUTOPRIV — automated Linux privilege escalation: scan, enumerate, auto-root. 15 read-only scanners, 75 GTFOBins techniques, safest-first. Single Go binary, zero deps.",
     "language": "Go",
-    "stars": 7,
+    "stars": 6,
     "topics": [
       "ctf",
       "go",
@@ -340,7 +398,7 @@
     "name": "Wormy-Network-ML",
     "description": "ML-driven self-propagating worm for authorized security labs: a Deep Q-Network learns where to spread and which exploit to fire — dry-run mode, authorization gate, infection caps, kill switch, Docker lab, live dashboards & full reporting.",
     "language": "Python",
-    "stars": 11,
+    "stars": 12,
     "topics": [
       "adversarial",
       "c2",

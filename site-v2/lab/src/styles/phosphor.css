@@ -1,0 +1,44 @@
+/* Phosphor — negro verdoso y lima (el verde de Peri). General Sans; el retrato ASCII en JetBrains Mono. */
+.v-phosphor {
+  --bg: #0A0D09;
+  --surface: #131A11;
+  --surface-2: #1B2418;
+  --ink: #EAF2E3;
+  --muted: #A6B69E;
+  --accent: #B6F23A;
+  --accent-ink: #0A0D09;
+  --field: #B6F23A;
+  --field-ink: #0A0D09;
+  --line: #243021;
+  --font-display: 'General Sans', system-ui, sans-serif;
+  --font-text: 'General Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --display-weight: 600;
+  --radius: 999px;
+}
+
+.v-phosphor .hero { padding-top: clamp(32px, 5vw, 80px); }
+.v-phosphor .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap); align-items: center; }
+.v-phosphor .hero-art { margin: 0; }
+.v-phosphor .ascii-portrait { background: #000; }
+.v-phosphor .hero-art figcaption { margin-top: 12px; font-size: var(--s-small); color: var(--muted); }
+.v-phosphor .hero-proof { margin-top: clamp(56px, 7vw, 104px); }
+
+/* premios como una franja lima a todo el ancho: el primero grande, los otros dos apilados */
+.v-phosphor .awards-band { margin-top: var(--sec); padding: clamp(80px, 9vw, 144px) 0; background: var(--field); color: var(--field-ink); --muted: #2B3A1E; --accent: #0A0D09; --surface: #9ED12E; }
+.v-phosphor .awards-band .sec-head .lead { color: var(--field-ink); }
+.v-phosphor .awards-band .award-list { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+.v-phosphor .awards-band .award { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 22px; }
+.v-phosphor .awards-band .award:first-child { grid-row: span 2; }
+.v-phosphor .awards-band .award:not(:first-child) h3 { font-size: var(--s-lead); }
+.v-phosphor .awards-band .award-what a { color: var(--field-ink); }
+.v-phosphor .awards-band + .tools { padding-top: var(--sec); }
+
+.v-phosphor .pixel-wrap { position: relative; height: 220px; background: var(--surface); overflow: hidden; }
+.v-phosphor .about-media img { max-height: 640px; width: auto; margin: 0 auto; }
+
+@media (max-width: 900px) {
+  .v-phosphor .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .v-phosphor .awards-band .award-list { grid-template-columns: minmax(0, 1fr); }
+  .v-phosphor .awards-band .award:first-child { grid-row: auto; }
+}

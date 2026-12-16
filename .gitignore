@@ -1,3 +1,8 @@
 site/node_modules/
 site/.ssr/
 site/.client/
+
+.taste-skill/
+
+# capturas originales sin comprimir del laboratorio
+site-v2/lab/assets/**/*.raw

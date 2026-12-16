@@ -1,0 +1,441 @@
+<h1>Lapsed</h1>
+<p><strong>Some of USAID's old links now lead to gambling sites. Lapsed finds them, checks each one, and drafts warnings for
+the domains still at risk.</strong></p>
+<p><strong><a href="https://ruby570bocadito.github.io/lapsed/">Live site and checker</a></strong> · <strong>2-minute video:</strong> <a href="https://youtu.be/Ad6YvAR3mbo">youtu.be/Ad6YvAR3mbo</a> ·
+<strong><a href="https://github.com/Ruby570bocadito/lapsed/blob/HEAD/METHODS.md">Method and validation</a></strong> · <strong><a href="https://github.com/Ruby570bocadito/lapsed/blob/HEAD/data/public/snapshot.json">Public data</a></strong> · Built during
+<a href="https://www.blindspothack.io/">Blind Spot</a>, 12–13 December 2026</p>
+<p><img src="https://raw.githubusercontent.com/Ruby570bocadito/lapsed/HEAD/docs/terminal.svg" width="900" alt="An animated terminal summarising one Lapsed run: 50 of 820 outside domains have lapsed; of the 34 registered again, 9 serve gambling" /></p><p><img src="https://raw.githubusercontent.com/Ruby570bocadito/lapsed/HEAD/web/img/readme-before-after.jpg" alt="An archived usaid.gov page linking to a family planning and HIV tool (left) and the same domain today, an Indonesian lottery site (right)" /></p>
+<p><em>Left: usaid.gov's HIV page on 19 April 2024, linking to the "Family Planning/HIV Integration Quality Assurance Tool"
+(highlight added). Right: the same domain on 12 December 2026, an Indonesian lottery site.</em></p>
+<h2>For the judges, in 30 seconds</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>The problem</strong></td>
+<td>USAID shut down in 2025, and no one there is left to watch the outside web addresses its pages linked to (programs, partners, tools). Some have lapsed. Whoever registers a lapsed address gets what still points to it: official links, printed addresses, email.</td>
+</tr>
+<tr>
+<td><strong>The evidence</strong></td>
+<td>Of the 820 outside domains whose registry answered, <strong>50 have lapsed (6.1 %, 95 % interval 4.7–7.9 %)</strong>. All 34 registered again were checked one by one, twice: <strong>9 now serve gambling</strong>, including the HIV quality tool linked from usaid.gov's HIV page.</td>
+</tr>
+<tr>
+<td><strong>The tool</strong></td>
+<td>A pipeline that reproduces every number with one command, a live checker anyone can use on an old link, and private warning drafts for the 16 free and 84 renewal-due domains (never published, not yet sent).</td>
+</tr>
+<tr>
+<td><strong>Why nobody catches it</strong></td>
+<td>Registrars must send renewal reminders, but to the holder's email, unread once a program closes. Germany's government told parliament in November 2025 that it has no rules for its own disused domains, after 25 of them were registered again by others. We found no monitor of aid programs' domains.</td>
+</tr>
+<tr>
+<td><strong>A control</strong></td>
+<td>The same measurement on worldbank.org's pages: 25 of 498 (5.0 %) lapsed, not significantly different (p = 0.463). Links decay on every aid site; at USAID no one is left to fix the links.</td>
+</tr>
+<tr>
+<td><strong>What it cannot do</strong></td>
+<td>It is a floor (domains caught before February 2024, or sold without lapsing, are missed); it sees where links lead, not who clicks; 101 domains in countries without RDAP stay unchecked. All limits are in <a href="https://github.com/Ruby570bocadito/lapsed/blob/HEAD/METHODS.md">METHODS.md</a>.</td>
+</tr>
+</tbody></table>
+<h2>How it meets the four criteria</h2>
+<p><strong>Importance.</strong> Links from usaid.gov, health programs' among them, now open casinos and lotteries: 9 of the
+34 domains registered again serve gambling. 7 of them, not counting the original groups, have mail servers, so email meant for the programs would reach whoever holds them; that is
+how a lapsed Dutch youth-care domain delivered thousands of children's case files to the two people who registered it
+(<a href="https://www.sidn.nl/en/news-and-blogs/major-data-breach-at-youth-services-organisation-could-have-been-prevented">SIDN, 2019</a>).
+1 in 16 has already lapsed; a control on worldbank.org finds 5.0 %, so the problem reaches every aid site, but at
+USAID no one is left to fix it. More programs are closing: aid from OECD donors fell by a record 23 % in 2025. Widely
+used, Lapsed hands whoever closes a program the list of domains to renew or hand over; keeping one costs about ten euros
+a year.</p>
+<p><strong>Neglectedness.</strong> Registrars' reminders reach dead inboxes; security research measures the abuse after the fact;
+Wikipedia volunteers clean Wikipedia's own links; the .nl registry warns only for .nl. Germany has no rules
+(<a href="https://dserver.bundestag.de/btd/21/030/2103003.pdf">Bundestag printed paper 21/3003</a>). Details and sources:
+<a href="https://github.com/Ruby570bocadito/lapsed#who-else-is-working-on-this">Who else is working on this</a>.</p>
+<p><strong>Build.</strong> A working site whose live check asks the registry from the visitor's browser, for one link or a whole
+old document at once: give the document's date and it says which addresses were registered again since, which are
+free and which are due for renewal, with a CSV export, a shareable link and a calendar reminder to renew; a pipeline in Python's
+standard library, no keys, that reproduces the measurement (<code>python -m lapsed scan</code>, then <code>verify</code>); 19 tests; the
+public dataset, the evidence of every check and a second, independent review, all in <a href="https://github.com/Ruby570bocadito/lapsed/blob/HEAD/data/public/"><code>data/public/</code></a>. <code>python -m lapsed recheck</code>
+looks again at the published domains and keeps a dated record (<a href="https://github.com/Ruby570bocadito/lapsed/blob/HEAD/data/public/history/"><code>data/public/history/</code></a>); a GitHub
+workflow runs it, by hand for now, with a weekly schedule ready to switch on.</p>
+<p><strong>Honesty.</strong> Every number comes from one saved run and shows its denominator and interval. The one-by-one checks were
+done by an AI assistant and say so; a second, independent review found one error, corrected in the open, and every correction is listed in the
+<a href="https://github.com/Ruby570bocadito/lapsed/blob/HEAD/METHODS.md#corrections-log">corrections log</a>. Limits,
+sensitivity (5.4–16.4 % if the 101 unchecked domains had all or none lapsed) and ethics are in
+<a href="https://github.com/Ruby570bocadito/lapsed/blob/HEAD/METHODS.md">METHODS.md</a>.</p>
+<h2>After the headlines</h2>
+<p>USAID's shutdown was one of the biggest headlines of 2025: on 10 March the U.S. cancelled about 5,200 of its 6,200
+programs. After the headlines, some of the outside domains its pages linked to (programs, partners, tools) have lapsed. Whoever registers one
+next inherits its trust: the links on official pages, the address printed on reports and posters, and the email
+people still send. Gambling and spam sites are catching some of them.</p>
+<p><strong>Lapsed measures this from public archives, and warns before more domains fall.</strong></p>
+<h2>What we found (measured on 12 December 2026)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Archived usaid.gov pages read</td>
+<td><strong>4,364</strong> (Common Crawl, February 2024 to January 2025)</td>
+</tr>
+<tr>
+<td>Outside domains they link to</td>
+<td><strong>921</strong> (leaving out the 100,000 most visited sites and .gov, .mil, .edu, .int)</td>
+</tr>
+<tr>
+<td>Checkable with the registry (RDAP)</td>
+<td>820</td>
+</tr>
+<tr>
+<td><strong>Registered again after usaid.gov linked them</strong></td>
+<td><strong>34</strong> (all 34 checked one by one, below)</td>
+</tr>
+<tr>
+<td><strong>Free for anyone to register today</strong> (kept private)</td>
+<td><strong>16</strong></td>
+</tr>
+<tr>
+<td>Lapsed share (registered again or free)</td>
+<td><strong>6.1 %</strong>: 50 of 820 checkable domains, 95 % interval 4.7–7.9 % (Wilson)</td>
+</tr>
+<tr>
+<td>Reach their renewal date within 60 days (kept private)</td>
+<td>84</td>
+</tr>
+</tbody></table>
+<p>A new registration date only says that the old registration ended and the name was registered again. So every one
+of the 34 was checked one by one on the measurement day (by an AI assistant, Claude, with every note public): what it serves, which registrar caught it, and whether it
+copies the old site. 15 now serve gambling, spam, piracy or unrelated redirects (9 of them gambling); 4 show a copy
+of the old site; 13 are for sale, parked or show nothing; 2 look like the original group again.</p>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Linked from usaid.gov as</th>
+<th>Registered again</th>
+<th>What it serves now (checked one by one)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>advancingpartners.org</code></td>
+<td><a href="https://web.archive.org/web/20240419/https://www.usaid.gov/global-health/health-areas/hiv-and-aids/what-we-do/family-planning-and-hiv">Family Planning/HIV Integration: Important Contributions to the Global HIV Goals</a></td>
+<td>2026-06-13</td>
+<td>Lottery</td>
+</tr>
+<tr>
+<td><code>azecovid19.org</code></td>
+<td><a href="https://web.archive.org/web/20241202/https://www.usaid.gov/azerbaijan/news/azerbaijani-doctor-returns-her-home-country-help-fight-covid-19">https://azecovid19.org</a></td>
+<td>2026-09-16</td>
+<td>Bookmaker</td>
+</tr>
+<tr>
+<td><code>digitalinvestmentprinciples.org</code></td>
+<td><a href="https://web.archive.org/web/20240421/https://www.usaid.gov/policy/digital-health-vision">Principles of Donor Alignment for Digital Health</a></td>
+<td>2026-06-13</td>
+<td>Casinos</td>
+</tr>
+<tr>
+<td><code>trueeswatini.com</code></td>
+<td><a href="https://web.archive.org/web/20240414/https://www.usaid.gov/global-health/health-areas/hiv-and-aids/information-center/blog/lessons-learned-telehealth-interventions">provides STI education and scheduling</a></td>
+<td>2026-03-08</td>
+<td>Slots; receives email</td>
+</tr>
+<tr>
+<td><code>usaidrdw.org</code></td>
+<td><a href="https://web.archive.org/web/20240229/https://www.usaid.gov/asia-regional/press-releases/jan-12-2023-wildlife-conservationists-celebrate-usaids-accomplishments-reducing-demand-wildlife-products-southeast-asia">five interrelated studies</a></td>
+<td>2026-03-26</td>
+<td>Slots</td>
+</tr>
+<tr>
+<td><code>marketlinks.org</code></td>
+<td><a href="https://web.archive.org/web/20240414/https://www.usaid.gov/innovation/competitions/equitable-ai-challenge">blog</a></td>
+<td>2025-09-24</td>
+<td>Crypto casinos; receives email</td>
+</tr>
+<tr>
+<td><code>nigeriasolarcapitalpartners.com</code></td>
+<td><a href="https://web.archive.org/web/20240810/https://www.usaid.gov/powerafrica/privatesector">link</a></td>
+<td>2026-06-29</td>
+<td>Slots</td>
+</tr>
+<tr>
+<td><code>stoppingassuccess.org</code></td>
+<td><a href="https://web.archive.org/web/20241016/https://www.usaid.gov/news-information/press-releases/jan-19-2023-usaid-commits-8-point-8-million-research-advance-diverse-locally-led-development">Stopping As Success+ (SAS+)</a></td>
+<td>2025-11-24</td>
+<td>Lottery</td>
+</tr>
+<tr>
+<td><code>vayotsdzorwineroute.com</code></td>
+<td><a href="https://web.archive.org/web/20250114/https://www.usaid.gov/armenia/program-updates">Va</a></td>
+<td>2025-05-02</td>
+<td>Casino</td>
+</tr>
+<tr>
+<td><code>africa-rising.net</code></td>
+<td><a href="https://web.archive.org/web/20241202/https://www.usaid.gov/biodiversity/stories/human-health-environment">Africa RISING</a></td>
+<td>2025-06-03</td>
+<td>Piracy; receives email</td>
+</tr>
+<tr>
+<td><code>creda.in</code></td>
+<td><a href="https://web.archive.org/web/20241106/https://www.usaid.gov/energy/mini-grids/ownership/models">Chattisgarh Renewable Energy Development Agency</a></td>
+<td>2026-08-31</td>
+<td>Exam-results site</td>
+</tr>
+<tr>
+<td><code>ewmi-cgp.org</code></td>
+<td><a href="https://web.archive.org/web/20240615/https://www.usaid.gov/kyrgyz-republic/news/kyrgyz-citizens-improve-their-city-click">http://www.ewmi-cgp.org/en/"&gt;Collaborative</a></td>
+<td>2025-01-12</td>
+<td>Unrelated blog</td>
+</tr>
+<tr>
+<td><code>jordankmportal.com</code></td>
+<td><a href="https://web.archive.org/web/20250118/https://www.usaid.gov/Jordan">https://jordankmportal.com/</a></td>
+<td>2025-06-05</td>
+<td>Game top-up shop</td>
+</tr>
+<tr>
+<td><code>usaidwildlifeasia.org</code></td>
+<td><a href="https://web.archive.org/web/20241102/https://www.usaid.gov/asia-regional/press-releases/jul-21-2021-usaid-engages-100-buddhist-leaders-counter-spiritual">Research on Consumer Demand for Ivory and Tiger Products in Thailand</a></td>
+<td>2025-12-19</td>
+<td>Unrelated blog; receives email</td>
+</tr>
+<tr>
+<td><code>womenconnectindia.com</code></td>
+<td><a href="https://web.archive.org/web/20240809/https://www.usaid.gov/india/press-releases/may-24-2023-reliance-foundation-usaid-announce-winners-womenconnect-challenge-india-round-two-close-gender-digital-divide">www.womenconnectindia.com</a></td>
+<td>2025-12-29</td>
+<td>Redirect</td>
+</tr>
+<tr>
+<td><code>atiprogram.com</code></td>
+<td><a href="https://web.archive.org/web/20240809/https://www.usaid.gov/prosperafrica">atiprogram.com</a></td>
+<td>2026-07-24</td>
+<td>Copy, with a betting link</td>
+</tr>
+<tr>
+<td><code>civicspace.tech</code></td>
+<td><a href="https://web.archive.org/web/20241214/https://www.usaid.gov/democracy/technical-publications">CivicSpace.Tech</a></td>
+<td>2026-11-23</td>
+<td>Copy of old site</td>
+</tr>
+<tr>
+<td><code>digitalfrontiersdai.com</code></td>
+<td><a href="https://web.archive.org/web/20240414/https://www.usaid.gov/innovation/competitions/equitable-ai-challenge">newsletter landing page</a></td>
+<td>2026-09-03</td>
+<td>Copy of old site</td>
+</tr>
+<tr>
+<td><code>unepdtu.org</code></td>
+<td><a href="https://web.archive.org/web/20241106/https://www.usaid.gov/energy/mini-grids/ownership/models">cluster approach</a></td>
+<td>2025-09-14</td>
+<td>Copy of old site</td>
+</tr>
+</tbody></table>
+<p><strong>For sale, parked or no website (13):</strong> <code>afgdiasporahub.com</code> (for sale), <code>devergy.com</code> (parked, receives email), <code>ghstar.org</code>, <code>savinglivesatbirth.net</code>, <code>tbcare2.org</code> (receives email), <code>afcorpinvestments.com</code> (receives email), <code>astae.net</code>, <code>gvepinternational.org</code>, <code>janathakshan.com</code>, <code>oshcity.kg</code>, <code>sovinfra.com</code>, <code>startpathempodera.com</code>, <code>wadi-mea.com</code>.</p>
+<p><strong>The original group again (2):</strong> <code>internetca.info</code>, <code>womeninenergy.or.tz</code> (receives email).</p>
+<p>Each note, with what was seen and when, is in <a href="https://github.com/Ruby570bocadito/lapsed/blob/HEAD/data/public/verified.json"><code>data/public/verified.json</code></a>.</p>
+<p>The live check on the site, recorded on 12 December 2026: the browser asked the registry about <code>trueeswatini.com</code>
+(linked by usaid.gov as a service that "provides STI education and scheduling") and got its new registration date;
+Lapsed adds what the one-by-one check found and the registrar's abuse address.</p>
+<p><img src="https://raw.githubusercontent.com/Ruby570bocadito/lapsed/HEAD/web/img/live-check.jpg" alt="The live check on the Lapsed site answering for trueeswatini.com: registered on 8 March 2026, now slots, report to the registrar's abuse address" /></p>
+<h2>Why it matters</h2>
+<ul>
+<li><strong>People trust these links.</strong> They sit on official pages and in PDFs. A link that promised the "Family
+Planning/HIV Integration Quality Assurance Tool" now leads to an Indonesian lottery.</li>
+<li><strong>The new owner inherits more than traffic.</strong> Email still sent to the old addresses goes to them, and so can the
+logins of cloud accounts tied to that domain: in January 2025 Truffle Security bought a closed startup's domain and
+got into its former staff's Slack, Zoom and HR accounts this way
+(<a href="https://techcrunch.com/2025/01/19/employees-of-failed-startups-are-at-special-risk-of-stolen-personal-data-through-old-google-logins">TechCrunch</a>).</li>
+<li><strong>Often nobody is left to act.</strong> When a program is gone, there may be no one to renew its domain or to notice when
+someone else registers it.</li>
+<li><strong>It is happening now, and not only to USAID.</strong> Most registrations run for a year or a few, so domains of programs
+cut in 2025 come up for renewal through 2025 to 2027. Infoblox counts about 65,000 dropped domains caught again every
+day (<a href="https://www.infoblox.com/blog/threat-intelligence/2026/08/drop-something-don-t-worry-someone-caught-it">Infoblox, August 2026</a>).
+In 2025 aid from OECD donors fell by a record 23 %, and 26 of the 34 donors cut it
+(<a href="https://www.rte.ie/news/world/2026/0409/1567461-development-aid">OECD preliminary data, reported by RTÉ</a>).</li>
+<li><strong>It has happened before.</strong><ul>
+<li>Germany, 2025: 25 domains given up by the federal public-health institute (formerly BZgA) were registered again by
+others between June and October; four show possibly illegal gambling, two of them claiming to be the institute,
+and one leads to malware. Asked which rules cover disused federal domains, the government answered that none are
+known (<a href="https://dserver.bundestag.de/btd/21/030/2103003.pdf">Bundestag printed paper 21/3003, 27 November 2025</a>).</li>
+<li>The Netherlands, 2019: a youth-care organisation let an old domain lapse; the two whistle-blowers who registered it
+received well over three thousand case files about vulnerable children by email
+(<a href="https://www.sidn.nl/en/news-and-blogs/major-data-breach-at-youth-services-organisation-could-have-been-prevented">SIDN, 19 April 2019</a>).</li>
+<li>Measured: 201 expired domains, registered for under 1,500 dollars, received 650 million requests in four months
+(<a href="https://par.nsf.gov/servlets/purl/10338034">So et al., IEEE S&amp;P 2022</a>); drop-catchers take about 10 % of deleted
+.com names on the day they are deleted (<a href="https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/lauinger">Lauinger et al., USENIX Security 2017</a>).</li>
+</ul>
+</li>
+</ul>
+<h2>How it works</h2>
+<p>Five steps, all passive (public archives, DNS, the registries' RDAP records and normal visits to public homepages):</p>
+<ol>
+<li><strong>Read</strong> archived usaid.gov pages from <a href="https://commoncrawl.org/">Common Crawl</a> (CDX index + WARC byte ranges).</li>
+<li><strong>Follow</strong> every outbound link and keep the registrable domain (ICANN section of the Public Suffix List).</li>
+<li><strong>Ask</strong> each domain's registry through RDAP when it was registered. A registration date later than the first time
+usaid.gov linked the domain means the old registration ended and the name was registered again.</li>
+<li><strong>Look</strong> at today's homepage like any visitor and label what it serves; then <strong>check one by one</strong> every domain
+registered again (<code>python -m lapsed verify</code> merges the notes in <code>data/public/verified.json</code>).</li>
+<li><strong>Warn</strong>: free domains and domains close to renewal go into a private watchlist with alert drafts; abuse reports are
+drafted for the registrars of the domains already taken over. Nothing is sent automatically.</li>
+</ol>
+<pre><code>Common Crawl (CDX + WARC) ──► outbound links ──► registrable domain (PSL) ──► filter (Tranco top 100k, official TLDs)
+                                                                                     │
+                     RDAP (registry, via IANA bootstrap) + DNS-over-HTTPS + public homepage + MX
+                                                                                     │
+          public snapshot (aggregates + domains already taken)        private watchlist + alert drafts
+                    │                                                         (never published)
+            web page (GitHub Pages)
+</code></pre>
+<h2>Measured, not claimed</h2>
+<ul>
+<li>Every number above comes from one run of <code>python -m lapsed scan</code>, saved as
+<a href="https://github.com/Ruby570bocadito/lapsed/blob/HEAD/data/public/snapshot.json"><code>data/public/snapshot.json</code></a> (2026-12-12T21:31:58+00:00).</li>
+<li>"Registered again" is a fact from the registry record, not a judgement: the old registration ended. It does not say
+who holds the name now; the individual check does, and 2 of the 34 look like the original group.</li>
+<li>The share is a sample with a 95 % Wilson interval, not a census of every USAID link.</li>
+<li>It is a floor: "linked since" is the first crawl that shows the link (February 2024 at the earliest), so a domain
+caught before that date is not counted.</li>
+<li>Validation: all 34 domains registered again were checked one by one; for 33 of them the Internet Archive holds a
+working page of the old site from before the new registration date; 15 of the 16 free domains had a working
+homepage in the archive (they are not typos). The automatic "gambling" label was right for 8 of 9 and flagged one
+game top-up shop. A second review by a separate Claude session, given only the evidence and not the first labels, agreed on 33 of 34;
+the one disagreement was right and is corrected. Details, definitions and sensitivity in <a href="https://github.com/Ruby570bocadito/lapsed/blob/HEAD/METHODS.md"><strong>METHODS.md</strong></a>.</li>
+</ul>
+<h2>Limits we know about</h2>
+<ul>
+<li>Only pages that Common Crawl archived; 55 of 4,419 selected pages could not be fetched in this run.</li>
+<li>101 domains could not be checked: many country domains have no RDAP service.</li>
+<li>We see the homepage a domain serves today, not what visitors did, and not the email it receives.</li>
+<li>A domain sold without lapsing keeps its old registration date, so it is invisible to this method.</li>
+<li>If all 101 unchecked domains had lapsed the share would be 16.4 %; if none, 5.4 %.</li>
+<li>The live check on the web asks RDAP from your browser and needs the registry to allow it (most do).</li>
+</ul>
+<h2>Who else is working on this</h2>
+<p>What we looked for: research, tools and trackers about expired government and aid domains, and any monitor of the
+domains left by closed aid programs.</p>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>What they do</th>
+<th>What is missing for this problem</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://www.casino.org/news/report-offshore-gambling-sites-spent-millions-expired-domains/">Backlinking.com audit</a> (2026)</td>
+<td>Counted 448+ government, charity and campaign domains sold at auction that became gambling sites</td>
+<td>A one-off study of auctions; no aid programs, no warning before a domain drops</td>
+</tr>
+<tr>
+<td><a href="https://thehackernews.com/2026/08/hackers-spend-nearly-7-million-on.html">Infoblox: Sable Squirrel</a> (2026)</td>
+<td>Tracks an actor that bought 10,000+ expired domains for gambling and malware</td>
+<td>Threat intelligence about the buyer, not protection for the original owner</td>
+</tr>
+<tr>
+<td><a href="https://developers.google.com/search/docs/essentials/spam-policies#expired-domains">Google Search spam policy</a></td>
+<td>Demotes "expired domain abuse" in search results</td>
+<td>Does not touch direct links, printed addresses or email</td>
+</tr>
+<tr>
+<td><a href="https://eotarchive.org/">End of Term Web Archive</a>, <a href="https://www.datarescueproject.org/">Data Rescue Project</a></td>
+<td>Preserve the content of U.S. government sites</td>
+<td>Preserve pages, not control of the domains those pages link to</td>
+</tr>
+<tr>
+<td><a href="https://netbeacon.org/">NetBeacon</a> (DNS Abuse Institute)</td>
+<td>A channel to report abusive domains</td>
+<td>After the fact, one domain at a time</td>
+</tr>
+<tr>
+<td>Domain-expiry monitors</td>
+<td>Commercial services that warn a domain's owner before it expires</td>
+<td>Need an owner still there to read the warning</td>
+</tr>
+<tr>
+<td>Link checkers</td>
+<td>Find broken links so they can be replaced</td>
+<td>A re-registered domain answers "200 OK", so a gambling page looks like a healthy link</td>
+</tr>
+<tr>
+<td><a href="https://www.icann.org/resources/pages/errp-2013-02-28-en">Registrars, under ICANN's renewal rules</a></td>
+<td>Must send renewal reminders about one month and one week before a domain expires</td>
+<td>The reminders go to the holder's email, often a dead inbox once a program has closed</td>
+</tr>
+<tr>
+<td>Security research (<a href="https://coeus.ece.gatech.edu/2016/02/24/DomainZ">Lever et al. 2016</a>; <a href="https://par.nsf.gov/servlets/purl/10338034">So et al. 2022</a>)</td>
+<td>Measure the abuse of re-registered domains and the trust they inherit</td>
+<td>Studies, not a monitor of aid programs' domains</td>
+</tr>
+<tr>
+<td><a href="https://www.sidnlabs.nl/en/news-and-blogs/data-breach-prevention-for-all-6-2-million-nl-domain-names">SIDN Labs</a> (.nl registry)</td>
+<td>Warns holders of cancelled .nl domains that still receive email</td>
+<td>One country's domains, after cancellation; not the links aid programs left</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Wikipedia:JUDI">Wikipedia volunteers</a></td>
+<td>Track gambling sites that took over domains Wikipedia links to</td>
+<td>Clean Wikipedia's own links</td>
+</tr>
+<tr>
+<td><a href="https://blog.pypi.org/posts/2025-08-18-preventing-domain-resurrections/">PyPI</a> (2025)</td>
+<td>Stops account takeovers through maintainers' expired email domains</td>
+<td>Protects its own accounts only</td>
+</tr>
+</tbody></table>
+<p>Registrars remind holders, but a closed program's inbox has no one reading it. We found no monitor of the domains left
+behind by closed aid programs. Germany's government says it has no rules for its own disused domains (above).</p>
+<h2>Ethics</h2>
+<ul>
+<li>Nothing is registered, bought, logged into or scanned. Pages are read like any visitor would read them.</li>
+<li>Domains that are free or close to renewal are <strong>never published</strong>. Only aggregate numbers and domains already
+taken over are public.</li>
+<li>Screenshots of gambling sites are cropped to text; uncropped captures are not in this repository.</li>
+<li>Free domains could be found by anyone in the same public data; keeping them private is a policy, not a lock.</li>
+<li>Errors and requests for review: <a href="https://github.com/Ruby570bocadito/lapsed/issues">open an issue</a>. Corrections go
+into <code>verified.json</code> with a note.</li>
+</ul>
+<h2>Run it</h2>
+<pre><code>git clone https://github.com/Ruby570bocadito/lapsed &amp;&amp; cd lapsed/pipeline
+python -m lapsed scan --max-pages 6000   # about 30 minutes; caches everything in pipeline/cache
+python -m lapsed alerts                  # private alert drafts in data/private/alerts (not sent)
+python -m lapsed check report.pdf.txt --date 2023-05   # every address in an old document, against its date
+python -m unittest discover -s tests     # tests
+</code></pre>
+<p>Python 3.10+ and the standard library only. No API keys.</p>
+<h3>For an organisation: watch your own domains, privately</h3>
+<pre><code>$ python -m lapsed check our-domains.txt --date 2024-01 --ics renewals.ics
+┌────────────────────┬───────────────────────────────────┬────────────┬────────────┐
+│ address            │ what it means                     │ registered │ expires    │
+├────────────────────┼───────────────────────────────────┼────────────┼────────────┤
+│ trueeswatini.com   │ registered again after 2024-01-31 │ 2026-03-08 │ 2027-03-08 │
+│ who.int            │ same registration                 │ 1998-06-05 │ —          │
+└────────────────────┴───────────────────────────────────┴────────────┴────────────┘
+</code></pre>
+<p>It runs on your machine and asks only the registries and DNS: your list is never published or sent to us. It exits with
+status 1 when an address needs attention (registered again after the date, free, or due for renewal within 60 days), so a
+monthly scheduled job can alert someone before a domain drops; <code>--ics</code> writes calendar reminders 30 days before each
+expiry. The same check is on the site, for a pasted document.</p>
+<h2>What's next</h2>
+<ul>
+<li>An open weekly feed and a "renewal due" list for former partners, archivists and registries.</li>
+<li>A proposal for a humanitarian hold: registries and registrars could keep aid-program domains from being released, or
+point them to their archived copy.</li>
+<li>The same engine for other cuts: other donors, public-health programs, closed newsrooms.</li>
+</ul>
+<h2>Built at the hackathon, and with AI</h2>
+<ul>
+<li>Everything in this repository was written during Blind Spot (from 19:00 CET on 12 December 2026), no earlier code.</li>
+<li>Built by Rafa with Claude Code (Anthropic) as a coding and research agent: idea panels, code, measurements, the
+one-by-one checks of the 34 domains and the copy were produced with it. A second, independent AI review of the same
+evidence agreed on 33 of 34; the evidence is public so a person can repeat every check. The findings come from the
+registries and archives, not from a model.</li>
+<li>The video's narration is a synthetic voice (Kokoro-82M, an open model); its music is generated in code.</li>
+<li>Photographs: USAID (U.S. Government work, public domain), from the archived usaid.gov pages. Screenshots taken on
+12 December 2026; gambling pages cropped to text.</li>
+</ul>

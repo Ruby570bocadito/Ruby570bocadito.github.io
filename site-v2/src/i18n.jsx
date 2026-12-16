@@ -16,7 +16,7 @@ const UI = {
     'hero.periLabel': 'Peri, la mascota de FriendlyPear: tócala y te da un consejo de seguridad',
     'badge.caption': 'Credencial de Rafa: toca para girarla', 'badge.role': 'Analista Blue Team en formación', 'badge.hint': 'Toca para girar ↻', 'badge.avatar': 'Avatar de Rafa',
     'term.focusFile': 'foco.txt', 'term.projects': 'proyectos/', 'term.whoami': 'rafa · blue team en formación', 'term.focus': 'SOC · detección · DFIR · hardening', 'term.status': 'disponible para prácticas',
-    'featured.kicker': 'Ahora mismo', 'featured.title': 'Lo último que he construido', 'featured.alt': 'Peri, una pera de arcilla, saludando en una colina verde',
+    'featured.kicker': 'Hackatones 2026', 'featured.title': 'Lo último que he construido', 'featured.lead': 'Siete hackatones entre octubre y diciembre: elige un proyecto. Cada uno tiene vídeo, demo y código abierto.', 'featured.tabs': 'Proyectos recientes', 'featured.award': 'premiado', 'featured.watch': 'Ver el vídeo de {name} en YouTube', 'featured.thumb': 'Miniatura del vídeo de {name}',
     'scan.sms': 'Revisando un SMS…', 'scan.trap': '¡Trampa! Avisa a la familia', 'scan.wa': 'Revisando un WhatsApp…', 'scan.ok': 'Todo bien, es de verdad',
     'projects.kicker': 'Proyectos', 'projects.title': 'Mis herramientas Blue Team', 'projects.lead': 'Cada uno nació de una pregunta real sobre cómo detectar, investigar o frenar un ataque. Capturas reales, código abierto.',
     'projects.github': 'Ver en GitHub', 'projects.open': 'Abrir {name} en GitHub', 'projects.shot': 'Captura de {name}', 'projects.more': 'Y más investigación defensiva', 'projects.toLibrary': 'Ver todos mis proyectos en la biblioteca',
@@ -53,7 +53,7 @@ const UI = {
     'hero.periLabel': 'Peri, the FriendlyPear mascot: tap her for a security tip',
     'badge.caption': 'Rafa’s badge: tap to flip it', 'badge.role': 'Blue Team analyst in training', 'badge.hint': 'Tap to flip ↻', 'badge.avatar': 'Rafa’s avatar',
     'term.focusFile': 'focus.txt', 'term.projects': 'projects/', 'term.whoami': 'rafa · blue team in training', 'term.focus': 'SOC · detection · DFIR · hardening', 'term.status': 'open to internships',
-    'featured.kicker': 'Right now', 'featured.title': 'The latest thing I built', 'featured.alt': 'Peri, a clay pear, waving on a green hill',
+    'featured.kicker': '2026 hackathons', 'featured.title': 'What I’ve built lately', 'featured.lead': 'Seven hackathons between October and December: pick a project. Each one has a video, a demo and open-source code.', 'featured.tabs': 'Recent projects', 'featured.award': 'awarded', 'featured.watch': 'Watch the {name} video on YouTube', 'featured.thumb': '{name} video thumbnail',
     'scan.sms': 'Checking a text message…', 'scan.trap': 'A trap! Telling the family', 'scan.wa': 'Checking a WhatsApp…', 'scan.ok': 'All good, it’s genuine',
     'projects.kicker': 'Projects', 'projects.title': 'My Blue Team tools', 'projects.lead': 'Each one started from a real question about detecting, investigating or stopping an attack. Real screenshots, open source.',
     'projects.github': 'View on GitHub', 'projects.open': 'Open {name} on GitHub', 'projects.shot': 'Screenshot of {name}', 'projects.more': 'And more defensive research', 'projects.toLibrary': 'See all my projects in the library',
@@ -85,7 +85,7 @@ const UI = {
 // Sellos de la Biblioteca: se guardan en español y se muestran en el idioma activo.
 const STAMPS = {
   'Código abierto': 'Open source', Completado: 'Completed', Participé: 'Took part', 'Solo laboratorio': 'Lab only',
-  'Ahora mismo': 'Happening now', Obtenida: 'Earned', Próximamente: 'Coming up', 'En curso': 'In progress', Finalista: 'Finalist', Diploma: 'Diploma'
+  'Ahora mismo': 'Happening now', Obtenida: 'Earned', Próximamente: 'Coming up', 'En curso': 'In progress', Finalista: 'Finalist', Diploma: 'Diploma', 'Mención de Honor': 'Honorable Mention', '2.º puesto general': '2nd place overall', 'Best AI Agent': 'Best AI Agent'
 };
 
 const LangContext = createContext({ lang: 'es', setLang: () => {} });

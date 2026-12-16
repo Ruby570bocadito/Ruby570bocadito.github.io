@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'motion/react';
 import AnimatedContent from '../reactbits/AnimatedContent.jsx';
 import BlurText from '../reactbits/BlurText.jsx';
 import CountUp from '../reactbits/CountUp.jsx';
-import DecryptedText from '../reactbits/DecryptedText.jsx';
 import GlareHover from '../reactbits/GlareHover.jsx';
 import Magnet from '../reactbits/Magnet.jsx';
 import ScrollVelocity from '../reactbits/ScrollVelocity.jsx';
@@ -53,55 +52,104 @@ function ScanDemo() {
   );
 }
 
+// Una pestaña por proyecto (del más reciente al más antiguo); las flechas del teclado pasan de una a otra.
 export function Featured() {
   const { t, tr } = useT();
   const small = useMedia('(max-width: 900px)');
+  const [active, setActive] = useState(0);
+  const tabs = useRef([]);
+  const p = FEATURED[active];
+  const video = p.links[0].href;
+  const go = i => {
+    const n = (i + FEATURED.length) % FEATURED.length;
+    setActive(n);
+    tabs.current[n]?.focus();
+  };
+  const onKey = e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+  };
   return (
     <div className="wrap">
-      <SectionHead kicker={t('featured.kicker')} title={t('featured.title')} />
+      <SectionHead kicker={t('featured.kicker')} title={t('featured.title')} lead={t('featured.lead')} />
+      <div className="ft-tabs" role="tablist" aria-label={t('featured.tabs')} onKeyDown={onKey}>
+        {FEATURED.map((f, i) => (
+          <button
+            key={f.id}
+            ref={el => { tabs.current[i] = el; }}
+            type="button"
+            role="tab"
+            id={`ft-tab-${f.id}`}
+            aria-selected={i === active}
+            aria-controls="ft-panel"
+            tabIndex={i === active ? 0 : -1}
+            className={`ft-tab${i === active ? ' is-active' : ''}${f.award ? ' has-award' : ''}`}
+            onClick={() => setActive(i)}
+          >
+            <span aria-hidden="true">{f.icon ? <img src={asset(f.icon)} alt="" width="22" height="22" /> : f.emoji}</span>
+            {f.name}
+            {f.award && <span className="ft-tab-star" aria-label={t('featured.award')}>★</span>}
+          </button>
+        ))}
+      </div>
       <AnimatedContent distance={60} duration={0.9}>
         <SpotlightCard theme="light" className="featured" style={card()} spotlightColor="#7CC242" intensity={0.5} spotlightSize={420}>
-          <div className="featured-art">
-            <TiltedCard
-              imageSrc={asset('img/fp-banner.webp')}
-              altText={t('featured.alt')}
-              containerWidth="100%"
-              containerHeight={small ? '240px' : '380px'}
-              imageWidth="100%"
-              imageHeight={small ? '240px' : '380px'}
-              rotateAmplitude={8}
-              scaleOnHover={1.02}
-              showTooltip={false}
-              radius={18}
-              glare={0.4}
-              shadow={0.3}
-              flipOnClick={false}
-            />
-            <ScanDemo />
-          </div>
-          <div className="featured-copy">
-            <p className="kicker kicker-green">
-              <DecryptedText text={FEATURED.kicker} animateOn="view" sequential revealDirection="start" speed={28} />
-            </p>
-            <h3 className="featured-title">
-              <img src={asset('img/peri-icon.png')} alt="" width="52" height="52" /> {FEATURED.name}
-            </h3>
-            <p className="featured-text">{tr(FEATURED.text)}</p>
-            <ul className="stats">
-              {FEATURED.stats.map(s => (
-                <li key={s.to}>
-                  <span className="stat-num"><CountUp to={s.to} duration={2} />{s.suffix}</span>
-                  <span className="stat-label">{tr(s.label)}</span>
-                </li>
-              ))}
-            </ul>
-            <Chips items={FEATURED.chips} />
-            <div className="links">
-              {FEATURED.links.map(l => (
-                <a key={l.href} className="link-arrow" href={l.href} target="_blank" rel="noreferrer">{tr(l.label)} <Icon.external width={16} height={16} /></a>
-              ))}
-            </div>
-          </div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={p.id}
+              id="ft-panel"
+              role="tabpanel"
+              aria-labelledby={`ft-tab-${p.id}`}
+              className="featured-inner"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.28 }}
+            >
+              <div className="featured-art">
+                <a href={video} target="_blank" rel="noreferrer" aria-label={t('featured.watch', { name: p.name })} className="featured-video">
+                  <TiltedCard
+                    imageSrc={asset(p.img)}
+                    altText={t('featured.thumb', { name: p.name })}
+                    containerWidth="100%"
+                    containerHeight={small ? '200px' : '320px'}
+                    imageWidth="100%"
+                    imageHeight={small ? '200px' : '320px'}
+                    rotateAmplitude={8}
+                    scaleOnHover={1.02}
+                    showTooltip={false}
+                    radius={18}
+                    glare={0.4}
+                    shadow={0.3}
+                    flipOnClick={false}
+                  />
+                  <span className="featured-play" aria-hidden="true">▶</span>
+                </a>
+                {p.peri ? <ScanDemo /> : p.award && <span className="featured-award">{tr(p.award)}</span>}
+              </div>
+              <div className="featured-copy">
+                <p className="kicker kicker-green">{p.kicker}</p>
+                <h3 className="featured-title">
+                  {p.icon ? <img src={asset(p.icon)} alt="" width="52" height="52" /> : <span aria-hidden="true">{p.emoji}</span>} {p.name}
+                </h3>
+                <p className="featured-text">{tr(p.text)}</p>
+                <ul className="stats">
+                  {p.stats.map(s => (
+                    <li key={tr(s.label)}>
+                      <span className="stat-num"><CountUp to={s.to} duration={1.6} />{s.suffix}</span>
+                      <span className="stat-label">{tr(s.label)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Chips items={p.chips} />
+                <div className="links">
+                  {p.links.map(l => (
+                    <a key={l.href} className="link-arrow" href={l.href} target="_blank" rel="noreferrer">{tr(l.label)} <Icon.external width={16} height={16} /></a>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </SpotlightCard>
       </AnimatedContent>
     </div>
@@ -235,7 +283,7 @@ export function Marquee() {
 
 const DAY = 864e5;
 function status(e, now, t, tr) {
-  if (!e.start) return { kind: 'win', label: tr(e.badge) };
+  if (!e.start || e.badge) return { kind: 'win', label: tr(e.badge) };
   if (!now) return { kind: 'date', label: tr(e.when) };
   const start = new Date(`${e.start}T00:00:00`);
   const end = new Date(`${e.end}T23:59:59`);

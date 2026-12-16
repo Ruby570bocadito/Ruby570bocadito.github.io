@@ -1,0 +1,69 @@
+/* Signal — negro y naranja señal. Archivo (ancho para los titulares) + Space Mono para el campo de caracteres. */
+.v-signal {
+  --bg: #0F0F0F;
+  --surface: #1A1A1A;
+  --surface-2: #242424;
+  --ink: #F4F4F2;
+  --muted: #C6C4BF;
+  --accent: #FF5A1F;
+  --accent-ink: #0F0F0F;
+  --field: #FF6A33;
+  --field-ink: #000000;
+  --line: #2C2C2C;
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-text: 'Archivo', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --display-weight: 800;
+  --s-display: clamp(56px, 10.6vw, 176px);
+}
+.v-signal h1, .v-signal .sec h2, .v-signal .hack-name, .v-signal .tool h3, .v-signal .award h3, .v-signal .stats dt, .v-signal .big-mail, .v-signal .brand { font-stretch: 125%; font-variation-settings: 'wdth' 125; }
+.v-signal .sec h2 { text-transform: uppercase; letter-spacing: -0.02em; }
+
+.v-signal .hero { padding-top: clamp(28px, 4vw, 64px); }
+.v-signal .hero h1 { text-transform: uppercase; line-height: 0.86; letter-spacing: -0.04em; }
+.v-signal .hero-row { margin-top: clamp(28px, 3vw, 48px); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--gap); align-items: start; }
+.v-signal .hero-role { margin-top: 0; }
+.v-signal .hero-sub { margin-top: 0; }
+.v-signal .hero-actions { margin-top: 0; justify-content: flex-end; }
+.v-signal .hero-field { margin-top: clamp(36px, 4vw, 64px); height: clamp(200px, 22vw, 340px); background: #121212; }
+.v-signal .hero-foot { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+.v-signal .hero-note { color: var(--muted); font-size: var(--s-small); }
+.v-signal .hero-proof { margin-top: clamp(56px, 7vw, 104px); }
+
+/* premios: franja naranja a todo el ancho */
+.v-signal .awards-band { margin-top: var(--sec); padding: clamp(80px, 9vw, 144px) 0; background: var(--field); color: var(--field-ink); --muted: #3A1A0B; --accent: #0F0F0F; --surface: #FF8452; }
+.v-signal .awards-band .sec-head .lead { color: var(--field-ink); }
+.v-signal .awards-band .award-list { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.v-signal .awards-band .award { grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.v-signal .awards-band .award:nth-child(2) { margin-top: 64px; }
+.v-signal .awards-band .award:nth-child(3) { margin-top: 128px; }
+.v-signal .awards-band .award h3 { font-size: var(--s-lead); text-transform: uppercase; }
+.v-signal .awards-band .award-what a { color: var(--field-ink); }
+.v-signal .awards-band + .hack { padding-top: var(--sec); }
+
+/* herramientas apiladas: captura a todo el ancho y el texto en tres columnas debajo */
+.v-signal .tools-stack .tool { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.v-signal .tools-stack .tool.is-flip .tool-shot { order: 0; }
+.v-signal .tools-stack .tool-shot { aspect-ratio: 21 / 9; }
+.v-signal .tools-stack .tool-copy { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 4px var(--gap); align-items: start; }
+.v-signal .tools-stack .tool-copy h3 { grid-column: 1 / -1; grid-row: 1; margin-bottom: 12px; }
+.v-signal .tools-stack .tool-tag { grid-column: 1; grid-row: 2; margin-top: 0; }
+.v-signal .tools-stack .tool-text { grid-column: 2; grid-row: 2 / span 3; margin-top: 0; }
+.v-signal .tools-stack .tool-metric { grid-column: 3; grid-row: 2; margin-top: 0; }
+.v-signal .tools-stack .meta { grid-column: 3; grid-row: 3; }
+.v-signal .tools-stack .arrow { grid-column: 3; grid-row: 4; }
+
+.v-signal .about-dither { display: block; max-width: 440px; aspect-ratio: 2 / 3; margin: 0 auto; }
+
+@media (max-width: 520px) {
+  .v-signal .sec h2 { font-size: clamp(28px, 8.4vw, 40px); font-stretch: 110%; font-variation-settings: 'wdth' 110; }
+  .v-signal .hero h1 { font-size: clamp(40px, 13vw, 64px); }
+}
+@media (max-width: 900px) {
+  .v-signal .hero-row { grid-template-columns: minmax(0, 1fr); }
+  .v-signal .hero-actions { justify-content: flex-start; }
+  .v-signal .awards-band .award-list { grid-template-columns: minmax(0, 1fr); }
+  .v-signal .awards-band .award:nth-child(n) { margin-top: 0; }
+  .v-signal .tools-stack .tool-copy { grid-template-columns: minmax(0, 1fr); }
+  .v-signal .tools-stack .tool-copy > * { grid-column: 1 !important; grid-row: auto !important; }
+}

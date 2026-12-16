@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de portfolios · Rafa Gálvez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #101010; color: #f1efe9; font: 18px/1.55 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  main { max-width: 1520px; margin: 0 auto; padding: 56px clamp(16px, 3.2vw, 48px) 120px; }
+  h1 { font-size: clamp(44px, 6vw, 96px); line-height: 0.92; letter-spacing: -0.035em; font-weight: 800; font-stretch: 125%; }
+  .lead { margin-top: 20px; max-width: 62ch; font-size: 21px; color: #c9c4bb; }
+  .how { margin-top: 18px; max-width: 70ch; color: #9d978e; font-size: 16px; }
+  section { margin-top: 120px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 44px; align-items: start; }
+  .shot { display: block; background: #1a1a1a; aspect-ratio: 16 / 10; overflow: hidden; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+  .shot:hover img { transform: scale(1.02); }
+  h2 { font-size: clamp(34px, 3.4vw, 60px); line-height: 1; letter-spacing: -0.03em; font-weight: 800; font-stretch: 125%; }
+  .idea { margin-top: 16px; font-size: 20px; line-height: 1.45; }
+  .swatches { margin-top: 28px; display: grid; grid-template-columns: repeat(5, 1fr); height: 120px; }
+  .swatches span { display: flex; align-items: flex-end; padding: 10px; font-size: 13px; font-weight: 600; }
+  dl { margin-top: 24px; display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; font-size: 16px; }
+  dt { color: #9d978e; }
+  .open { display: inline-flex; align-items: center; margin-top: 28px; min-height: 50px; padding: 0 26px; background: #f1efe9; color: #101010; font-weight: 700; text-decoration: none; transition: transform 0.25s; }
+  .open:hover { transform: translateY(-2px); }
+  .en { margin-left: 20px; font-weight: 600; }
+  @media (max-width: 900px) { section { grid-template-columns: 1fr; margin-top: 80px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Cuatro portfolios<br>para Rafa</h1>
+  <p class="lead">El mismo contenido en las cuatro (proyectos, premios con su certificado, hackatones, herramientas Blue Team, certificaciones, etapa Red Team, sobre mí y contacto), siempre en español e inglés, con todos los enlaces y el CV para descargar. Cambian la paleta, la tipografía y el toque ASCII.</p>
+  <p class="how">Hechas con React, three.js, componentes de React Bits (Dither, PixelBlast) y Motion. El retrato ASCII sale de tu avatar de arcilla, pasado por Muse Image a fondo negro.</p>
+
+  <section>
+    <a class="shot" href="ruby.html"><img src="shots/ruby.jpg" alt="Captura de la versión Ruby" width="1440" height="900"></a>
+    <div>
+      <h2>Ruby 2</h2>
+      <p class="idea">La elegida, mejorada con la revisión de RRHH: más imagen real sin filtros, tu trabajo de SOC delante (fases, cobertura de ATT&amp;CK, un caso de triaje real, tu laboratorio), proyectos con vídeo y una línea de tiempo. El rubí 3D en ASCII se queda en la portada.</p>
+      <div class="swatches">
+        <span style="background:#0D0B0C;color:#F4EEEA">#0D0B0C</span><span style="background:#221B1F;color:#F4EEEA">#221B1F</span><span style="background:#E0115F;color:#fff">#E0115F</span><span style="background:#FF2D6F;color:#0D0B0C">#FF2D6F</span><span style="background:#F4EEEA;color:#0D0B0C">#F4EEEA</span>
+      </div>
+      <dl><dt>Tipografía</dt><dd>Clash Display + Satoshi</dd><dt>Toque ASCII</dt><dd>Gema 3D en ASCII, imágenes con dithering en rubí</dd></dl>
+      <a class="open" href="ruby.html">Abrir Ruby 2</a><a class="en" href="ruby.html?lang=en">EN</a><a class="en" href="ruby-v1.html">Ver la primera versión</a>
+    </div>
+  </section>
+
+  <section>
+    <a class="shot" href="phosphor.html"><img src="shots/phosphor.jpg" alt="Captura de la versión Phosphor" width="1440" height="900"></a>
+    <div>
+      <h2>Phosphor</h2>
+      <p class="idea">Negro verdoso y lima, el verde de Peri. Tu avatar de arcilla aparece descifrándose en caracteres, y los premios van en una franja lima.</p>
+      <div class="swatches">
+        <span style="background:#0A0D09;color:#EAF2E3">#0A0D09</span><span style="background:#1B2418;color:#EAF2E3">#1B2418</span><span style="background:#25380F;color:#EAF2E3">#25380F</span><span style="background:#B6F23A;color:#0A0D09">#B6F23A</span><span style="background:#EAF2E3;color:#0A0D09">#EAF2E3</span>
+      </div>
+      <dl><dt>Tipografía</dt><dd>General Sans + JetBrains Mono</dd><dt>Toque ASCII</dt><dd>Retrato ASCII, dithering lima, PixelBlast en contacto</dd></dl>
+      <a class="open" href="phosphor.html">Abrir Phosphor</a><a class="en" href="phosphor.html?lang=en">EN</a>
+    </div>
+  </section>
+
+  <section>
+    <a class="shot" href="blueteam.html"><img src="shots/blueteam.jpg" alt="Captura de la versión Blue Team" width="1440" height="900"></a>
+    <div>
+      <h2>Blue Team</h2>
+      <p class="idea">Azul marino, cian y ámbar para los premios. Un terminal al estilo de Rich con tus premios, tus hackatones y alertas de ejemplo, sobre un fondo con dithering.</p>
+      <div class="swatches">
+        <span style="background:#06101C;color:#E7EEF7">#06101C</span><span style="background:#10243B;color:#E7EEF7">#10243B</span><span style="background:#4CC9F0;color:#06101C">#4CC9F0</span><span style="background:#FFC857;color:#06101C">#FFC857</span><span style="background:#E7EEF7;color:#06101C">#E7EEF7</span>
+      </div>
+      <dl><dt>Tipografía</dt><dd>IBM Plex Sans + IBM Plex Mono</dd><dt>Toque ASCII</dt><dd>Terminal Rich, fondo Dither de React Bits, retrato ASCII en «Sobre mí»</dd></dl>
+      <a class="open" href="blueteam.html">Abrir Blue Team</a><a class="en" href="blueteam.html?lang=en">EN</a>
+    </div>
+  </section>
+
+  <section>
+    <a class="shot" href="signal.html"><img src="shots/signal.jpg" alt="Captura de la versión Signal" width="1440" height="900"></a>
+    <div>
+      <h2>Signal</h2>
+      <p class="idea">Negro y naranja señal, la más llamativa. Tu nombre enorme en letra ancha y un campo de caracteres vivo con el 570 de tu alias, que reacciona al ratón.</p>
+      <div class="swatches">
+        <span style="background:#0F0F0F;color:#F3F0EA">#0F0F0F</span><span style="background:#242424;color:#F3F0EA">#242424</span><span style="background:#5A2008;color:#F3F0EA">#5A2008</span><span style="background:#FF5A1F;color:#0F0F0F">#FF5A1F</span><span style="background:#F3F0EA;color:#0F0F0F">#F3F0EA</span>
+      </div>
+      <dl><dt>Tipografía</dt><dd>Archivo ancho + Space Mono</dd><dt>Toque ASCII</dt><dd>Campo de caracteres (textmode), dithering naranja</dd></dl>
+      <a class="open" href="signal.html">Abrir Signal</a><a class="en" href="signal.html?lang=en">EN</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

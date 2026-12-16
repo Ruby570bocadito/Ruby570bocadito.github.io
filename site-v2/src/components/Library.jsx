@@ -24,7 +24,7 @@ const STAMP_INK = {
   'Código abierto': 'green', Completado: 'green', Participé: 'green',
   'Solo laboratorio': 'red', 'Ahora mismo': 'red',
   Obtenida: 'blue', Próximamente: 'blue',
-  'En curso': 'amber', Finalista: 'gold', Diploma: 'gold'
+  'En curso': 'amber', Finalista: 'gold', Diploma: 'gold', 'Mención de Honor': 'gold', '2.º puesto general': 'gold', 'Best AI Agent': 'gold'
 };
 
 const BookIcon = ({ book, size }) =>

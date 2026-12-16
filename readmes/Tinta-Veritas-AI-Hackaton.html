@@ -1,0 +1,121 @@
+<h1>Tinta</h1>
+<p><strong>Track:</strong> AI + Health · <strong>Team:</strong> solo · <strong>Starting point:</strong> my own idea</p>
+<img src="https://raw.githubusercontent.com/Ruby570bocadito/Tinta-Veritas-AI-Hackaton/HEAD/docs/qr.png" width="128" alt="QR code that opens the app on a phone" /><p><strong><a href="https://ruby570bocadito.github.io/Tinta-Veritas-AI-Hackaton/">Try it in your browser</a></strong> (best on a phone: scan the code; English and Spanish; works offline after the first visit) · <strong><a href="https://youtu.be/wcvMvbPzyQg">Watch the demo video</a></strong></p>
+<blockquote>
+<p>This project is a prototype and is not medical advice.</p>
+</blockquote>
+<h2>The problem</h2>
+<p>Carmen, 72, repeats questions and left the stove on last week. Is it normal forgetfulness, or should her family see a doctor? People with Alzheimer's hesitate more while writing. In the study, copying one four-letter word backwards, their pen spent 7.5 s in the air against 1.9 s for healthy people (medians). Paper hides that. A touchscreen can time it.</p>
+<h2>What I built</h2>
+<p>A web app (also for Android). Carmen does two practice tasks and three scored ones with her finger; before each one, Tinta draws an example on the sheet. Then Tinta replays her "invisible ink" (where the finger left the screen, and for how long) and answers <strong>usual pattern</strong>, <strong>worth mentioning to a doctor</strong> or <strong>I can't tell</strong>. If unsure, three more short tasks follow and three models vote. If a task was not really done, she says what she saw and gives <strong>no result</strong>. Nothing leaves the phone.</p>
+<p><img src="https://raw.githubusercontent.com/Ruby570bocadito/Tinta-Veritas-AI-Hackaton/HEAD/docs/screens.jpg" alt="Six screens of the app: start, the example Tinta draws before a task, Tinta noticing one lap instead of four, the invisible ink replay, a result, and &quot;no result this time&quot;" /></p>
+<h2>What I added</h2>
+<p>The study needs 25 tasks on a professional tablet. I cut it to tasks that work with a finger, kept only measures that ignore speed, tested what breaks that, recorded 18 people on real phones, had testers attack the app, and dropped my first idea (pace against one's own warm-up: 59% alone).</p>
+<h2>How it works</h2>
+<p><strong>Data.</strong> <a href="https://doi.org/10.24432/C55D0K">DARWIN</a>: 174 people (89 diagnosed with Alzheimer's, 85 healthy), 25 handwriting tasks, pen on paper over a tablet.</p>
+<p><strong>Model.</strong> Logistic regression on two numbers per task: the share of the task with the pen in the air, and the number of pen-downs. Between 35 and 65 on its 0 to 100 scale (a band I set by hand) it asks for three more short tasks (three letters, a word, the name of an object) and averages a logistic regression, an RBF SVM and a random forest. It runs in the browser; <code>npm test</code> checks it against scikit-learn.</p>
+<h2>Results</h2>
+<p>Nested 5-fold cross-validation on the study's tablet. Baseline: a <strong>stopwatch rule</strong>, the total time of three tasks against a threshold.</p>
+<table>
+<thead>
+<tr>
+<th>Answers cut at 50 on the scale</th>
+<th>Accuracy</th>
+<th>Patients caught</th>
+<th>Healthy flagged</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Baseline: stopwatch rule</strong>, 3 tasks</td>
+<td>80%</td>
+<td>78%</td>
+<td>19%</td>
+</tr>
+<tr>
+<td>Baseline: air share alone, 3 tasks</td>
+<td>75%</td>
+<td>75%</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>Tinta, short check</td>
+<td>74%</td>
+<td>70%</td>
+<td>21%</td>
+</tr>
+<tr>
+<td>Tinta, adaptive (3.9 tasks on average)</td>
+<td>76%</td>
+<td>73%</td>
+<td>21%</td>
+</tr>
+</tbody></table>
+<p><strong>My model does not beat a stopwatch</strong>, and pen-downs add nothing measurable over air share alone. A trained model only wins with all 25 tasks (91% against 81%). What the two measures buy is independence from speed: first row of the next section. The closer look first used two phone numbers the data had chosen. Volunteers found them long, so I swapped them for short tasks picked without looking at the diagnosis: 77% became 76%, and 18% of people get no answer instead of 14%.</p>
+<p><strong>What people are actually told</strong> (three answers, not a cut at 50):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Usual pattern</th>
+<th>I can't tell</th>
+<th>Worth mentioning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Of 100 patients</td>
+<td>20</td>
+<td>18</td>
+<td>62</td>
+</tr>
+<tr>
+<td>Of 100 healthy people</td>
+<td>69</td>
+<td>18</td>
+<td>14</td>
+</tr>
+</tbody></table>
+<h2>Where it fails</h2>
+<p><img src="https://raw.githubusercontent.com/Ruby570bocadito/Tinta-Veritas-AI-Hackaton/HEAD/docs/what-breaks.png" alt="Patients caught and healthy people wrongly flagged under different device changes" /></p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A slower or faster device (simulated)</td>
+<td>At 1.5 times the tablet's time a stopwatch flags 64% of healthy people; at half the time it misses 77% of patients. A share and a count do not change.</td>
+</tr>
+<tr>
+<td>Pauses and strokes changed differently (simulated)</td>
+<td>Pauses twice as long: half of healthy people flagged. Strokes twice as long: over half of patients missed.</td>
+</tr>
+<tr>
+<td>Real phones: 18 healthy volunteers, 17 of them under 60, one of them me</td>
+<td>Nobody was told "worth mentioning", by Tinta or by the stopwatch. But a tablet sees the pen hovering and a phone cannot see a finger in the air: on the backwards word nobody in the study was under 12.5% in the air, and 9 of my first 17 wrote it in one drag (0%). The app gives no result below the study's lowest. Asked to write the word again, 1 of 6 tried, in one drag again, and several said the tasks were not obvious. So Tinta now asks for that word letter by letter and draws every task first. One person has tried that version, the only volunteer over 59: the finger lifted between letters and there was an answer. <strong>One person is an anecdote, and no patient has tried it.</strong></td>
+</tr>
+<tr>
+<td>Done wrong on purpose</td>
+<td>A tester scribbled and was told "usual pattern". Geometry now checks each task first, 28 made-up people run in <code>npm test</code>, and role-playing testers (language models) attacked the app. Still open: Tinta cannot read; lifting on purpose gives "worth mentioning"; very slow writing with the finger down looks "usual".</td>
+</tr>
+<tr>
+<td>Slow writers</td>
+<td>35% of slow healthy test cases flagged, against 15 to 18% of the rest. The data has no age or sex.</td>
+</tr>
+<tr>
+<td>Not early detection</td>
+<td>Patients were already diagnosed and are half the sample; in real life most "worth mentioning" results would be false alarms.</td>
+</tr>
+</tbody></table>
+<p>Every number is in <code>ml/results/</code> (files 3, 4, 7, 8, 10, 11, 12).</p>
+<h2>What I'd do next</h2>
+<p>Record people over 65 and people with a diagnosis on real phones, and relearn the thresholds from finger data. Time the stops of a finger resting on the glass, the phone's version of a hovering pen (<code>?study</code> already saves them).</p>
+<h2>Sources</h2>
+<ul>
+<li><strong>Dataset:</strong> Fontanella, F. (2022). DARWIN. UCI Machine Learning Repository, CC BY 4.0, <a href="https://doi.org/10.24432/C55D0K">https://doi.org/10.24432/C55D0K</a> (Cilia et al. 2022; task list: <a href="https://arxiv.org/abs/2405.00755">https://arxiv.org/abs/2405.00755</a>).</li>
+<li><strong>Code:</strong> scikit-learn, pandas, NumPy, matplotlib; React, Vite, TypeScript, Fontsource; AndroidX WebKit; qrcode (the QR picture).</li>
+<li><strong>Images:</strong> generated with Meta's Muse Image model from my prompts. <strong>Health facts:</strong> WHO; US National Institute on Aging.</li>
+<li><strong>AI tools:</strong> Claude Code (Anthropic) helped plan, write and debug the code, draft this text, review the project and play the testers. I ran and checked every experiment and can explain each part.</li>
+</ul>
+<p>How to run everything: <a href="https://github.com/Ruby570bocadito/Tinta-Veritas-AI-Hackaton/blob/HEAD/ml/README.md"><code>ml/README.md</code></a>. MIT License.</p>
