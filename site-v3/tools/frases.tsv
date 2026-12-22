@@ -1,0 +1,132 @@
+1	un correo enseña una dirección web y el enlace lleva a otra	an email shows one web address and the link goes to another
+2	un enlace esconde su destino real detrás de un nombre de confianza	a link hides its real destination behind a trusted name
+3	un enlace usa letras de otro alfabeto, que pueden imitar a una web conocida	a link uses letters from another alphabet, which can imitate a known site
+4	llega por correo un documento de Office que puede llevar programas dentro	an email brings an Office document that can carry programs inside
+5	un adjunto se llama algo como factura.pdf.exe	an attachment is called something like invoice.pdf.exe
+6	un adjunto escribe parte de su nombre al revés para ocultar qué es	an attachment writes part of its name backwards to hide what it is
+7	alguien prueba las puertas de la red para ver cuáles están abiertas	someone tries the doors of the network to see which ones are open
+8	quien ha caído en el equipo trampa empieza a preguntar qué máquina es	whoever fell into the decoy machine starts asking what computer it is
+9	el vigilante de la red marca un tráfico como muy peligroso	the network watchdog marks some traffic as very dangerous
+10	el vigilante de la red marca un tráfico como sospechoso	the network watchdog marks some traffic as suspicious
+11	el vigilante de la red avisa de que ha cortado una conexión	the network watchdog reports that it has cut a connection
+12	un equipo conecta sus carpetas compartidas con una dirección de internet	a computer connects its shared folders to an internet address
+13	un equipo abre un escritorio remoto hacia internet	a computer opens a remote desktop to the internet
+14	alguien consigue entrar en el equipo trampa	someone manages to get into the decoy machine
+15	alguien escribe una orden dentro del equipo trampa	someone types a command inside the decoy machine
+16	un equipo abre de repente una puerta de administración a toda la red	a computer suddenly opens an admin door to the whole network
+17	el cortafuegos deja entrar una conexión de administración	the firewall lets an admin connection in
+18	el cortafuegos rechaza un intento de entrar a administrar el equipo	the firewall turns away an attempt to come in and manage the computer
+19	un adjunto es un programa y no un documento	an attachment is a program and not a document
+20	un correo no supera la comprobación de que viene de quien dice	an email fails the check that it comes from who it claims
+21	un enlace lleva a una dirección hecha solo de números	a link leads to an address made only of numbers
+22	la respuesta a un correo iría a un sitio distinto del que lo envía	the reply to an email would go somewhere other than its sender
+23	alguien pide el pase de una cuenta de servicio para romper luego su contraseña	someone asks for a service account's ticket to crack its password later
+24	alguien se hace pasar por un servidor de la empresa para copiar todas las contraseñas	someone poses as a company server to copy every password
+25	alguien prueba la misma contraseña en muchas cuentas	someone tries the same password on many accounts
+26	alguien añade una cuenta a un grupo, por ejemplo al de administradores	someone adds an account to a group, such as the administrators
+27	alguien crea un servicio de Windows que en realidad abre una consola	someone creates a Windows service that really opens a console
+28	alguien vacía el registro donde Windows apunta lo que pasa	someone empties the log where Windows writes down what happens
+29	alguien borra las copias automáticas de Windows por una puerta de atrás	someone deletes the automatic Windows backups through a back door
+30	alguien deja sin sitio a las copias automáticas para que se pierdan	someone starves the automatic backups of space so that they are lost
+31	alguien impide que Windows pueda repararse al arrancar	someone stops Windows from repairing itself at startup
+32	alguien borra el diario en el que el disco apunta cada cambio	someone deletes the journal where the disk notes every change
+33	alguien copia la base de datos con todas las cuentas de la empresa	someone copies the database with every account in the company
+34	alguien cambia la fecha de un archivo para que parezca antiguo	someone changes the date of a file so that it looks old
+35	alguien borra justo los archivos que miraría un investigador	someone deletes exactly the files an investigator would look at
+36	alguien descarga algo con una herramienta de Windows que no es un navegador	someone downloads something with a Windows tool that is not a browser
+37	alguien mete archivos en un comprimido con contraseña	someone packs files into an archive with a password
+38	un programa escondido hace una captura de tu pantalla	a hidden program takes a picture of your screen
+39	alguien lee lo que acabas de copiar, por ejemplo una contraseña	someone reads what you have just copied, such as a password
+40	un programa que no es el navegador abre sus contraseñas guardadas	a program that is not the browser opens its saved passwords
+41	alguien copia un buzón de correo entero	someone copies a whole mailbox
+42	alguien se lleva datos a la nube con una herramienta típica de los secuestros	someone takes data to the cloud with a tool typical of ransomware gangs
+43	alguien sube un archivo a internet escribiendo órdenes	someone uploads a file to the internet by typing commands
+44	alguien saca archivos por el mismo servicio que usan las actualizaciones	someone sends files out through the same service that updates use
+45	alguien envía archivos por FTP de forma automática	someone sends files over FTP automatically
+46	alguien guarda una copia del almacén de contraseñas del equipo	someone saves a copy of the password store of the computer
+47	alguien copia la memoria en la que Windows guarda las contraseñas	someone copies the memory where Windows keeps the passwords
+48	alguien cuela código ajeno a través de una herramienta de Windows	someone sneaks foreign code in through a Windows tool
+49	alguien instala un programa directamente desde una web	someone installs a program straight from a website
+50	alguien apaga el cortafuegos de Windows	someone turns off the Windows firewall
+51	alguien borra el historial de lo que ha pasado en el equipo	someone wipes the history of what has happened on the computer
+52	un programa se apunta para arrancar solo en cada inicio de sesión	a program signs itself up to start at every login
+53	alguien lanza un programa en otro equipo de la red	someone launches a program on another computer in the network
+54	un documento empieza a preguntar quién eres y en qué red estás	a document starts asking who you are and which network you are on
+55	alguien pregunta qué antivirus tienes instalado	someone asks which antivirus you have installed
+56	alguien busca cuentas de servicio a las que robar la contraseña	someone looks for service accounts whose password could be stolen
+57	aparece en un equipo un programa para dibujar el mapa de la red	a program for drawing a map of the network shows up on a computer
+58	alguien crea o arranca un servicio en otro equipo	someone creates or starts a service on another computer
+59	alguien da órdenes a otro equipo desde este	someone gives orders to another computer from this one
+60	alguien activa a escondidas el escritorio remoto	someone quietly switches remote desktop on
+61	alguien abre un túnel desde dentro de la red hacia fuera	someone opens a tunnel from inside the network to the outside
+62	un script llama a un puerto típico de los programas de ataque	a script calls a port typical of attack programs
+63	aparece un programa para manejar el equipo a distancia	a program for handling the computer from afar shows up
+64	alguien le tapa los ojos al antivirus antes de lanzar un script	someone blindfolds the antivirus before running a script
+65	alguien deja una orden que se lanza sola y que no está en ningún archivo	someone leaves an order that runs by itself and is in no file
+66	alguien borra la lista de órdenes que ha escrito	someone deletes the list of commands they have typed
+67	alguien apaga el registro que guarda el código de los scripts	someone turns off the log that keeps the code of the scripts
+68	alguien busca la palabra «contraseña» en todos los archivos	someone searches every file for the word “password”
+69	alguien para las copias de seguridad o el antivirus	someone stops the backups or the antivirus
+70	alguien machaca lo borrado para que no se pueda recuperar	someone overwrites what was deleted so that it cannot be recovered
+71	aparece en el disco una nota que pide un rescate	a note asking for a ransom appears on the disk
+72	Word o Excel dejan un programa en tu carpeta	Word or Excel leaves a program in your folder
+73	un script deja una pieza de programa en una carpeta temporal	a script leaves a piece of a program in a temporary folder
+74	una descarga trae una pieza con el nombre de otra legítima	a download brings a piece named like a legitimate one
+75	alguien cambia lo que la consola hace cada vez que se abre	someone changes what the console does every time it opens
+76	alguien deja una plantilla que se activa cada vez que abres Office	someone leaves a template that wakes up every time you open Office
+77	aparece en el disco una copia de la memoria de las contraseñas	a copy of the password memory appears on the disk
+78	alguien usa Mimikatz, el programa más conocido para robar contraseñas	someone uses Mimikatz, the best-known program for stealing passwords
+79	arranca un programa que se llama como Mimikatz	a program named like Mimikatz starts
+80	alguien recoge de golpe las contraseñas guardadas en el navegador y el correo	someone collects at once the passwords saved in the browser and the mail
+81	alguien saca los hashes de las contraseñas de todas las cuentas del equipo	someone pulls the password hashes of every account on the computer
+82	alguien roba o reutiliza los pases con los que se entra en la red	someone steals or reuses the tickets that let people into the network
+83	alguien busca el camino más corto hasta los administradores de la red	someone looks for the shortest path to the network administrators
+84	alguien hace una lista de los administradores y los equipos de la empresa	someone lists the administrators and computers of the company
+85	alguien entra en otros equipos con programas de ataque conocidos	someone gets into other computers with well-known attack programs
+86	aparece una pieza de Metasploit, un programa para atacar equipos	a piece of Metasploit, a program for attacking computers, shows up
+87	alguien instala AnyDesk sin que se vea nada en pantalla	someone installs AnyDesk with nothing showing on the screen
+88	alguien pregunta quién administra la red	someone asks who runs the network
+89	el servidor de la web abre una consola, algo que no hace nunca	the web server opens a console, something it never does
+90	se abre un programa que venía dentro de un adjunto	a program that came inside an attachment is opened
+91	el viejo editor de ecuaciones de Office abre otro programa	the old Office equation editor opens another program
+92	se abre desde Descargas un programa con un formato raro	a program in an odd format is opened from Downloads
+93	una herramienta antigua de Windows ejecuta código de una web	an old Windows tool runs code from a website
+94	una pieza de Windows ejecuta JavaScript, que no es su trabajo	a piece of Windows runs JavaScript, which is not its job
+95	alguien usa el instalador de .NET para colar un programa sin dejar registro	someone uses the .NET installer to sneak a program in and leave no log
+96	alguien lanza un programa a través de otro para despistar	someone launches a program through another one to throw you off
+97	Word o Excel abren una consola por su cuenta	Word or Excel opens a console on its own
+98	se lanza un script desde Descargas o una carpeta temporal	a script is run from Downloads or a temporary folder
+99	una sola orden descarga un programa y lo ejecuta sin guardarlo	a single command downloads a program and runs it without saving it
+100	el navegador abre una consola, algo que no debería pasar	the browser opens a console, which should not happen
+101	alguien cambia el nombre a la consola para que no la reconozcan	someone renames the console so that nobody recognizes it
+102	un programa desconocido abre una consola escondida	an unknown program opens a hidden console
+103	alguien instala un perfil de red que lleva órdenes dentro	someone installs a network profile with commands inside
+104	alguien copia la memoria de las contraseñas usando solo piezas de Windows	someone copies the password memory using only pieces of Windows
+105	alguien programa una tarea para que se lance sola	someone schedules a task that will run by itself
+106	alguien arranca un programa por una vía pensada para administradores	someone starts a program through a route meant for administrators
+107	alguien debilita el antivirus de Windows	someone weakens the Windows antivirus
+108	alguien borra las copias automáticas de Windows	someone deletes the automatic Windows backups
+109	alguien le dice al antivirus que no mire en una carpeta	someone tells the antivirus not to look in a folder
+110	alguien lanza una orden escrita en clave	someone runs a scrambled command
+111	alguien se hace administrador sin que Windows pregunte	someone becomes an administrator without Windows asking
+112	alguien usa otro atajo para hacerse administrador sin que Windows pregunte	someone takes another shortcut to admin without Windows asking
+113	alguien hace que al abrir un programa se abra otro	someone makes a different program open when you open one
+114	alguien sustituye la lupa o el teclado en pantalla de Windows	someone replaces the Windows magnifier or on-screen keyboard
+115	alguien convierte una cuenta con pocos permisos en la que manda en todo	someone turns a low-privilege account into the one that rules everything
+116	alguien crea un servicio con un programa guardado en una carpeta de usuario	someone creates a service from a program kept in a user folder
+117	un programa se cuela en el arranque sin usar ninguna herramienta	a program slips into startup without using any tool
+118	alguien desactiva el antivirus tocando el registro de Windows	someone disables the antivirus through the Windows registry
+119	alguien añade a escondidas carpetas que el antivirus no mirará	someone secretly adds folders the antivirus will not check
+120	aparece un programa en la carpeta de lo que arranca solo	a program shows up in the folder of things that start by themselves
+121	aparece un acceso directo en la carpeta de lo que arranca solo	a shortcut shows up in the folder of things that start by themselves
+122	un programa se disfraza de documento: informe.pdf.exe	a program dresses up as a document: report.pdf.exe
+123	un programa abre la memoria donde Windows guarda las contraseñas	a program opens the memory where Windows keeps the passwords
+124	un equipo busca una dirección que parece inventada por una máquina	a computer looks up an address that seems made up by a machine
+125	un programa carga una pieza desde una carpeta de usuario	a program loads a piece from a user folder
+126	alguien cambia lo primero que Windows abre al iniciar sesión	someone changes the first thing Windows opens at login
+127	un programa se apunta al arranque en un rincón que casi nadie mira	a program signs up for startup in a corner hardly anyone checks
+128	un programa cualquiera se mete dentro de uno del sistema	an ordinary program gets inside a system one
+129	una cuenta de usuario pide copiar todas las contraseñas de la empresa	a user account asks to copy every password in the company
+130	alguien pide un pase con un cifrado antiguo, fácil de romper	someone asks for a ticket with old encryption, easy to break
+131	alguien entra en el grupo de administradores de la empresa	someone joins the administrators group of the company
+132	aparece en un servidor un servicio que abre una consola	a service that opens a console shows up on a server

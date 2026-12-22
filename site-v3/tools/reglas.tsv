@@ -1,0 +1,132 @@
+1	entrar	Phishing: el enlace muestra otro host	Phishing: the link shows a different host
+2	entrar	Phishing: la URL contiene credenciales antes del host	Phishing: URL carries credentials before the host
+3	entrar	Phishing: enlace con hostname internacionalizado	Phishing: link with an internationalized hostname
+4	entrar	Phishing: adjunto Office compatible con macros	Phishing: macro-enabled Office attachment
+5	entrar	Phishing: doble extensión de documento y ejecutable	Phishing: double extension, document plus executable
+6	entrar	Phishing: el nombre del adjunto invierte texto Unicode	Phishing: attachment name reverses Unicode text
+7	mirar	IDS: escaneo activo de red	IDS: active network scan
+8	mirar	Cowrie: reconocimiento del sistema en el honeypot	Cowrie: system reconnaissance in the honeypot
+9	red	Suricata: firma de prioridad alta	Suricata: high-priority signature
+10	red	Suricata: firma de prioridad media	Suricata: medium-priority signature
+11	red	Suricata: bloqueo declarado por el proveedor	Suricata: block reported by the vendor
+12	saltar	NDR: SMB hacia una dirección pública	NDR: SMB to a public address
+13	saltar	NDR: RDP hacia una dirección pública	NDR: RDP to a public address
+14	entrar	Cowrie: acceso aceptado en el honeypot	Cowrie: login accepted in the honeypot
+15	ejecutar	Cowrie: comando observado en la sesión	Cowrie: command seen in the session
+16	red	osquery: nuevo puerto administrativo en todas las interfaces	osquery: new admin port on every interface
+17	red	Firewall: conexión administrativa entrante permitida	Firewall: inbound admin connection allowed
+18	red	Firewall: intento administrativo entrante descartado	Firewall: inbound admin attempt dropped
+19	entrar	Phishing: adjunto de extensión activa	Phishing: attachment with an active extension
+20	entrar	Phishing: fallo DMARC declarado en la cabecera	Phishing: DMARC failure declared in the header
+21	entrar	Phishing: URL con dirección IP literal	Phishing: URL with a literal IP address
+22	entrar	Phishing: Reply-To de otro dominio	Phishing: Reply-To from another domain
+23	claves	Solicitud de tickets Kerberos para un SPN	Kerberos ticket request for an SPN
+24	claves	Herramienta de replicación de directorio (DCSync)	Directory replication tool (DCSync)
+25	claves	Rociado de contraseñas desde el endpoint	Password spraying from the endpoint
+26	quedarse	Alta en grupo con net.exe	Group member added with net.exe
+27	quedarse	Servicio de Windows con intérprete como binario	Windows service with an interpreter as its binary
+28	esconderse	Borrado del registro de eventos con PowerShell	Event log cleared with PowerShell
+29	romper	Borrado de instantáneas VSS con wmic	VSS snapshots deleted with wmic
+30	romper	Reducción de almacenamiento VSS con vssadmin o PowerShell	VSS storage shrunk with vssadmin or PowerShell
+31	romper	Sabotaje de la recuperación de arranque con bcdedit	Boot recovery sabotaged with bcdedit
+32	esconderse	Borrado del diario USN con fsutil	USN journal deleted with fsutil
+33	claves	Volcado de ntds.dit con ntdsutil	ntds.dit dumped with ntdsutil
+34	esconderse	Falsificación de marcas de tiempo de ficheros	File timestamps forged
+35	esconderse	Borrado dirigido de artefactos forenses de Windows	Targeted wipe of Windows forensic artifacts
+36	mando	Descarga con certutil o bitsadmin	Download with certutil or bitsadmin
+37	recoger	Compresión de datos protegida con contraseña	Password-protected data archive
+38	recoger	Captura de pantalla desde PowerShell	Screenshot taken from PowerShell
+39	recoger	Lectura del portapapeles desde la línea de comandos	Clipboard read from the command line
+40	claves	Acceso a contraseñas y cookies del navegador	Access to browser passwords and cookies
+41	recoger	Copia de buzones de correo locales (PST/OST)	Local mailboxes copied (PST/OST)
+42	sacar	Exfiltración con rclone	Exfiltration with rclone
+43	sacar	Subida de ficheros con curl o PowerShell	File upload with curl or PowerShell
+44	sacar	Subida de ficheros con bitsadmin	File upload with bitsadmin
+45	sacar	Transferencia FTP con guion de comandos	Scripted FTP transfer
+46	claves	Volcado del registro SAM	SAM registry dump
+47	claves	Volcado de LSASS con procdump	LSASS dump with procdump
+48	esconderse	Ejecución de scripts con regsvr32	Script execution with regsvr32
+49	esconderse	Instalación remota con msiexec	Remote install with msiexec
+50	esconderse	Desactivación del firewall de Windows	Windows firewall disabled
+51	esconderse	Borrado de registros de eventos	Event logs cleared
+52	quedarse	Persistencia en clave Run	Run key persistence
+53	saltar	Movimiento lateral con PsExec	Lateral movement with PsExec
+54	explorar	Reconocimiento lanzado desde un proceso sospechoso	Discovery launched from a suspicious process
+55	explorar	Inventario del antivirus instalado	Installed antivirus inventory
+56	explorar	Enumeración de SPN con setspn	SPN enumeration with setspn
+57	explorar	Escáner de red o de puertos en el equipo	Network or port scanner on the host
+58	saltar	Servicio remoto creado o arrancado con sc	Remote service created or started with sc
+59	saltar	Ejecución remota con WinRM o PowerShell Remoting	Remote execution with WinRM or PowerShell Remoting
+60	saltar	Escritorio remoto habilitado por registro	Remote Desktop enabled through the registry
+61	mando	Túnel o proxy inverso hacia el exterior	Tunnel or reverse proxy to the outside
+62	mando	Intérprete conectando a un puerto típico de C2	Interpreter connecting to a typical C2 port
+63	mando	Herramienta de acceso remoto en el equipo	Remote access tool on the host
+64	esconderse	Bypass de AMSI en PowerShell	AMSI bypass in PowerShell
+65	quedarse	Suscripción permanente de eventos WMI	Permanent WMI event subscription
+66	esconderse	Borrado del historial de PowerShell	PowerShell history deleted
+67	esconderse	Registro de bloques de PowerShell desactivado	PowerShell script block logging disabled
+68	claves	Búsqueda de contraseñas en ficheros	Password search in files
+69	romper	Detención de servicios de copia de seguridad o de seguridad	Backup or security services stopped
+70	romper	Borrado seguro del espacio libre con cipher	Free space wiped with cipher
+71	romper	Nota de rescate escrita en disco	Ransom note written to disk
+72	ejecutar	Office escribe un payload en una ruta de usuario	Office writes a payload to a user path
+73	esconderse	Intérprete escribe una DLL en una ruta temporal	Interpreter writes a DLL to a temporary path
+74	esconderse	DLL candidata a carga lateral descargada o extraída	Side-loading DLL candidate downloaded or extracted
+75	quedarse	Modificación de un perfil de PowerShell	PowerShell profile modified
+76	quedarse	Contenido activo en el inicio automático de Office	Active content in Office autostart
+77	claves	Artefacto de volcado de LSASS escrito en disco	LSASS dump artifact written to disk
+78	claves	Herramienta de volcado Mimikatz	Mimikatz dumping tool
+79	claves	Proceso con nombre de Mimikatz	Process named like Mimikatz
+80	claves	Cosecha de contraseñas con LaZagne	Password harvesting with LaZagne
+81	claves	Volcado local de hashes con Pwdump	Local hash dump with Pwdump
+82	claves	Abuso de Kerberos con Rubeus	Kerberos abuse with Rubeus
+83	explorar	Mapeo de dominio con SharpHound	Domain mapping with SharpHound
+84	explorar	Enumeración de directorio con AdFind	Directory enumeration with AdFind
+85	saltar	Ejecución remota con CrackMapExec o Impacket	Remote execution with CrackMapExec or Impacket
+86	ejecutar	Stager de Meterpreter o Metasploit	Meterpreter or Metasploit stager
+87	mando	Canal de control remoto silencioso con AnyDesk	Silent remote control channel with AnyDesk
+88	explorar	Reconocimiento de dominio con comandos net y nltest	Domain discovery with net and nltest commands
+89	entrar	Proceso hijo de un servidor web o de base de datos	Child process of a web or database server
+90	entrar	Ejecutable lanzado desde un adjunto o un archivo comprimido	Executable launched from an attachment or archive
+91	ejecutar	Exploit de Office vía Equation Editor	Office exploit via Equation Editor
+92	entrar	Formato ejecutable inusual lanzado desde Descargas	Unusual executable format launched from Downloads
+93	esconderse	Ejecución de scripts con mshta	Script execution with mshta
+94	esconderse	Ejecución de JavaScript con rundll32	JavaScript execution with rundll32
+95	esconderse	Ejecución evasiva con InstallUtil	Evasive execution with InstallUtil
+96	esconderse	Ejecución indirecta con forfiles	Indirect execution with forfiles
+97	ejecutar	Editor de Office lanzando un intérprete	Office editor launching an interpreter
+98	ejecutar	Intérprete de script ejecutando desde staging de usuario	Script interpreter running from a user staging folder
+99	ejecutar	Cradle de descarga en PowerShell	PowerShell download cradle
+100	ejecutar	Navegador lanzando un intérprete de comandos	Browser launching a command interpreter
+101	esconderse	Intérprete renombrado, por su gramática de argumentos	Renamed interpreter, spotted by its argument grammar
+102	esconderse	Binario con nombre propio lanzando un intérprete encubierto	Custom-named binary launching a covert interpreter
+103	esconderse	Perfil INF ejecutado con CMSTP	INF profile run with CMSTP
+104	claves	Volcado de LSASS vía comsvcs.dll	LSASS dump via comsvcs.dll
+105	quedarse	Creación de tarea programada	Scheduled task created
+106	ejecutar	Ejecución de procesos vía WMI	Process execution via WMI
+107	esconderse	Manipulación de Windows Defender	Windows Defender tampering
+108	romper	Borrado de instantáneas VSS	VSS snapshots deleted
+109	esconderse	Exclusión de Defender añadida con Add-MpPreference	Defender exclusion added with Add-MpPreference
+110	ejecutar	PowerShell con comando codificado	PowerShell with an encoded command
+111	subir	Bypass de UAC con fodhelper o computerdefaults	UAC bypass with fodhelper or computerdefaults
+112	subir	Bypass de UAC con eventvwr, sdclt o la clase Folder	UAC bypass with eventvwr, sdclt or the Folder class
+113	subir	Depurador en Image File Execution Options	Debugger in Image File Execution Options
+114	subir	Sustitución de binarios de accesibilidad	Accessibility binaries replaced
+115	subir	Escalada por suplantación de token (Potato, PrintSpoofer)	Token impersonation escalation (Potato, PrintSpoofer)
+116	subir	Servicio nuevo con binario en ruta de usuario	New service with a binary in a user path
+117	quedarse	Persistencia en clave Run vía registro	Run key persistence via the registry
+118	esconderse	Defensa antivirus desactivada vía registro	Antivirus defense disabled via the registry
+119	esconderse	Exclusiones de Defender añadidas vía registro	Defender exclusions added via the registry
+120	quedarse	Ejecutable soltado en la carpeta de inicio	Executable dropped in the Startup folder
+121	quedarse	Acceso directo nuevo en la carpeta de Inicio	New shortcut in the Startup folder
+122	esconderse	Ejecutable disfrazado de documento	Executable disguised as a document
+123	claves	Acceso a memoria de LSASS	LSASS memory access
+124	mando	Consulta DNS a dominio generado (posible DGA)	DNS query to a generated domain (possible DGA)
+125	subir	DLL cargada desde ruta de usuario	DLL loaded from a user path
+126	quedarse	Persistencia en Winlogon (Shell o Userinit)	Winlogon persistence (Shell or Userinit)
+127	quedarse	Persistencia en la clave Run de directivas del Explorador	Persistence in the Explorer policies Run key
+128	esconderse	Inyección en un proceso del sistema desde una carpeta de usuario	Injection into a system process from a user folder
+129	claves	Replicación DCSUAPI desde una cuenta que no es de máquina (DCSync)	DCSUAPI replication from a non-machine account (DCSync)
+130	claves	Ticket Kerberos con cifrado RC4 (Kerberoasting)	Kerberos ticket with RC4 encryption (Kerberoasting)
+131	quedarse	Alta en grupo privilegiado del dominio	Added to a privileged domain group
+132	quedarse	Servicio nuevo con intérprete o ruta escribible (7045)	New service with an interpreter or writable path (7045)
