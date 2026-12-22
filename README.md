@@ -2,6 +2,8 @@
 
 Portfolio de Rafael Gálvez Silipo · Ciberseguridad · Blue Team / SOC → https://ruby570bocadito.github.io/
 
-- `site-v2/`: código del portfolio actual (React + Vite, en español e inglés). `cd site-v2 && npm install && npm run build` lo prerenderiza y lo escribe en la raíz del repo, que es lo que publica GitHub Pages.
-- `site/`: código de la versión anterior, solo como archivo. No lo construyas: escribiría encima del sitio actual.
-- `cv.pdf`, `assets/` y `projects/`: archivos que se sirven tal cual.
+- Raíz (`index.html`, `en/`, `assets/`, `img/`, `media/`, `pantallas/`, `certs/`): el portfolio actual, ya compilado, en español e inglés.
+- `ruby/`: el portfolio anterior (diciembre de 2026), en https://ruby570bocadito.github.io/ruby/
+- `antiguo/`: el de noviembre de 2026, en https://ruby570bocadito.github.io/antiguo/
+- `site-v2/` y `site/`: código de las versiones anteriores, solo como archivo. No ejecutes su `build` ni su `publish`: escribirían encima del sitio actual.
+- `cv.pdf` y `projects/`: archivos que se sirven tal cual.
