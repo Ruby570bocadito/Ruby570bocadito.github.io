@@ -1,0 +1,254 @@
+{
+ "Rubí y zafiro son la misma piedra.": {
+  "una": 15.565,
+  "dos": 7.6676,
+  "parte": 4,
+  "izq": [
+   0.0781,
+   0.0625
+  ]
+ },
+ "Ruby and sapphire are one stone.": {
+  "una": 15.5171,
+  "dos": 8.707,
+  "parte": 3,
+  "izq": [
+   0.0781,
+   0.0313
+  ]
+ },
+ "Cada cara es una alarma.": {
+  "una": 11.5334,
+  "dos": 5.8273,
+  "parte": 3,
+  "izq": [
+   0.0313,
+   0.0625
+  ]
+ },
+ "Every facet is an alarm.": {
+  "una": 10.7067,
+  "dos": 5.2817,
+  "parte": 2,
+  "izq": [
+   0.0781,
+   0.0469
+  ]
+ },
+ "Prueba a atacarme.": {
+  "una": 8.943,
+  "dos": 4.6449,
+  "parte": 2,
+  "izq": [
+   0.0781,
+   0.0313
+  ]
+ },
+ "Try to attack me.": {
+  "una": 7.8539,
+  "dos": 4.9064,
+  "parte": 2,
+  "izq": [
+   0.0156,
+   0.0313
+  ]
+ },
+ "Hice cuatro herramientas.": {
+  "una": 12.018,
+  "dos": 6.5261,
+  "parte": 2,
+  "izq": [
+   0.0781,
+   0.0625
+  ]
+ },
+ "I built four tools.": {
+  "una": 7.6151,
+  "dos": 4.7631,
+  "parte": 2,
+  "izq": [
+   0.0781,
+   0.0156
+  ]
+ },
+ "Detecta": {
+  "una": 3.5553,
+  "izq": [
+   0.0781
+  ]
+ },
+ "Detect": {
+  "una": 3.0535,
+  "izq": [
+   0.0781
+  ]
+ },
+ "Analiza": {
+  "una": 3.3748,
+  "izq": [
+   0
+  ]
+ },
+ "Analyse": {
+  "una": 3.7141,
+  "izq": [
+   0
+  ]
+ },
+ "Investiga": {
+  "una": 4.1486,
+  "izq": [
+   0.0781
+  ]
+ },
+ "Investigate": {
+  "una": 5.1331,
+  "izq": [
+   0.0781
+  ]
+ },
+ "Refuerza": {
+  "una": 4.0601,
+  "izq": [
+   0.0781
+  ]
+ },
+ "Harden": {
+  "una": 3.3782,
+  "izq": [
+   0.0781
+  ]
+ },
+ "Así funciona mi laboratorio.": {
+  "una": 12.8737,
+  "dos": 6.8228,
+  "parte": 2,
+  "izq": [
+   0,
+   0.0625
+  ]
+ },
+ "This is how my lab works.": {
+  "una": 11.7745,
+  "dos": 6.4021,
+  "parte": 3,
+  "izq": [
+   0.0156,
+   0.0625
+  ]
+ },
+ "Siete semanas, siete hackatones.": {
+  "una": 15.3558,
+  "dos": 8.1288,
+  "parte": 2,
+  "izq": [
+   0.0313,
+   0.0156
+  ]
+ },
+ "Seven weeks, seven hackathons.": {
+  "una": 15.1344,
+  "dos": 8.6585,
+  "parte": 2,
+  "izq": [
+   0.0313,
+   0.0156
+  ]
+ },
+ "Quiero saber cómo funciona.": {
+  "una": 13.4014,
+  "dos": 7.17,
+  "parte": 2,
+  "izq": [
+   0.0313,
+   0.0156
+  ]
+ },
+ "I want to know how it works.": {
+  "una": 13.2386,
+  "dos": 6.8351,
+  "parte": 4,
+  "izq": [
+   0.0781,
+   0.0625
+  ]
+ },
+ "De piedra en bruto a zafiro.": {
+  "una": 12.5451,
+  "dos": 6.4393,
+  "parte": 3,
+  "izq": [
+   0.0781,
+   0.0625
+  ]
+ },
+ "From rough stone to sapphire.": {
+  "una": 14.0783,
+  "dos": 8.2931,
+  "parte": 3,
+  "izq": [
+   0.0781,
+   0
+  ]
+ },
+ "Formación y certificados.": {
+  "una": 11.6457,
+  "dos": 5.7393,
+  "parte": 2,
+  "izq": [
+   0.0781,
+   0.0156
+  ]
+ },
+ "Studies and certificates.": {
+  "una": 11.2417,
+  "dos": 5.4951,
+  "parte": 2,
+  "izq": [
+   0.0313,
+   0.0156
+  ]
+ },
+ "Qué sé hacer y dónde lo he hecho.": {
+  "una": 15.8499,
+  "dos": 8.8215,
+  "parte": 4,
+  "izq": [
+   0.0313,
+   0.0156
+  ]
+ },
+ "What I can do and where I did it.": {
+  "una": 14.9936,
+  "dos": 8.3314,
+  "parte": 4,
+  "izq": [
+   0,
+   0.0313
+  ]
+ },
+ "¿Hay sitio en vuestro SOC?": {
+  "una": 12.3821,
+  "dos": 6.2989,
+  "parte": 3,
+  "izq": [
+   0.0313,
+   0
+  ]
+ },
+ "Is there room in your SOC?": {
+  "una": 12.4258,
+  "dos": 6.1894,
+  "parte": 3,
+  "izq": [
+   0.0781,
+   0.0469
+  ]
+ },
+ "rafagasi09@gmail.com": {
+  "una": 10.699,
+  "izq": [
+   0
+  ]
+ }
+}

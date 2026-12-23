@@ -6,6 +6,7 @@ import {
 } from './textos.js';
 import reglas from './datos/reglas.json' with { type: 'json' };
 import ataques from './datos/ataques.json' with { type: 'json' };
+import medidas from './datos/medidas.json' with { type: 'json' };
 import { caras } from './gema/talla.js';
 
 /** El sitio que queda libre al final del camino: el hueco de una piedra igual, en los tonos del papel. */
@@ -33,6 +34,8 @@ const FUERA = 'target="_blank" rel="noopener"';
 export function pagina(lengua) {
   const L = lengua === 'en' ? 1 : 0;
   const t = (x) => esc(Array.isArray(x) ? x[L] : x);
+  /** Un texto con lo importante entre **asteriscos**: sale en negrita, para quien lee en diagonal. */
+  const rico = (x) => t(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   const r = L ? '../' : ''; // raíz de los ficheros públicos vista desde esta página
   const otra = L ? '../' : 'en/';
   const correo = `mailto:${ENLACES.correo}?subject=${encodeURIComponent(UI.asunto[L])}`;
@@ -41,8 +44,17 @@ export function pagina(lengua) {
   /** Una imagen que se abre en grande sin salir de la página (visor.js); sin JavaScript, en otra pestaña. */
   const amplia = (grupo, fichero, w, a, alt, clase = '') => `<a${clase ? ` class="${clase}"` : ''} href="${r}${fichero}" ${FUERA} data-visor="${grupo}"><img src="${r}${fichero}" width="${w}" height="${a}" alt="${t(alt)}" loading="lazy" decoding="async"></a>`;
 
+  /** Un titular tallado al ancho justo de su sitio (.titular en estilo.css; las medidas de su tinta, con tools/medidas.mjs).
+   *  `dos`: también en pantallas grandes va en dos líneas. `junto`: en grande, del mismo cuerpo que estos otros. */
+  const titular = (texto, { id = '', nivel = 'h2', dos = false, junto = [texto] } = {}) => {
+    const s = texto[L], m = medidas[s], palabras = s.split(' ');
+    if (!m) throw new Error(`Falta medir el titular «${s}»: node tools/medidas.mjs`);
+    const lineas = m.parte ? [palabras.slice(0, m.parte).join(' '), palabras.slice(m.parte).join(' ')] : [s];
+    return `<${nivel} class="titular${dos ? ' titular-dos' : ''}"${id ? ` id="${id}"` : ''} style="--una:${Math.max(...junto.map((x) => medidas[x[L]].una))};--dos:${m.dos || m.una}" data-rise><span class="renglones">${lineas.map((l, i) => `<span class="renglon" style="--izq:${m.izq[i]}">${esc(l)}</span>`).join(' ')}</span></${nivel}>`;
+  };
+
   /* ---------------------------------------------------------------- cabecera ---------------------------------------------- */
-  const enlacesMenu = MENU.map(([id, n]) => `<li><a href="#${id}">${t(n)}</a></li>`).join('');
+  const enlacesMenu = MENU.map(([id, n], i) => `<li style="--k:${i}"><a href="#${id}">${t(n)}</a></li>`).join('');
   const cabecera = `
 <a class="salto" href="#contenido">${t(UI.saltar)}</a>
 <header class="cabecera" id="cabecera">
@@ -61,12 +73,12 @@ export function pagina(lengua) {
   <h1 class="nombre"><span>${PORTADA.nombre[0]}</span> <span>${PORTADA.nombre[1]}</span></h1>
   <div class="portada-texto">
     <p class="frase" data-entra style="--i:1">${t(PORTADA.frase)}</p>
-    <p data-entra style="--i:2">${t(PORTADA.texto)}</p>
-    <p class="acciones" data-entra style="--i:3">
+    <p class="acciones" data-entra style="--i:2">
       <a class="boton" href="${correo}">${t(UI.escribeme)}</a>
       <button class="boton boton-3" type="button" data-recorrido>${t(RECORRIDO.boton)}</button>
-      <span><a class="enlace" href="${ENLACES.linkedin}" ${FUERA}>LinkedIn</a> <a class="enlace" href="${ENLACES.github}" ${FUERA}>GitHub</a></span>
     </p>
+    <p class="portada-mas" data-entra style="--i:3">${t(PORTADA.texto)}</p>
+    <p class="portada-redes" data-entra style="--i:3"><a class="enlace" href="${ENLACES.linkedin}" ${FUERA}>LinkedIn</a> <a class="enlace" href="${ENLACES.github}" ${FUERA}>GitHub</a></p>
   </div>
   <div class="hueco hueco-portada" data-hueco="portada" data-tocar></div>
   <button class="etiqueta" type="button" id="etiqueta" data-cara="${t(TALLADO.cara)}" data-van="${t(TALLADO.van)}" data-son="${t(TALLADO.son)}" hidden>
@@ -80,7 +92,7 @@ export function pagina(lengua) {
 <section class="piedra" id="piedra" aria-labelledby="t-piedra">
   <div class="fija">
     <div class="hueco hueco-piedra" data-hueco="piedra"></div>
-    <h2 id="t-piedra">${t(PIEDRA.titulo)}</h2>
+    ${titular(PIEDRA.titulo, { id: 't-piedra', dos: true })}
     <div class="piedra-texto">
       <p class="frase">${t(PIEDRA.frase)}</p>
       <p>${t(PIEDRA.texto)}</p>
@@ -114,9 +126,9 @@ export function pagina(lengua) {
   <div class="fija">
     <div class="reglas-cabeza">
       <div class="reglas-texto">
-        <h2 id="t-reglas">${t(REGLAS.titulo)}</h2>
-        <p>${t(REGLAS.texto)}</p>
-        <p>${t(REGLAS.cubre)}</p>
+        ${titular(REGLAS.titulo, { id: 't-reglas', dos: true })}
+        <p>${rico(REGLAS.texto)}</p>
+        <p>${rico(REGLAS.cubre)}</p>
         <div class="orden" id="orden" role="group" aria-label="${t(REGLAS.ordenar)}">${REGLAS.orden.map(([id, n], i) => `<button type="button" data-orden="${id}" aria-pressed="${!i}">${t(n)}</button>`).join('')}</div>
         <p class="orden-texto">${t(REGLAS.porGravedad).replace(/\{(\w+)\}/g, (_, s) => cuantas.find(([q]) => q === s)[1])}</p>
       </div>
@@ -128,8 +140,8 @@ export function pagina(lengua) {
         <p class="lectura-mitre"></p>
       </div>
       <div class="retos" id="retos">
-        <h3>${t(A.titulo)}</h3>
-        <p>${t(A.texto)}</p>
+        ${titular(A.titulo, { nivel: 'h3' })}
+        <p>${rico(A.texto)}</p>
         <div class="fichas">${fichasAtaque}</div>
       </div>
       <div class="asalto" id="asalto" role="group" tabindex="-1" data-salta="${t(A.salta)}" data-aviso="${t(A.aviso)}" data-nota="${t(A.nota)}" data-otra="${t(A.otra)}" data-volver="${t(A.volver)}" hidden></div>
@@ -164,14 +176,14 @@ export function pagina(lengua) {
   /* ------------------------------------------------------------- herramientas ---------------------------------------------- */
   const h = HERRAMIENTAS;
   // cada herramienta tiene su vídeo y dos capturas; interfaz.js los pone en la ventana grande o, en el móvil, dentro de su artículo
-  const pantallas = h.lista.map((x, i) => `<video class="pantalla" data-de="${x.id}" data-pantalla="${x.id}"${i ? '' : ' data-activa'} width="${x.w}" height="${x.h}" muted loop playsinline preload="none" poster="${r}media/${x.id}.webp" src="${r}media/${x.id}.mp4" aria-label="${t(x.alt)}"></video>${x.fotos.map(([f, w, a, , alt]) => `<a class="pantalla" data-de="${x.id}" data-pantalla="${f}" href="${r}pantallas/${f}.webp" ${FUERA} data-visor="${x.id}"><img src="${r}pantallas/${f}.webp" width="${w}" height="${a}" alt="${t(alt)}" loading="lazy" decoding="async"></a>`).join('')}`).join('');
+  const pantallas = h.lista.map((x, i) => `<div class="pantalla" data-de="${x.id}" data-pantalla="${x.id}"${i ? '' : ' data-activa'}><video width="${x.w}" height="${x.h}" muted loop playsinline preload="none" poster="${r}media/${x.id}.webp" src="${r}media/${x.id}.mp4" aria-label="${t(x.alt)}"></video></div>${x.fotos.map(([f, w, a, , alt]) => `<a class="pantalla" data-de="${x.id}" data-pantalla="${f}" href="${r}pantallas/${f}.webp" ${FUERA} data-visor="${x.id}"><img src="${r}pantallas/${f}.webp" width="${w}" height="${a}" alt="${t(alt)}" loading="lazy" decoding="async"></a>`).join('')}`).join('');
   const vistas = h.lista.map((x, i) => `<div class="vistas" role="group" aria-label="${t(h.pantallas)} ${esc(x.nombre)}" data-de="${x.id}"${i ? ' hidden' : ''}>${[[x.id, h.enMarcha], ...x.fotos.map(([f, , , n]) => [f, n])].map(([id, n], k) => `<button type="button" data-ver="${id}" aria-pressed="${!k}">${t(n)}</button>`).join('')}</div>`).join('');
   const articulos = h.lista.map((x) => `
       <article class="herramienta" data-herramienta="${x.id}">
-        <h3>${t(x.verbo)}</h3>
-        <div class="herramienta-foto"><noscript><img src="${r}media/${x.id}.webp" width="${x.w}" height="${x.h}" alt="${t(x.alt)}" loading="lazy">${x.fotos.map(([f, w, a, , alt]) => `<img src="${r}pantallas/${f}.webp" width="${w}" height="${a}" alt="${t(alt)}" loading="lazy">`).join('')}</noscript></div>
+        ${titular(x.verbo, { nivel: 'h3', junto: h.lista.map((y) => y.verbo) })}
+        <div class="herramienta-foto"><noscript><img src="${r}media/${x.id}.webp" width="${x.w}" height="${x.h}" alt="${t(x.alt)}" loading="lazy">${x.fotos.map(([f, w, a, , alt]) => `<img src="${r}pantallas/${f}.webp" width="${w}" height="${a}" alt="${t(alt)}" loading="lazy">`).join('')}</noscript><button class="amplia" type="button" aria-label="${t(UI.ampliar)}: ${esc(x.nombre)}"></button></div>
         <p class="frase">${t(x.llano)}</p>
-        <p>${t(x.tecnico)}</p>
+        <p>${rico(x.tecnico)}</p>
         <details class="tecnica">
           <summary><span>${t(h.ficha)}</span></summary>
           <dl>${x.ficha.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('')}</dl>
@@ -182,7 +194,7 @@ export function pagina(lengua) {
 <section class="herramientas" id="herramientas" aria-labelledby="t-herramientas">
   <div class="dentro">
     <div class="entrada">
-      <h2 id="t-herramientas" data-rise>${t(h.titulo)}</h2>
+      ${titular(h.titulo, { id: 't-herramientas' })}
       <p data-rise style="--i:1">${t(h.texto)}</p>
     </div>
     <div class="banco">
@@ -205,7 +217,7 @@ export function pagina(lengua) {
 <div class="suelo suelo-lab"><section class="laboratorio" id="laboratorio" aria-labelledby="t-laboratorio">
   <div class="dentro">
     <div class="entrada">
-      <h2 id="t-laboratorio" data-rise>${t(b.titulo)}</h2>
+      ${titular(b.titulo, { id: 't-laboratorio' })}
       <p data-rise style="--i:1">${t(b.texto)}</p>
     </div>
     <div class="lab-mapa">
@@ -240,7 +252,7 @@ export function pagina(lengua) {
         </div>
         <div class="hack-que">
           <p>${t(x.texto)}</p>
-          <p>${t(x.dato)}</p>
+          <p>${rico(x.dato)}</p>
           <p class="hack-enlaces">${enlaces(x.enlaces)}</p>
         </div>
         ${x.diplomas ? `<div class="hack-diplomas">${x.diplomas.map(([f, w, a, alt]) => amplia('diplomas', `certs/${f}.webp`, w, a, alt)).join('')}</div>` : ''}
@@ -249,7 +261,7 @@ export function pagina(lengua) {
 <section class="hackatones" id="hackatones" aria-labelledby="t-hackatones">
   <div class="dentro">
     <div class="entrada">
-      <h2 id="t-hackatones" data-rise>${t(k.titulo)}</h2>
+      ${titular(k.titulo, { id: 't-hackatones' })}
       <p data-rise style="--i:1">${t(k.texto)}</p>
     </div>
     <div class="mazo">
@@ -267,13 +279,13 @@ export function pagina(lengua) {
   const seccionSobre = `
 <section class="sobre" id="sobre" aria-labelledby="t-sobre">
   <div class="dentro">
-    <div class="sobre-foto" data-rise><img src="${r}img/avatar-sign.webp" width="800" height="1200" alt="${t(s.alt)}" loading="lazy" decoding="async"></div>
+    <div class="sobre-foto" data-rise><div class="sobre-marco"><img src="${r}img/avatar-sign.webp" width="800" height="1200" alt="${t(s.alt)}" loading="lazy" decoding="async"></div></div>
     <div class="sobre-texto">
-      <h2 id="t-sobre" data-rise>${t(s.titulo)}</h2>
+      ${titular(s.titulo, { id: 't-sobre', dos: true })}
       <p class="frase" data-rise style="--i:1">${t(s.texto2)}</p>
       <p data-rise style="--i:2">${t(s.texto)}</p>
       <p data-rise style="--i:3">${t(s.texto4)}</p>
-      <p data-rise style="--i:4">${t(s.texto3)}</p>
+      <p data-rise style="--i:4">${rico(s.texto3)}</p>
       <details class="rojo" data-rise style="--i:5">
         <summary><span>${t(s.rojo)}</span></summary>
         <p>${t(s.rojoTexto)}</p>
@@ -289,7 +301,7 @@ export function pagina(lengua) {
 <section class="camino" id="camino" aria-labelledby="t-camino">
   <div class="dentro">
     <div class="camino-cabeza">
-      <h2 id="t-camino" data-rise>${t(c.titulo)}</h2>
+      ${titular(c.titulo, { id: 't-camino', dos: true })}
       <p class="frase" data-rise style="--i:1">${t(c.texto)}</p>
     </div>
     <ol class="hitos">${c.hitos.map(([etapa, cuando, que, detalle], i) => `<li class="hito" style="--n:${i}"><div class="hueco hueco-hito" data-hito="${etapa}">${etapa === 'hueco' ? molde() : ''}</div><div class="hito-texto"><h3>${t(que)}</h3><p><strong>${t(cuando)}.</strong> ${t(detalle)}</p>${etapa === 'hueco' ? `<p><a class="enlace" href="#contacto">${t(c.enlace)}</a></p>` : ''}</div></li>`).join('')}</ol>
@@ -299,7 +311,7 @@ export function pagina(lengua) {
   const seccionFormacion = `
 <section class="formacion" id="formacion" aria-labelledby="t-formacion">
   <div class="dentro">
-    <h2 id="t-formacion" data-rise>${t(f.titulo)}</h2>
+    ${titular(f.titulo, { id: 't-formacion' })}
     <dl class="estudios">${f.estudios.map(([a, b], i) => `<div data-rise style="--i:${i}"><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('')}</dl>
     <div class="titulos"><ul class="certificados">${f.certificados.map(([id, w, a, n, q, alt], i) => `<li data-rise style="--i:${i}">${amplia('certificados', `certs/${id}.webp`, w, a, alt)}<h3>${t(n)}</h3><p>${t(q)}</p></li>`).join('')}</ul></div>
     <div class="otros">
@@ -307,7 +319,7 @@ export function pagina(lengua) {
       <ul>${f.otros.map(([id, w, a, n, de], i) => `<li data-rise style="--i:${i % 6}">${amplia('certificados', `certs/${id}.webp`, w, a, [`${f.diploma[0]}: ${Array.isArray(n) ? n[0] : n}, ${de}`, `${f.diploma[1]}: ${Array.isArray(n) ? n[1] : n}, ${de}`])}<p><strong>${t(n)}</strong> ${esc(de)}</p></li>`).join('')}</ul>
     </div>
     <div class="saber">
-      <h2 class="saber-titulo" data-rise>${t(f.saberTitulo)}</h2>
+      ${titular(f.saberTitulo, { id: 't-saber' })}
       <dl>${f.saber.map(([a, b], i) => `<div data-rise style="--i:${i}"><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('')}</dl>
       <h3 class="capacidades-titulo" data-rise>${t(f.listaTitulo)}</h3>
       <div class="capacidades">${f.lista.map(([n, por, l], i) => `<div data-rise style="--i:${i}"><h4>${t(n)}</h4><p>${t(por)}</p><ul>${l.map((x) => `<li>${t(x)}</li>`).join('')}</ul></div>`).join('')}</div>
@@ -320,9 +332,9 @@ export function pagina(lengua) {
 <div class="suelo"><section class="contacto" id="contacto" aria-labelledby="t-contacto">
   <div class="hueco hueco-contacto" data-hueco="contacto"></div>
   <div class="contacto-texto">
-    <h2 id="t-contacto">${t(CONTACTO.titulo)}</h2>
+    ${titular(CONTACTO.titulo, { id: 't-contacto' })}
     <p class="frase">${t(CONTACTO.texto)}</p>
-    <p class="correo"><a href="${correo}">${ENLACES.correo}</a></p>
+    <p class="correo" style="--una:${medidas[ENLACES.correo].una}"><a href="${correo}">${ENLACES.correo}</a></p>
     <p class="acciones">
       <button class="boton" type="button" data-copia="correo" data-hecho="${t(UI.copiado)}">${t(UI.copiar)}</button>
       ${cv('boton boton-2')}

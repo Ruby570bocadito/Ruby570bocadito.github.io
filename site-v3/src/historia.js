@@ -124,6 +124,11 @@ export async function historia(lienzo, { casillas, alEncender, alTallar }) {
     [M.laboratorio, M.laboratorioFin] = caja(S.laboratorio);
     [M.camino, M.caminoFin] = caja(S.camino);
     [M.contacto, M.contactoFin] = caja(S.contacto);
+    { // en el móvil la piedra va debajo del texto: se monta cuando se ve su sitio
+      const [a, b] = caja(huecos.contacto), abajo = W < 1180;
+      M.vuelve = abajo ? a + (b - a) * 0.08 : M.contacto + vh * 0.12;
+      M.vuelto = Math.min(abajo ? a + (b - a) * 1.22 : M.contacto + vh * 0.98, M.contactoFin - 4);
+    }
     lab.mide();
     M.tarde = M.escena ? 0 : vh * 0.05;
     { // en el móvil la piedra se va con la página y entra por el hueco siguiente; si los dos se ven a la vez (tableta), antes sale rodando
@@ -143,6 +148,7 @@ export async function historia(lienzo, { casillas, alEncender, alTallar }) {
   const sitio = { x: 0, y: 0, r: 1 };
   const raton = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, mx: 0, my: 0 };
   const extra = { x: 0, v: 0 }; // giro que da la mano
+  const pulso = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, mx: 0, my: 0 }; // en el móvil: lo que se inclina el teléfono
   let G = giro(0.25, -0.6, 0.18);
   let vuelta = 0.25;
   let sucio = true;
@@ -213,6 +219,21 @@ export async function historia(lienzo, { casillas, alEncender, alTallar }) {
   /* ------------------------------------------------------------------ el dedo y el ratón --------------------------------------- */
   const zona = document.querySelector('[data-tocar]');
   let arrastra = null;
+  // al inclinar el teléfono la piedra se queda quieta en el aire y la luz corre por dentro. En el iPhone haría
+  // falta pedir permiso: no se pide, no llega ningún aviso y la piedra gira sola igual
+  if (tactil && window.DeviceOrientationEvent) {
+    let cero = null;
+    addEventListener('deviceorientation', (e) => {
+      if (e.beta === null || e.gamma === null) return;
+      const [b, g] = [e.beta * Math.PI / 180, e.gamma * Math.PI / 180], a = -(screen.orientation?.angle || 0) * Math.PI / 180;
+      const [x, y, z] = [-Math.cos(b) * Math.sin(g), Math.sin(b), Math.cos(b) * Math.cos(g)]; // dónde está el cielo, visto desde el teléfono
+      const lado = Math.asin(clamp(-(x * Math.cos(a) - y * Math.sin(a)), -1, 1)), frente = Math.atan2(x * Math.sin(a) + y * Math.cos(a), z);
+      cero ??= [lado, frente];
+      const dl = lado - cero[0], df = Math.atan2(Math.sin(frente - cero[1]), Math.cos(frente - cero[1]));
+      cero[0] += dl * 0.012; cero[1] += df * 0.012; // la postura en la que se sujeta pasa a ser la de reposo
+      pulso.mx = clamp(dl / 0.45, -1, 1); pulso.my = clamp(df / 0.45, -1, 1);
+    });
+  }
   zona.addEventListener('pointermove', (e) => {
     raton.mx = clamp((e.clientX - sitio.x) / sitio.r, -1.4, 1.4); raton.my = clamp((e.clientY - sitio.y) / sitio.r, -1.4, 1.4);
     if (arrastra) {
@@ -309,11 +330,12 @@ export async function historia(lienzo, { casillas, alEncender, alTallar }) {
     if (!quieto) {
       vuelta += dt * 0.13;
       spring(raton.x, raton.mx, 40, 11, dt); spring(raton.y, raton.my, 40, 11, dt);
+      spring(pulso.x, pulso.mx, 60, 14, dt); spring(pulso.y, pulso.my, 60, 14, dt);
       if (!arrastra) { extra.x += extra.v * dt; extra.v *= Math.exp(-dt * 2.2); }
       posada += dt;
     } else posada = 9;
     const guinada = vuelta + extra.x + (enLab ? 0 : y * 0.0011);
-    G = giro(guinada, sitio.cabeceo + raton.y.x * 0.10, sitio.ladeo - raton.x.x * 0.07);
+    G = giro(guinada + pulso.x.x * 0.3, sitio.cabeceo + raton.y.x * 0.10 + pulso.y.x * 0.2, sitio.ladeo - raton.x.x * 0.07 - pulso.x.x * 0.26);
 
     /* colores */
     if (obra) meta.fill(0);
@@ -330,7 +352,7 @@ export async function historia(lienzo, { casillas, alEncender, alTallar }) {
       if (meta[c.i] < 0 || quieto) azul[c.i] = meta[c.i] = x > 0 ? 1 : 0;
       else if (Math.abs(x) > 0.03) meta[c.i] = x > 0 ? 1 : 0;
     }
-    const paso = quieto ? 1 : dt / 0.6;
+    const paso = quieto ? 1 : dt / (enContacto ? 0.3 : 0.6);
     for (let i = 0; i < N; i++) {
       azul[i] = meta[i] > azul[i] ? Math.min(meta[i], azul[i] + paso) : Math.max(meta[i], azul[i] - paso * 1.4);
       const suelo = i === encendida && !obra && zonaAhora === 'piedra' && y < vh ? 0.5 : 0; // la que se está contando se queda encendida
@@ -343,7 +365,7 @@ export async function historia(lienzo, { casillas, alEncender, alTallar }) {
     else {
       const g = enContacto ? null : grafico.getBoundingClientRect();
       const T = M.escena ? tramo(y, M.reglas + vh * 0.04, M.reglas + (M.reglasFin - vh - M.reglas) * 0.62) : 0;
-      const C = enContacto ? tramo(y + vh, M.contacto + vh * 0.12, Math.min(M.contacto + vh * 0.98, M.contactoFin - 4)) : 0;
+      const C = enContacto ? tramo(y + vh, M.vuelve, M.vuelto) : 0;
       const sigue = 1 - Math.exp(-dt * 13);
       for (let r = 0; r < N; r++) {
         const i = caraDe[r];
@@ -352,7 +374,8 @@ export async function historia(lienzo, { casillas, alEncender, alTallar }) {
         if (enContacto) {
           const s = suelo[i];
           v = 1 - clamp(C * 1.55 - suerte[i] * 0.55);
-          x = s[0] * W; yy = (0.06 + s[1] * 0.9) * vh; a = b = 11 * s[2];
+          if (W < 1180) { x = sitio.x + (s[0] - 0.5) * W * 1.2; yy = sitio.y + (s[1] - 0.42) * sitio.r * 2.9; } else { x = s[0] * W; yy = (0.06 + s[1] * 0.9) * vh; }
+          a = b = 11 * s[2];
         } else {
           const c = M.casillas[r];
           x = g.left + c[0]; yy = g.top + c[1]; a = c[2]; b = c[3];
@@ -456,6 +479,6 @@ export async function historia(lienzo, { casillas, alEncender, alTallar }) {
     get tallando() { return !!obra; },
     otra() { if (obra) { obra = null; alTallar?.(N); } tocada = reloj; siguiente('boton'); if (calm()) sucio = true; },
     /** Para las capturas y las pruebas. */
-    motor: m, sitio, apunta, mide, get nivel() { return nivel; }, get vuelo() { return vuelo; },
+    motor: m, sitio, apunta, mide, pulso, get nivel() { return nivel; }, get vuelo() { return vuelo; },
   };
 }

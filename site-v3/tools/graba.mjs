@@ -9,8 +9,8 @@ const a = process.argv.slice(2).filter((x) => !x.startsWith('--')), movil = proc
 const [url, salida, w = 1280, h = 720] = a;
 // [adónde, segundos de viaje, segundos de pausa]; las posiciones van en pantallas desde el principio de cada sección
 const RUTA = movil
-  ? [['main', 0, 0, 5.4], ['.piedra', .05, 1.8, .4], ['.piedra', .8, 1.8, .4], ['.reglas', .1, 1.6, .2], ['.reglas', 1.5, 3, .3], ['button.ficha', -.42, 1.4, 'ataque'], ['#herramientas', .5, 1.8, 1.2], ['#laboratorio', .95, 2.4, 1.6], ['#hackatones', .15, 2.2, .8], ['#sobre', 0, 1.6, .5], ['#camino', .1, 1.4, .8], ['#contacto', .1, 2.4, 2.4]]
-  : [['main', 0, 0, 5.6], ['.piedra', 0, 1.3, .1], ['.piedra', .62, 1.8, .3], ['.reglas', 0, 1.2, .1], ['.reglas', 1.02, 3.2, 'ataque'], ['#herramientas', .38, 1.3, .9], ['#herramientas', 1.6, 1.9, .5], ['#laboratorio', .08, 1.6, 2], ['#hackatones', .1, 1.4, 'capas'], ['.sobre', 0, 1, .4], ['#camino', 0, 1, 1.4], ['#formacion', .06, 1, .5], ['#contacto', .06, 1.8, 2.2]];
+  ? [['main', 0, 0, 5.2], ['.piedra', .05, 1.7, .9], ['.piedra', .8, 1.7, .3], ['.reglas', .1, 1.5, .9], ['.reglas', 1.35, 2.8, .3], ['button.ficha', -.42, 1.4, 'ataque'], ['#herramientas', .12, 1.6, 1], ['[data-herramienta="bluetardigrade"]', .25, 2, .4], ['[data-herramienta="shark"]', .08, 2.6, .8], ['[data-herramienta="sabueso"]', .08, 2.6, .6], ['#laboratorio', .95, 3.2, 1.4], ['#hackatones', .15, 2.2, 1], ['.sobre', 0, 1.8, .6], ['#camino', .1, 1.4, .8], ['#formacion', .05, 1.6, .5], ['.correo', -.02, 3, 2.6]]
+  : [['main', 0, 0, 5.4], ['.piedra', 0, 1.3, .6], ['.piedra', .62, 1.8, .3], ['.reglas', 0, 1.2, .7], ['.reglas', 1.02, 3.2, 'ataque'], ['#herramientas', .12, 1.4, 1.1], ['[data-herramienta="shark"]', -.22, 1.9, .7], ['[data-herramienta="adarve"]', -.22, 2.2, .6], ['#laboratorio', .08, 1.5, 2], ['#hackatones', .1, 1.5, 'capas'], ['.sobre', 0, 1.2, .8], ['#camino', 0, 1, 1.4], ['#formacion', .06, 1, .6], ['#contacto', .06, 1.8, 2.6]];
 const dir = mkdtempSync(join(tmpdir(), 'graba-'));
 const b = await Browser.launch({ width: +w, height: +h });
 const fotos = [];

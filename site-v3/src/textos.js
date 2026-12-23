@@ -138,12 +138,12 @@ export const REGLAS = {
   titulo: ['Cada cara es una alarma.', 'Every facet is an alarm.'],
   porGravedad: ['Por gravedad: {critical} críticas, {high} altas, {medium} medias, {low} bajas y {info} informativas.', 'By severity: {critical} critical, {high} high, {medium} medium, {low} low and {info} informational.'],
   texto: [
-    'La piedra tiene 132 caras porque mi detector de ataques, bluetardigrade, tiene 132 reglas escritas por mí. Cada una reconoce un truco concreto. Aquí están en el orden de un ataque.',
-    'The stone has 132 facets because my attack detector, bluetardigrade, has 132 rules that I wrote. Each one recognises one specific trick. Here they are in the order of an attack.',
+    'La piedra tiene 132 caras porque mi detector de ataques, bluetardigrade, tiene **132 reglas escritas por mí**. Cada una reconoce un truco concreto. Aquí están en el orden de un ataque.',
+    'The stone has 132 facets because my attack detector, bluetardigrade, has **132 rules that I wrote**. Each one recognises one specific trick. Here they are in the order of an attack.',
   ],
   cubre: [
-    'Cubren 81 técnicas y 13 de las 14 tácticas de MITRE ATT&CK, el catálogo de ataques que usa todo el sector.',
-    'They cover 81 techniques and 13 of the 14 tactics of MITRE ATT&CK, the attack catalogue the whole industry uses.',
+    'Cubren **81 técnicas** y **13 de las 14 tácticas de MITRE ATT&CK**, el catálogo de ataques que usa todo el sector.',
+    'They cover **81 techniques** and **13 of the 14 tactics of MITRE ATT&CK**, the attack catalogue the whole industry uses.',
   ],
   falta: [
     'La táctica que falta, desarrollo de recursos (TA0042), ocurre fuera de la red que vigilo.',
@@ -169,8 +169,8 @@ export const ATAQUES = {
   titulo: ['Prueba a atacarme.', 'Try to attack me.'],
   // 155 en total: 146 con alerta obligatoria y 9 en scenarios/benign (contadas el 22-12-2026)
   texto: [
-    'Cada cambio pasa 155 pruebas: 146 ataques simulados que tienen que saltar y 9 situaciones normales que no. Elige uno de los 13 más completos.',
-    'Every change goes through 155 tests: 146 simulated attacks that must fire and 9 normal situations that must not. Pick one of the 13 most complete.',
+    'Cada cambio pasa **155 pruebas**: 146 ataques simulados que tienen que saltar y 9 situaciones normales que no. Elige uno de los 13 más completos.',
+    'Every change goes through **155 tests**: 146 simulated attacks that must fire and 9 normal situations that must not. Pick one of the 13 most complete.',
   ],
   nota: [
     'Es lo que responde el motor real a actividad simulada: no se ejecuta nada.',
@@ -205,8 +205,8 @@ export const HERRAMIENTAS = {
         'bluetardigrade watches a company’s computers and warns of attacks.',
       ],
       tecnico: [
-        'Un sensor en Rust, un motor en Go y una consola en Next.js. Lleva mis 132 reglas, admite Sigma y YARA, y tiene 13 cadenas que juntan alertas sueltas en un solo ataque.',
-        'A sensor in Rust, an engine in Go and a console in Next.js. It carries my 132 rules, takes Sigma and YARA, and has 13 chains that join loose alerts into a single attack.',
+        'Un sensor en Rust, un motor en Go y una consola en Next.js. Lleva **mis 132 reglas**, admite **Sigma y YARA**, y tiene 13 cadenas que juntan alertas sueltas en un solo ataque.',
+        'A sensor in Rust, an engine in Go and a console in Next.js. It carries **my 132 rules**, takes **Sigma and YARA**, and has 13 chains that join loose alerts into a single attack.',
       ],
       alt: ['Consola de bluetardigrade: cola de alertas, grafo de investigación y flujo de eventos', 'bluetardigrade console: alert queue, investigation graph and event stream'],
       fotos: [
@@ -230,8 +230,8 @@ export const HERRAMIENTAS = {
         'SOC Shark turns network traffic into conversations and flags the odd ones.',
       ],
       tecnico: [
-        'Una alternativa a Wireshark escrita en Rust, para Windows, Linux y macOS. Reconoce túneles DNS, conexiones que se repiten como un latido y archivos disfrazados.',
-        'A Wireshark alternative written in Rust, for Windows, Linux and macOS. It recognises DNS tunnels, connections that repeat like a heartbeat and disguised files.',
+        '**Una alternativa a Wireshark escrita en Rust**, para Windows, Linux y macOS. Reconoce túneles DNS, conexiones que se repiten como un latido y archivos disfrazados.',
+        '**A Wireshark alternative written in Rust**, for Windows, Linux and macOS. It recognises DNS tunnels, connections that repeat like a heartbeat and disguised files.',
       ],
       alt: ['SOC Shark: conversaciones de red explicadas, estadísticas y mapa de la red', 'SOC Shark: explained network conversations, statistics and network map'],
       fotos: [
@@ -253,8 +253,8 @@ export const HERRAMIENTAS = {
         'Sabueso reconstructs an attack on Windows and writes the expert report.',
       ],
       tecnico: [
-        '25 módulos en Python para disco y memoria, sin tocar la prueba original. Con 261 registros de ataques reales detecta el 24 % con mis 15 reglas y el 74 % con las de la comunidad: publico las dos cifras.',
-        '25 Python modules for disk and memory, without touching the original evidence. On 261 logs of real attacks it detects 24% with my 15 rules and 74% with the community ones: I publish both figures.',
+        '**25 módulos en Python** para disco y memoria, sin tocar la prueba original. Con 261 registros de ataques reales detecta **el 24 % con mis 15 reglas y el 74 % con las de la comunidad**: publico las dos cifras.',
+        '**25 Python modules** for disk and memory, without touching the original evidence. On 261 logs of real attacks it detects **24% with my 15 rules and 74% with the community ones**: I publish both figures.',
       ],
       alt: ['Sabueso: caso abierto, hallazgos, matriz de técnicas, línea temporal e informes', 'Sabueso: open case, findings, technique matrix, timeline and reports'],
       fotos: [
@@ -276,8 +276,8 @@ export const HERRAMIENTAS = {
         'Adarve grades the security of a computer and fixes what is weak.',
       ],
       tecnico: [
-        '161 comprobaciones para Windows y Linux escritas en Go, 121 con arreglo automático. Revisar nunca cambia nada; arreglar guarda antes una copia.',
-        '161 checks for Windows and Linux written in Go, 121 with an automatic fix. Checking never changes anything; fixing saves a copy first.',
+        '**161 comprobaciones** para Windows y Linux escritas en Go, **121 con arreglo automático**. Revisar nunca cambia nada; arreglar guarda antes una copia.',
+        '**161 checks** for Windows and Linux written in Go, **121 with an automatic fix**. Checking never changes anything; fixing saves a copy first.',
       ],
       alt: ['Adarve: una muralla que sube de 74 a 89 % al simular los arreglos', 'Adarve: a wall that rises from 74 to 89% when the fixes are simulated'],
       fotos: [
@@ -365,7 +365,7 @@ export const HACKATONES = {
         'Cuatro jugadores con inteligencia artificial prueban tu videojuego antes que nadie y te enseñan dónde se va a atascar la gente.',
         'Four AI players try your video game before anyone else and show you where people are going to get stuck.',
       ],
-      dato: ['Encontró 27 de los 30 fallos que escondí a propósito. Lo hice yo solo, en una semana; los diplomas, del 5 de diciembre, van a nombre del proyecto.', 'It found 27 of the 30 flaws I had planted on purpose. I built it alone, in one week; the certificates, dated December 5, are issued to the project.'],
+      dato: ['Encontró **27 de los 30 fallos** que escondí a propósito. Lo hice yo solo, en una semana; los diplomas, del 5 de diciembre, van a nombre del proyecto.', 'It found **27 of the 30 flaws** I had planted on purpose. I built it alone, in one week; the certificates, dated December 5, are issued to the project.'],
       con: ['JavaScript, agentes de IA y la Meta Model API', 'JavaScript, AI agents and the Meta Model API'],
       enlaces: [[['Vídeo', 'Video'], 'https://youtu.be/ibNYpprsoWI'], ['Devpost', 'https://devpost.com/software/ghostrun'], [['Código', 'Code'], 'https://github.com/Ruby570bocadito/ghostrun']],
       diplomas: [['globalai-2nd-place', 950, 722, ['Diploma del 2.º puesto general', '2nd place overall certificate']], ['globalai-best-ai-agent', 955, 730, ['Diploma de Best AI Agent', 'Best AI Agent certificate']]],
@@ -379,7 +379,7 @@ export const HACKATONES = {
         'Una prueba de dos minutos, escribiendo con el dedo en el móvil, que orienta sobre señales de Alzheimer. Cuando no puede saberlo, lo dice.',
         'A two-minute check, writing with a finger on the phone, that screens for signs of Alzheimer’s. When it cannot tell, it says so.',
       ],
-      dato: ['La presenté yo solo en la categoría de IA y salud. El premio, del 21 de noviembre, se eligió entre más de 1.000 proyectos de más de 75 países.', 'I entered it alone, in the AI and health track. The award, on November 21, was chosen among more than 1,000 projects from more than 75 countries.'],
+      dato: ['La presenté yo solo en la categoría de IA y salud. El premio, del 21 de noviembre, se eligió entre **más de 1.000 proyectos de más de 75 países**.', 'I entered it alone, in the AI and health track. The award, on November 21, was chosen among **more than 1,000 projects from more than 75 countries**.'],
       con: ['Python, scikit-learn, React y Android', 'Python, scikit-learn, React and Android'],
       enlaces: [[['Vídeo', 'Video'], 'https://youtu.be/wcvMvbPzyQg'], [['Probar', 'Try it'], 'https://ruby570bocadito.github.io/Tinta-Veritas-AI-Hackaton/'], [['Código', 'Code'], 'https://github.com/Ruby570bocadito/Tinta-Veritas-AI-Hackaton']],
       diplomas: [['veritas-honorable-mention', 1280, 868, ['Diploma de la Mención de Honor', 'Honorable Mention certificate']]],
@@ -392,7 +392,7 @@ export const HACKATONES = {
         'Una pera de arcilla que vive en el móvil y frena las estafas antes de que se mueva el dinero. Está pensada para personas mayores y pregunta a la familia antes de cualquier paso arriesgado.',
         'A clay pear that lives in the phone and stops scams before any money moves. It is made for older people, and it asks the family before any risky step.',
       ],
-      dato: ['Reconoce el 91 % de 200 estafas que no había visto nunca, con un 4 % de falsas alarmas.', 'It recognises 91% of 200 scams it had never seen, with 4% false alarms.'],
+      dato: ['Reconoce **el 91 % de 200 estafas** que no había visto nunca, con un 4 % de falsas alarmas.', 'It recognises **91% of 200 scams** it had never seen, with 4% false alarms.'],
       con: ['Kotlin, Android e IA en el propio dispositivo', 'Kotlin, Android and on-device AI'],
       enlaces: [[['Vídeo', 'Video'], 'https://youtu.be/RylxfEh_EoI'], ['Web', 'https://ruby570bocadito.github.io/FriendlyPear/'], [['Código', 'Code'], 'https://github.com/Ruby570bocadito/FriendlyPear']],
       alt: ['FriendlyPear: un estafador al teléfono y la pera Peri con una lupa', 'FriendlyPear: a scammer on the phone and Peri the pear with a magnifying glass'],
@@ -404,7 +404,7 @@ export const HACKATONES = {
         'Cuando se cierra un programa de ayuda, nadie vigila los dominios a los que enlazaban sus páginas. Lapsed los encuentra, los comprueba y redacta avisos para los que siguen en riesgo: hay enlaces de usaid.gov que hoy llevan a apuestas.',
         'When an aid programme closes, nobody watches the domains its pages linked to. Lapsed finds them, checks them and drafts warnings for the ones still at risk: there are usaid.gov links that now lead to gambling.',
       ],
-      dato: ['820 dominios comprobados: 50 habían caducado (6,1 %) y 9 servían apuestas. Como control, otros 498 del Banco Mundial. Es el más cercano a un SOC: inteligencia de amenazas.', '820 domains checked: 50 had lapsed (6.1%) and 9 were serving gambling. As a control, another 498 from the World Bank. It is the closest to SOC work: threat intelligence.'],
+      dato: ['**820 dominios comprobados**: 50 habían caducado (6,1 %) y 9 servían apuestas. Como control, otros 498 del Banco Mundial. Es el más cercano a un SOC: inteligencia de amenazas.', '**820 domains checked**: 50 had lapsed (6.1%) and 9 were serving gambling. As a control, another 498 from the World Bank. It is the closest to SOC work: threat intelligence.'],
       con: ['Python, OSINT y RDAP', 'Python, OSINT and RDAP'],
       enlaces: [[['Vídeo', 'Video'], 'https://youtu.be/Ad6YvAR3mbo'], [['Web y comprobador', 'Site and checker'], 'https://ruby570bocadito.github.io/lapsed/'], [['Código', 'Code'], 'https://github.com/Ruby570bocadito/lapsed']],
       alt: ['Lapsed: el mismo enlace de usaid.gov en 2024 y en 2026, ahora con lotería', 'Lapsed: the same usaid.gov link in 2024 and in 2026, now selling lottery'],
@@ -416,7 +416,7 @@ export const HACKATONES = {
         'Una app que sabe qué respuesta equivocada vas a dar, porque encuentra la regla que se esconde detrás de tus errores.',
         'An app that knows which wrong answer you are about to give, because it finds the rule hiding behind your mistakes.',
       ],
-      dato: ['140 errores típicos escritos como reglas, para edades de 8 a 18 años, sin conexión.', '140 typical mistakes written as rules, for ages 8 to 18, offline.'],
+      dato: ['**140 errores típicos** escritos como reglas, para edades de 8 a 18 años, sin conexión.', '**140 typical mistakes** written as rules, for ages 8 to 18, offline.'],
       con: ['TypeScript, inferencia bayesiana y síntesis de programas', 'TypeScript, Bayesian inference and program synthesis'],
       enlaces: [[['Vídeo', 'Video'], 'https://youtu.be/lGfQpL4aVEo'], [['Probar', 'Try it'], 'https://errata-two.vercel.app'], [['Código', 'Code'], 'https://github.com/Ruby570bocadito/errata']],
       alt: ['Errata: un sobre con la respuesta equivocada ya escrita dentro', 'Errata: an envelope with the wrong answer already written inside'],

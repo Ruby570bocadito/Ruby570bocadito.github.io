@@ -10,7 +10,8 @@
     var vista = sessionStorage.getItem('tallada') === '1' && !(viaje && viaje.type === 'reload');
   } catch (e) { /* sin almacenamiento: se talla otra vez */ }
   if (vista || matchMedia('(prefers-reduced-motion: reduce)').matches) raiz.classList.add('tallada');
-  else { // su foto, cuanto antes: se ve mientras la tarjeta gráfica prepara la de verdad
+  else { // su foto, cuanto antes: se ve mientras la tarjeta gráfica prepara la de verdad. Y el nombre se talla a la vez (main.js)
+    raiz.classList.add('estrena');
     var foto = document.createElement('link');
     foto.rel = 'preload'; foto.as = 'image'; foto.href = document.currentScript.src.replace('idioma.js', 'img/gema-llega.webp');
     document.head.appendChild(foto);

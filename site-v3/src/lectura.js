@@ -28,8 +28,12 @@ export function lectura() {
   const porGravedad = [...$('#gravedades').children].map((g) => indices.filter((r) => reglas[r].s === g.dataset.s));
   const montones = (graves = grafico.hasAttribute('data-gravedad')) => (graves ? porGravedad : porPasos);
   const d = caja.dataset;
-  const [fFrase, fRegla, fMitre] = caja.children;
   let actual = -1, manos = false, tomado = false, avisa = null; // tomado: el gráfico es de un ataque (asalto.js)
+  const escribe = ([frase, regla, mitre], x) => {
+    frase.textContent = `${d.salta} ${x.frase}.`;
+    regla.textContent = `${d.regla} ${d.abre}${x.nombre}${d.cierra}, ${d.gravedad} ${x.gravedad}.`;
+    mitre.textContent = x.tecnica ? `${x.oficial}. ${d.tecnica} ${x.tecnica} ${d.mitre}.` : `${d.sin}.`;
+  };
 
   function elige(r, { foco = false, quieto = false } = {}) {
     if (r === actual) return;
@@ -41,12 +45,31 @@ export function lectura() {
     c.tabIndex = 0;
     if (foco) c.focus({ preventScroll: true });
     for (const p of pasos.children) p.toggleAttribute('data-activo', p.contains(c));
-    cambia(caja, () => {
-      fFrase.textContent = `${d.salta} ${x.frase}.`;
-      fRegla.textContent = `${d.regla} ${d.abre}${x.nombre}${d.cierra}, ${d.gravedad} ${x.gravedad}.`;
-      fMitre.textContent = x.tecnica ? `${x.oficial}. ${d.tecnica} ${x.tecnica} ${d.mitre}.` : `${d.sin}.`;
-    }, quieto);
+    cambia(caja, () => escribe(caja.children, x), quieto);
   }
+  // en el móvil el panel va encima del gráfico: guarda el alto de la regla más larga, y así la página no se mueve al cambiar de una a otra
+  const chico = matchMedia('(max-width: 1179px)');
+  let medido = 0;
+  function guarda() {
+    if (medido === innerWidth) return;
+    medido = innerWidth;
+    if (!chico.matches) { caja.style.removeProperty('--alto'); return; }
+    const pruebas = document.createElement('div');
+    pruebas.setAttribute('aria-hidden', 'true');
+    pruebas.style.cssText = `position:absolute;left:0;top:0;visibility:hidden;width:${caja.offsetWidth}px`;
+    for (const x of reglas) {
+      const c = caja.cloneNode(true);
+      c.removeAttribute('id'); c.style.cssText = 'position:static;margin:0;--alto:0px';
+      escribe(c.children, x);
+      pruebas.append(c);
+    }
+    caja.after(pruebas);
+    const alto = Math.max(...[...pruebas.children].map((c) => c.offsetHeight));
+    pruebas.remove();
+    caja.style.setProperty('--alto', `${alto}px`);
+  }
+  (document.fonts?.ready || Promise.resolve()).then(guarda);
+  addEventListener('resize', guarda);
   const usa = () => { if (!manos) { manos = true; caja.setAttribute('aria-live', 'polite'); } if (tomado) avisa?.(); };
 
   // ratón y dedo: vale con caer cerca de una casilla

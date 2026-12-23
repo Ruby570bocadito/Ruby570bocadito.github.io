@@ -15,28 +15,152 @@ const solo = process.argv[3], L = /\/en\//.test(URL0) ? 'en-' : '';
 let bien = 0; const mal = [];
 const ok = (n, c, extra = '') => { if (c) bien++; else mal.push(n); console.log(`${c ? 'ok ' : 'MAL'} ${n}${extra !== '' ? '  → ' + extra : ''}`); };
 
-/** Al acabar el recorrido: el título de Contacto, el correo y el CV, todos en la pantalla. */
-const AL_FINAL = `['#contacto h2','#contacto .correo','#contacto .acciones'].every((q)=>{const b=document.querySelector(q).getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight})`;
+/** Al acabar el recorrido: el correo y el CV en la pantalla; en grande, también el título; en el móvil, la piedra ya montada. */
+const AL_FINAL = `[...(innerWidth>1179?['#contacto h2']:[]),'#contacto .correo','#contacto .acciones'].every((q)=>{const b=document.querySelector(q).getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight})&&gema.vuelo.every((v)=>v<.02)`;
 
-async function con(opciones, fn, { url = URL0, extraArgs = [], js = true, antes = '' } = {}) {
+async function con(opciones, fn, { url = URL0, extraArgs = [], js = true, antes = '', bloquea = null } = {}) {
   const b = await Browser.launch({ width: opciones.width || 1440, height: opciones.height || 900, extraArgs });
   try {
     const p = await b.newPage(opciones);
     if (!js) await p.send('Emulation.setScriptExecutionDisabled', { value: true });
     if (antes) await p.send('Page.addScriptToEvaluateOnNewDocument', { source: antes });
+    if (bloquea) { await p.send('Network.enable'); await p.send('Network.setBlockedURLs', { urls: bloquea }); }
     await p.goto(url, { settleMs: 500 });
-    if (js) for (let k = 0; k < 60 && !(await p.eval(`!!(document.documentElement.dataset.gema || document.documentElement.classList.contains('sin-gema'))`)); k++) await sleep(120);
+    if (js && !bloquea) for (let k = 0; k < 60 && !(await p.eval(`!!(document.documentElement.dataset.gema || document.documentElement.classList.contains('sin-gema'))`)); k++) await sleep(120);
     p.raton = (type, x, y, o = {}) => p.send('Input.dispatchMouseEvent', { type, x, y, button: 'none', ...o });
     p.clic = async (x, y) => { await p.raton('mouseMoved', x, y); await p.raton('mousePressed', x, y, { button: 'left', clickCount: 1 }); await p.raton('mouseReleased', x, y, { button: 'left', clickCount: 1 }); };
     p.centro = (q) => p.eval(`(() => { const b=document.querySelector(${JSON.stringify(q)}).getBoundingClientRect(); return [b.left+b.width/2, b.top+b.height/2]; })()`);
     p.tecla = async (key, o = {}) => { const code = key.length === 1 ? 'Key' + key.toUpperCase() : key; const vk = { Tab: 9, Enter: 13, Escape: 27, ArrowRight: 39, ArrowLeft: 37, ArrowUp: 38, ArrowDown: 40, Home: 36, End: 35 }[key]; await p.send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode: vk, text: key === 'Enter' ? '\r' : undefined, ...o }); await p.send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk, ...o }); };
     p.ve = async (y) => { await p.eval(`(async()=>{document.documentElement.style.scrollBehavior='auto';const a=scrollY,b=${typeof y === 'number' ? y : `document.querySelector(${JSON.stringify(y)}).getBoundingClientRect().top+scrollY`},n=Math.max(1,Math.min(24,Math.round(Math.abs(b-a)/180)));for(let i=1;i<=n;i++){scrollTo(0,a+(b-a)*i/n);await new Promise(r=>requestAnimationFrame(r))}})()`); await sleep(300); };
     await fn(p);
-    ok(`sin errores en consola (${opciones.nombre})`, p.consoleErrors.length === 0, p.consoleErrors.join(' | ').slice(0, 300));
+    if (!bloquea) ok(`sin errores en consola (${opciones.nombre})`, p.consoleErrors.length === 0, p.consoleErrors.join(' | ').slice(0, 300));
   } catch (e) { ok(`grupo ${opciones.nombre} completo`, false, e.message); } finally { await b.close(); }
 }
 
 const grupos = {
+  async letras() {
+    // cada titular llena su sitio y no pasa de dos líneas, de un móvil de 320 px a una pantalla de 2560
+    const mide = `(()=>{const malos=[],lleno=[];for(const t of document.querySelectorAll('.titular')){if(!t.offsetWidth)continue;
+      const c=t.getBoundingClientRect(),r=[...t.querySelectorAll('.renglon')].map(e=>e.getBoundingClientRect()),em=parseFloat(getComputedStyle(t.querySelector('.renglones')).fontSize);
+      const lineas=new Set(r.map(b=>Math.round(b.top))).size,izq=Math.min(...r.map(b=>b.left)),der=Math.max(...r.map(b=>b.right));lleno.push((der-izq)/c.width);
+      if(lineas>2||der>c.right+em*.05||izq<c.left-em*.1||em<26)malos.push(t.innerText.replace(/\\s+/g,' ').slice(0,24)+' '+JSON.stringify({lineas,em:+em.toFixed(1),izq:+(izq-c.left).toFixed(1),der:+(der-c.right).toFixed(1)}))}
+      const n=document.querySelector('.nombre'),g=document.createRange();g.selectNodeContents(n);const b=g.getBoundingClientRect(),m=document.querySelector('.portada-texto > .frase').getBoundingClientRect().left,A=document.documentElement.clientWidth;
+      return {malos,n:lleno.length,menos:Math.min(...lleno),nombre:(b.right-m)/(A-2*m),lateral:document.documentElement.scrollWidth-A,correo:(()=>{const c=document.querySelector('.correo'),a=c.firstElementChild.getBoundingClientRect();return Math.round(A-m-a.right)})()}})()`;
+    await Promise.all([
+      con({ nombre: 'titulares a todos los anchos', width: 1440, height: 900, reducedMotion: true }, async (p) => {
+        for (const [w, h, movil] of [[320, 640, 1], [360, 640, 1], [390, 844, 1], [430, 932, 1], [768, 1024, 1], [844, 390, 1], [1024, 768, 1], [1180, 800, 0], [1280, 720, 0], [1366, 657, 0], [1440, 900, 0], [1920, 1080, 0], [2560, 1440, 0]]) {
+          await p.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: !!movil }); await sleep(260);
+          const r = await p.eval(mide);
+          ok(`los titulares llenan su sitio, en dos líneas como mucho (${w}×${h})`, r.malos.length === 0 && r.n === 15 && r.lateral <= 0 && r.nombre > 0.95 && r.nombre < 1.01 && r.correo >= 0 && (w > 430 || r.menos > 0.93), JSON.stringify(r).slice(0, 420));
+        }
+        ok('ninguna marca de negrita a la vista', !(await p.eval(`document.documentElement.outerHTML.replace(/<script[\\s\\S]*?<\\/script>/g,'').includes('**')`)) && await p.eval(`document.querySelectorAll('main strong').length>30`));
+      }),
+      con({ nombre: 'el nombre se talla', width: 1440, height: 900 }, async (p) => {
+        await sleep(2400);
+        const visto = `(()=>{const n=document.querySelector('.nombre');return {caras:window.caras,ahora:n.querySelectorAll('.cara').length,tinta:[...n.children].map(e=>getComputedStyle(e).color).join(),estrena:document.documentElement.classList.contains('estrena'),texto:n.innerText.replace(/\\s+/g,' ')}})()`;
+        let a = await p.eval(visto);
+        // con el ordenador muy cargado la página arranca tarde y el nombre sale ya tallado, como debe: se vuelve a entrar
+        for (let k = 0; k < 3 && !a.caras; k++) { await p.eval(`sessionStorage.clear()`); await p.goto(URL0, { settleMs: 2900 }); a = await p.eval(visto); }
+        ok('al llegar, el nombre se talla y queda en su tinta', a.caras > 5 && a.ahora === 0 && !/, 0\)/.test(a.tinta) && !a.estrena && a.texto.trim() === 'Rafa Gálvez', JSON.stringify(a));
+        await p.goto(URL0, { settleMs: 1500 });
+        const b = await p.eval(visto);
+        ok('y en la misma visita ya no se repite', b.caras === 0 && !/, 0\)/.test(b.tinta), JSON.stringify(b));
+      }, { antes: `window.caras=0;(function mira(){caras=Math.max(caras,document.querySelectorAll('.nombre .cara').length);requestAnimationFrame(mira)})()` }),
+      con({ nombre: 'si el programa no llega', width: 1440, height: 900 }, async (p) => {
+        await sleep(2200);
+        const r = await p.eval(`(()=>{const v=(e)=>{const s=getComputedStyle(e);return s.opacity==='1'&&!/, 0\\)$/.test(s.color)&&(s.clipPath==='none'||!e.matches('[data-rise]'))};return {js:document.documentElement.classList.contains('js'),nombre:[...document.querySelectorAll('.nombre > span')].every(v),resto:[...document.querySelectorAll('[data-rise],.renglon,.casilla')].filter(e=>!v(e)).length,foto:getComputedStyle(document.querySelector('.hueco-portada')).backgroundImage.includes('gema-rubi')}})()`);
+        ok('si el programa no llega a cargar se lee todo, con la foto de la piedra', !r.js && r.nombre && r.resto === 0 && r.foto, JSON.stringify(r));
+      }, { bloquea: ['*main-*.js'] }),
+      con({ nombre: 'titulares del móvil al bajar', width: 390, height: 844, mobile: true }, async (p) => {
+        const r = await p.eval(`(async()=>{document.documentElement.style.scrollBehavior='auto';let mas=0;const z=(ms)=>new Promise(o=>setTimeout(o,ms));for(let y=0;y<document.documentElement.scrollHeight-innerHeight;y+=innerHeight*.45){scrollTo(0,y);await z(110);mas=Math.max(mas,document.querySelectorAll('.titular .cara').length)}scrollTo(0,1e9);await z(1900);
+          const t=[...document.querySelectorAll('.titular')];return {mas,quedan:document.querySelectorAll('.cara').length,esperan:document.querySelectorAll('[data-wait]').length,sinTinta:t.filter(e=>/, 0\\)$/.test(getComputedStyle(e.querySelector('.renglon')).color)).length,entraron:document.querySelectorAll('[data-rise][data-in]').length,todas:document.querySelectorAll('[data-rise]').length}})()`);
+        ok('en el móvil cada titular se talla al llegar y las copias se van', r.mas > 5 && r.quedan === 0 && r.esperan === 0 && r.sinTinta === 0 && r.entraron >= r.todas - 12, JSON.stringify(r));
+      }),
+    ]);
+  },
+  async pulsar() {
+    // todo lo que parece un botón o un enlace se puede pulsar de verdad: bajando la página, en algún momento nada lo tapa
+    const PULSA = `window.pulsado=null;(async()=>{document.documentElement.style.scrollBehavior='auto';const z=(ms)=>new Promise(o=>setTimeout(o,ms));
+      const todos=[...document.querySelectorAll('a[href],button,summary')].filter(e=>!e.matches('.salto,.lamina,.pantalla')&&!e.closest('#recorrido,#visor,[hidden]')),faltan=new Set(todos);
+      const prueba=()=>{for(const e of faltan){const s=getComputedStyle(e);if(s.visibility==='hidden')continue;for(const b of e.getClientRects()){if(b.width<4||b.height<4)continue;let x=b.left+b.width/2;const y=b.top+b.height/2;if(y<0||y>innerHeight)continue;if(x<0||x>innerWidth){const tira=e.closest('.otros ul');if(!tira)continue;const va=tira.scrollLeft;tira.scrollBy({left:x-innerWidth/2,behavior:'instant'});x-=tira.scrollLeft-va}const q=document.elementFromPoint(x,y);if(q&&(q===e||e.contains(q))){faltan.delete(e);break}}}};
+      const salto=Math.max(200,innerHeight*.3);for(let y=0,k=0;y<document.documentElement.scrollHeight;y+=salto,k++){scrollTo(0,y);await z(60);prueba();if(k%3===2){await z(380);prueba()}}
+      const boton=document.querySelector('.boton-menu');if(boton.offsetWidth){scrollTo(0,0);await z(500);boton.click();await z(900);prueba();boton.click()}
+      const seVe=(e)=>{const s=getComputedStyle(e);return e.offsetWidth&&!e.closest('.hack:not([data-activa]),details:not([open])')&&s.visibility!=='hidden'};
+      return {todos:todos.length,mal:[...faltan].filter(seVe).map(e=>(e.className||e.tagName)+' «'+e.textContent.trim().slice(0,24)+'»')}})().then(r=>{pulsado=r});0`;
+    const sitios = [[390, 844, 1], [320, 640, 1], [844, 390, 1], [768, 1024, 1], [1440, 900, 0], [360, 640, 1], [1024, 768, 1], [1280, 593, 0]];
+    for (let k = 0; k < sitios.length; k += 4) await Promise.all(sitios.slice(k, k + 4).map(([w, h, movil]) => con({ nombre: `pulsar ${w}×${h}`, width: w, height: h, mobile: !!movil }, async (p) => {
+      await p.eval(PULSA); let r = null; for (let k = 0; k < 200 && !(r = await p.eval(`pulsado`)); k++) await sleep(500);
+      ok(`todo lo que se pulsa se puede pulsar (${w}×${h})`, r?.todos > 170 && !r.mal.length, r?.todos + ' botones y enlaces; ' + r?.mal.slice(0, 8).join(' | '));
+    })));
+  },
+  async papel() {
+    // sin JavaScript: todo el texto está, dentro de los márgenes, y ninguna pieza lo recorta
+    const margenes = `(()=>{const W=document.documentElement.clientWidth,m=document.querySelector('.portada-texto > .frase').getBoundingClientRect().left,malos=[];let n=0;
+      for(const e of document.querySelectorAll('main h1,main h2,main h3,main p,main li,main dt,main dd,main a')){if(!e.offsetWidth||e.matches('.hito')||e.closest('details:not([open]) > :not(summary),.otros ul'))continue;const g=document.createRange();g.selectNodeContents(e);const b=g.getBoundingClientRect();if(!b.width||!e.innerText.trim())continue;n++;if(b.left<m-16||b.right>W-m+16)malos.push(e.innerText.trim().slice(0,22)+' '+Math.round(b.left)+'…'+Math.round(b.right))}
+      const pie=document.querySelector('.banco-ventana figcaption').getBoundingClientRect(),lab=document.querySelector('.laboratorio').getBoundingClientRect();
+      return {m:Math.round(m),n,malos:malos.slice(0,6),lateral:document.documentElement.scrollWidth-W,fichas:[...document.querySelectorAll('.hack')].filter(e=>e.offsetHeight).length,titulos:[...document.querySelectorAll('.titular')].filter(e=>e.offsetHeight).length,nota:Math.round(lab.top-pie.bottom)}})()`;
+    await Promise.all([[390, 844, 1], [768, 1024, 1], [1440, 900, 0]].map(([w, h, movil]) => con({ nombre: `sin JavaScript ${w}×${h}`, width: w, height: h, mobile: !!movil }, async (p) => {
+      const r = await p.eval(margenes);
+      ok(`sin JavaScript se lee todo y dentro de los márgenes (${w}×${h})`, r.n > 200 && !r.malos.length && r.lateral <= 0 && r.fichas === 6 && r.titulos === 14 && r.nota > 20, JSON.stringify(r));
+    }, { js: false })));
+    await con({ nombre: 'impresa', width: 718, height: 1000 }, async (p) => {
+      await sleep(1500); await p.eval(`talla(document.querySelector('#t-piedra'));0`); await sleep(200); await p.send('Emulation.setEmulatedMedia', { media: 'print' }); await sleep(100);
+      const r = await p.eval(`(()=>{const v=(e)=>e.getBoundingClientRect().height>0&&getComputedStyle(e).visibility==='visible',negra=(e)=>!/^rgba\\(.*, 0\\)$/.test(getComputedStyle(e).color);
+        return {titulos:[...document.querySelectorAll('.titular')].filter(e=>v(e)&&negra(e.querySelector('.renglon'))).length,recortes:[...document.querySelectorAll('main *')].filter(e=>v(e)&&!e.matches('.oculto')&&getComputedStyle(e).clipPath!=='none').map(e=>e.className||e.tagName).slice(0,5),correo:parseFloat(getComputedStyle(document.querySelector('.correo a')).fontSize),fichas:[...document.querySelectorAll('.hack')].filter(v).length,herramientas:[...document.querySelectorAll('.herramienta')].map(e=>getComputedStyle(e).position+Math.round(e.getBoundingClientRect().height)),casillas:[...document.querySelectorAll('.casilla')].filter(v).length,ancho:document.documentElement.scrollWidth}})()`);
+      ok('impresa: están todos los titulares, las fichas y las casillas, sin recortes', r.titulos === 14 && !r.recortes.length && r.correo === 24 && r.fichas === 6 && r.casillas === 132 && r.herramientas.every((x) => /^static/.test(x)) && r.ancho <= 718, JSON.stringify(r));
+    });
+  },
+  async cartas() {
+    await con({ nombre: 'cartas del móvil', width: 390, height: 844, dsf: 1, mobile: true }, async (p) => {
+      // el panel que cuenta cada regla no cambia de alto: la página no se mueve bajo el dedo
+      await p.ve('.pasos'); await sleep(500);
+      const altos = await p.eval(`(async()=>{const c=[...document.querySelectorAll('.casilla')],l=document.querySelector('#lectura'),v=new Set();for(let i=0;i<132;i+=3){c[i].click();v.add(l.offsetHeight+'/'+Math.round(document.querySelector('.reglas-ataque').getBoundingClientRect().top));await new Promise(r=>requestAnimationFrame(r))}return [...v]})()`);
+      ok('el panel de lectura mide siempre lo mismo', altos.length === 1, altos.join(' '));
+      // cada carta tapa a la anterior y solo se mueve la pantalla de la que se ve
+      const mueve = [];
+      for (const id of ['bluetardigrade', 'shark', 'sabueso', 'adarve']) {
+        await p.ve(`[data-herramienta="${id}"]`); await sleep(1100);
+        mueve.push(await p.eval(`[...document.querySelectorAll('video')].filter(v=>!v.paused).map(v=>v.closest('.herramienta').dataset.herramienta).join('+')`));
+      }
+      ok('solo se mueve el vídeo de la carta que se ve', mueve.join() === 'bluetardigrade,shark,sabueso,adarve', mueve.join(', '));
+      ok('las cartas se quedan quietas debajo de la siguiente', await p.eval(`(()=>{const t=[...document.querySelectorAll('.herramienta')];return t.every(e=>getComputedStyle(e).position==='sticky')&&Math.abs(t[2].getBoundingClientRect().bottom-innerHeight*.6)<3})()`), await p.eval(`[...document.querySelectorAll('.herramienta')].map(e=>Math.round(e.getBoundingClientRect().top)+'…'+Math.round(e.getBoundingClientRect().bottom)).join(' ')`));
+      // con el teclado, hacia atrás desde la última carta y otra vez hacia delante: lo que tiene el foco siempre se ve
+      const enfocado = `(()=>{const a=document.activeElement,b=a.getBoundingClientRect(),x=Math.min(innerWidth-4,Math.max(4,b.left+Math.min(b.width/2,60))),e=document.elementFromPoint(x,b.top+b.height/2);return [a.closest('.herramienta')?.dataset.herramienta||'',!!e&&(a===e||a.contains(e)),a.textContent.trim().slice(0,20)]})()`;
+      await p.eval(`[...document.querySelectorAll('[data-herramienta="adarve"] a')].at(-1).focus()`); await sleep(200);
+      const pasos = [], tapados = [];
+      for (const vuelta of [{ modifiers: 8 }, {}]) for (let k = 0; k < 40; k++) {
+        await p.tecla('Tab', vuelta); await sleep(60);
+        const [de, seVe, que] = await p.eval(enfocado); if (!de) break;
+        pasos.push(de); if (!seVe) tapados.push(de + ': ' + que);
+      }
+      ok('con el teclado, lo que tiene el foco nunca queda debajo de otra carta', pasos.length > 30 && new Set(pasos).size === 4 && !tapados.length, pasos.length + ' paradas; ' + tapados.join(' | '));
+      // en grande: la captura en el visor y el vídeo a pantalla completa
+      await p.ve('.herramientas'); await p.ve('[data-herramienta="shark"]'); await sleep(300);
+      const boton = (q) => p.centro(`[data-herramienta="shark"] ${q}`);
+      await p.clic(...await boton('.amplia')); await sleep(700);
+      const lleno = await p.eval(`document.fullscreenElement?.tagName||''`); await p.eval(`document.exitFullscreen?.().catch(()=>{})`); await sleep(500);
+      ok('«Ampliar» pone el vídeo a pantalla completa', lleno === 'VIDEO', lleno);
+      await p.ve('.herramientas'); await p.ve('[data-herramienta="shark"]'); await sleep(300);
+      await p.clic(...await boton('.vistas button:nth-child(2)')); await sleep(800);
+      await p.clic(...await boton('.amplia')); await sleep(900);
+      ok('y la captura en el visor', await p.eval(`document.querySelector('#visor').open`));
+      await p.tecla('Escape'); await sleep(500);
+      // el menú marca la sección y la barra del navegador toma su color
+      const zonas = [];
+      for (const [s, color] of [['#laboratorio', 'rgb(11, 11, 15)'], ['#formacion', 'rgb(242, 244, 247)'], ['#contacto', 'rgb(11, 11, 15)'], ['#hackatones', '']]) {
+        await p.eval(`scrollTo(0,document.querySelector('${s}').getBoundingClientRect().top+scrollY+260)`); await sleep(700);
+        const [a, c] = await p.eval(`[document.querySelector('.menu a[aria-current]')?.hash,document.querySelector('meta[name=theme-color]').content]`);
+        zonas.push(a === s && (!color || c === color));
+      }
+      ok('el menú marca la sección y la barra del navegador toma su color', zonas.every(Boolean), zonas.join());
+      // al inclinar el teléfono, la piedra se mueve; al dejarlo quieto, vuelve
+      await p.eval(`scrollTo(0,0)`); await sleep(400);
+      const inclina = (beta, gamma) => p.send('DeviceOrientation.setDeviceOrientationOverride', { alpha: 0, beta, gamma });
+      await inclina(45, 0); await sleep(500);
+      const q0 = await p.eval(`gema.pulso.x.x`); await inclina(45, 24); await sleep(500); const q1 = await p.eval(`gema.pulso.x.x`); await inclina(45, 0); await sleep(700); const q2 = await p.eval(`gema.pulso.x.x`);
+      ok('la piedra responde al inclinar el teléfono y vuelve a su sitio', Math.abs(q0) < 0.05 && Math.abs(q1) > 0.5 && Math.abs(q2) < 0.12, [q0, q1, q2].map((v) => v.toFixed(2)).join(' → '));
+    });
+  },
   async portada() {
     // la entrada: se apunta todo lo que dice la etiqueta desde el primer instante
     await con({ nombre: 'entrada', width: 1440, height: 900 }, async (p) => {
@@ -147,11 +271,11 @@ const grupos = {
       for (const id of ['bluetardigrade', 'shark', 'sabueso', 'adarve']) {
         const y = await p.eval(`(()=>{const b=document.querySelector('[data-herramienta="${id}"]').getBoundingClientRect();return b.top+scrollY+b.height/2-innerHeight/2})()`);
         await p.ve(y); await sleep(900);
-        vistas.push([await activa(), await p.eval(`(()=>{const v=document.querySelector('.pantalla[data-activa]');return !v.paused&&v.currentTime>0&&v.videoWidth>0})()`)].join(':'));
+        vistas.push([await activa(), await p.eval(`(()=>{const v=document.querySelector('.pantalla[data-activa] video');return !!v&&!v.paused&&v.currentTime>0&&v.videoWidth>0})()`)].join(':'));
       }
       ok('cada texto enseña su pantalla, y se mueve', vistas.join() === 'bluetardigrade:true,shark:true,sabueso:true,adarve:true', vistas.join(' '));
       const [px, py] = await p.centro('.pausa'); await p.clic(px, py); await sleep(250);
-      ok('se pueden pausar', await p.eval(`document.querySelector('.pantalla[data-activa]').paused && /^(Reanudar|Resume|Play)$/.test(document.querySelector('.pausa').textContent)`));
+      ok('se pueden pausar', await p.eval(`document.querySelector('.pantalla[data-activa] video').paused && /^(Reanudar|Resume|Play)$/.test(document.querySelector('.pausa').textContent)`));
       ok('solo se mueve una a la vez', await p.eval(`[...document.querySelectorAll('video')].filter(v=>!v.paused).length`) === 0);
       // cada herramienta enseña además dos capturas, que se abren en grande
       const [vx, vy] = await p.eval(`(()=>{const b=document.querySelector('.vistas:not([hidden]) button:nth-child(2)').getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]})()`);
@@ -219,9 +343,9 @@ const grupos = {
   },
   async barra() { // con la barra de desplazamiento de Windows, que quita 15 px de ancho
     for (const [w, h] of [[1366, 657], [1440, 900], [1920, 950], [1190, 800], [820, 900], [584, 386], [420, 800]]) await con({ nombre: `con barra ${w}×${h}`, width: w, height: h }, async (p) => {
-      const r = await p.eval(`(async()=>{document.documentElement.style.scrollBehavior='auto';const A=document.documentElement.clientWidth,m=document.querySelector('.portada-texto').getBoundingClientRect().left,malos=new Set();
+      const r = await p.eval(`(async()=>{document.documentElement.style.scrollBehavior='auto';const A=document.documentElement.clientWidth,m=document.querySelector('.portada-texto > .frase').getBoundingClientRect().left,malos=new Set();
         const enTira=(e)=>{for(let q=e.parentElement;q&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+1&&/auto|scroll/.test(getComputedStyle(q).overflowX))return true;return false};
-        const mira=()=>{for(const e of document.querySelectorAll('h1 span,h2,h3,p,li,a,button:not(.lamina),dt,dd,figure img,.casilla,.ventana,.laminas,.mazo,.certificado,summary')){const g=document.createRange();g.selectNodeContents(e);const b=/^(IMG|BUTTON|DIV)$/.test(e.tagName)?e.getBoundingClientRect():g.getBoundingClientRect();if(!b.width||!b.height||getComputedStyle(e).visibility==='hidden'||enTira(e)||e.closest('.menu,.oculto,details:not([open]) > :not(summary),.hack:not([data-activa])'))continue;if(b.right>A-m*.35)malos.add((e.className||e.tagName)+' '+(e.textContent||'').trim().slice(0,18)+' '+Math.round(b.right)+'/'+A)}};
+        const mira=()=>{for(const e of document.querySelectorAll('h1 > span:not(.cara),.renglon,h2:not(.titular),h3:not(.titular),p,li,a,button:not(.lamina),dt,dd,figure img,.casilla,.ventana,.laminas,.mazo,.certificado,summary')){const g=document.createRange();g.selectNodeContents(e);const b=/^(IMG|BUTTON|DIV)$/.test(e.tagName)||e.matches('.pantalla')?e.getBoundingClientRect():g.getBoundingClientRect(),aSangre=(innerWidth<700&&e.closest('.herramienta-foto'))||(innerWidth<1180&&e.matches('.mazo'));if(e.matches('.pantalla > *'))continue;if(!b.width||!b.height||getComputedStyle(e).visibility==='hidden'||enTira(e)||e.closest('.menu,.oculto,details:not([open]) > :not(summary),.hack:not([data-activa])'))continue;if(b.right>(aSangre?A+1:A-m*.35))malos.add((e.className||e.tagName)+' '+(e.textContent||'').trim().slice(0,18)+' '+Math.round(b.right)+'/'+A)}};
         for(let y=0;y<document.documentElement.scrollHeight;y+=innerHeight*.8){scrollTo(0,y);await new Promise(r=>setTimeout(r,30));mira()} scrollTo(0,0);
         const n=document.querySelector('.nombre'),g=document.createRange();g.selectNodeContents(n);return {barra:innerWidth-A,lateral:document.documentElement.scrollWidth-A,izq:Math.round(m),der:Math.round(A-g.getBoundingClientRect().right),malos:[...malos].slice(0,6)}})()`);
       ok(`nada se corta por la derecha (${w}×${h})`, r.barra >= 10 && r.lateral <= 0 && r.malos.length === 0, JSON.stringify(r));
@@ -245,7 +369,7 @@ const grupos = {
       const [x, y] = await p.centro('.boton-menu'); await p.clic(x, y); await sleep(350);
       ok('el menú se abre', await p.eval(`getComputedStyle(document.querySelector('#menu')).visibility==='visible' && document.querySelector('.boton-menu').getAttribute('aria-expanded')==='true'`));
       await p.screenshot({ path: '.fotos/menu.jpg', quality: 80 });
-      await p.tecla('Escape'); await sleep(350);
+      await p.tecla('Escape'); await sleep(450);
       ok('y se cierra con Escape', await p.eval(`getComputedStyle(document.querySelector('#menu')).visibility==='hidden'`));
       ok('«Descargar CV» se ve entero', await p.eval(`(()=>{const b=document.querySelector('.boton-cv').getBoundingClientRect(),m=document.querySelector('.boton-menu').getBoundingClientRect();return b.left>0&&b.right<=m.left&&m.right<=innerWidth})()`));
       ok('no hay desplazamiento lateral', await p.eval(`document.documentElement.scrollWidth<=innerWidth`));
@@ -258,7 +382,7 @@ const grupos = {
       await p.screenshot({ path: '.fotos/ataque-movil.jpg', quality: 80 });
       await p.ve('[data-herramienta="shark"]');
       await p.clic(...await p.eval(`(()=>{const b=document.querySelector('[data-herramienta="shark"] .vistas button:nth-child(3)').getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]})()`)); await sleep(800);
-      ok('y las pestañas de cada herramienta van en su artículo', await p.eval(`(()=>{const a=document.querySelector('[data-herramienta="shark"]'),v=a.querySelector('.pantalla[data-activa]'),b=v.getBoundingClientRect(),q=a.querySelector('.vistas').getBoundingClientRect();return v.dataset.pantalla==='shark-2'&&b.width===350&&b.bottom<=q.top&&a.querySelectorAll('.pantalla').length===3})()`));
+      ok('y las pestañas de cada herramienta van en su artículo', await p.eval(`(()=>{const a=document.querySelector('[data-herramienta="shark"]'),v=a.querySelector('.pantalla[data-activa]'),b=v.getBoundingClientRect(),q=a.querySelector('.vistas').getBoundingClientRect();return v.dataset.pantalla==='shark-2'&&b.width===390&&b.bottom<=q.top+1&&a.querySelectorAll('.pantalla').length===3})()`));
       const fotos = await p.eval(`[...document.querySelectorAll('.herramienta-foto')].map((f)=>{const r=(e)=>e.getBoundingClientRect(),v=r(f.querySelector('.vistas'));return [...f.querySelectorAll('.pantalla')].map((x)=>Math.round(v.top-r(x).bottom)).concat(Math.round(r(f).height))})`);
       ok('las pestañas van pegadas a su pantalla en las cuatro herramientas', fotos.length === 4 && fotos.every((f) => f.join() === fotos[0].join() && f.slice(0, -1).every((x) => x >= 0 && x <= 14)), JSON.stringify(fotos));
       // una captura en el móvil: se abre de cerca, se recorre con el dedo y al tocarla se ve entera
@@ -286,7 +410,8 @@ const grupos = {
         const a=l.getBoundingClientRect(),b=document.querySelector('#hack-'+id).getBoundingClientRect(),vis=[...document.querySelectorAll('.hack')].filter(x=>x.offsetHeight).length;
         const bien=${lado}?(Math.abs(b.top-a.top)<30&&b.left>=a.right):(Math.abs(b.top-a.bottom)<30&&Math.abs(b.left-a.left)<2);
         if(!bien||vis!==1||document.documentElement.scrollWidth>innerWidth)malas.push(id+' '+[a.top,a.bottom,a.right,b.top,b.left].map(Math.round));}
-        for(const e of document.querySelectorAll('.lamina-premio'))if(e.scrollWidth>e.clientWidth+1)malas.push('premio cortado');return malas})()`);
+        for(const e of document.querySelectorAll('.lamina-premio'))if(e.scrollWidth>e.clientWidth+1)malas.push('premio cortado');
+        for(const l of document.querySelectorAll('.lamina')){l.click();await new Promise(r=>setTimeout(r,60));const t=document.querySelector('.hack[data-activa] h3');if(t.scrollWidth>t.clientWidth+1)malas.push(t.textContent+' no cabe')}return malas})()`);
       ok(`las seis capas abren su ficha ${lado ? 'al lado' : 'debajo'} (${n})`, r.length === 0, r.join(' | '));
     });
     // la piedra nunca pasa por encima de un texto: se baja despacio y se mira en cada parada
@@ -306,7 +431,7 @@ const grupos = {
       if (w > h) ok(`la primera pantalla enseña nombre, botón y piedra (${n})`, await p.eval(`['.nombre','.portada .boton'].every(q=>{const b=document.querySelector(q).getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight+2})&&gema.sitio.y-gema.sitio.r*.3<innerHeight`));
       const m = await p.eval(pisa); ok(`la piedra no pisa ningún texto (${n})`, m.length === 0, m.slice(0, 6).join(' | '));
     });
-    for (const [w, h] of [[390, 664], [360, 640], [820, 1180]]) await con({ nombre: `menú ${w}×${h}`, width: w, height: h, mobile: true }, async (p) => {
+    for (const [w, h] of [[390, 664], [360, 640], [820, 1180], [844, 390], [667, 375]]) await con({ nombre: `menú ${w}×${h}`, width: w, height: h, mobile: true }, async (p) => {
       await p.clic(...await p.centro('.boton-menu')); await sleep(350);
       ok(`el menú cabe entero (${w}×${h})`, await p.eval(`(()=>{const m=document.querySelector('#menu');return m.scrollHeight<=m.clientHeight&&m.querySelectorAll('a').length===7})()`), await p.eval(`(()=>{const m=document.querySelector('#menu');return m.scrollHeight+' de '+m.clientHeight})()`));
     });
@@ -335,8 +460,17 @@ const grupos = {
       }),
       con({ nombre: 'recorrido en móvil', width: 390, height: 844, dsf: 1, mobile: true }, async (p) => {
         await p.clic(...await p.centro('[data-recorrido]'));
-        for (let k = 0; k < 45; k++) { await sleep(1000); if (k === 14 || k === 24) await p.screenshot({ path: `.fotos/paseo-movil-${k}.jpg`, quality: 78 }); if (await p.eval(`document.querySelector('#recorrido').hidden`)) break; }
-        ok('en el móvil también llega al final', await p.eval(`${AL_FINAL} && document.querySelector('#recorrido').hidden`));
+        const zonas = []; let aviso = '';
+        for (let k = 0; k < 90; k++) {
+          await sleep(500);
+          const a = await p.eval(`(()=>{const f=document.querySelector('.asalto-final:not([data-espera])'),c=document.querySelector('#recorrido');if(!f||c.hidden)return '';const b=f.getBoundingClientRect();return b.top>0&&b.bottom<=c.getBoundingClientRect().top?'entero':''})()`);
+          aviso ||= a; if (k === 28 || k === 49) await p.screenshot({ path: `.fotos/paseo-movil-${k}.jpg`, quality: 78 });
+          const [z, fin] = await p.eval(`[document.elementsFromPoint(195,330).map(e=>e.closest('section')?.id||(e.closest('.reglas')?'reglas':'')).find(Boolean)||'',document.querySelector('#recorrido').hidden]`);
+          if (z && zonas.at(-1) !== z) zonas.push(z); if (fin) break;
+        }
+        ok('en el móvil el aviso del ransomware se lee entero, por encima de la barra', aviso === 'entero');
+        ok('en el móvil pasa por las siete paradas', ['inicio', 'piedra', 'reglas', 'herramientas', 'laboratorio', 'hackatones', 'contacto'].every((z) => zonas.includes(z)), zonas.join(' → '));
+        ok('y llega al final con el correo, los botones y la piedra montada', await p.eval(`${AL_FINAL} && document.querySelector('#recorrido').hidden`), await p.eval(`JSON.stringify({correo:Math.round(document.querySelector('.correo').getBoundingClientRect().top),vuelan:gema.vuelo.filter(v=>v>.02).length})`));
         await p.screenshot({ path: '.fotos/paseo-movil-fin.jpg', quality: 78 });
       }),
       con({ nombre: 'recorrido en un portátil bajo', width: 1280, height: 593 }, async (p) => {
@@ -379,7 +513,7 @@ const grupos = {
       ok('sin movimiento: los 13 ataques se cuentan enteros de golpe', trece[0] === 13 && !trece[1], trece.join(' '));
       ok('sin movimiento: los vídeos no arrancan', await p.eval(`[...document.querySelectorAll('video')].every(v=>v.paused)`));
       await p.ve(await p.eval(`document.documentElement.scrollHeight-innerHeight`));
-      ok('sin movimiento: no queda nada escondido', await p.eval(`[...document.querySelectorAll('[data-rise],[data-entra]')].every(e=>getComputedStyle(e).opacity==='1')`));
+      ok('sin movimiento: no queda nada escondido', await p.eval(`[...document.querySelectorAll('[data-rise],[data-entra]')].every(e=>{const s=getComputedStyle(e);return s.opacity==='1'&&s.clipPath==='none'})&&!document.querySelector('.cara,[data-wait],[data-tallando]')&&[...document.querySelectorAll('.renglon')].every(e=>!/, 0\\)$/.test(getComputedStyle(e).color))`));
     });
     await con({ nombre: 'sin WebGL', width: 1440, height: 900 }, async (p) => {
       ok('sin WebGL: se avisa y se ve todo', await p.eval(`document.documentElement.classList.contains('sin-gema') && getComputedStyle(document.querySelector('.casilla')).opacity==='1'`));

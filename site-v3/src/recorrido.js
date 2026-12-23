@@ -17,16 +17,24 @@ export function recorrido(ataque) {
   const sitio = {
     inicio: () => 0,
     piedra: () => { const s = $('#piedra'); return ancho.matches ? arriba(s) + s.offsetHeight - innerHeight * 1.1 : arriba(s) + s.offsetHeight - innerHeight; },
-    reglas: () => { const s = $('.reglas'); return ancho.matches ? arriba(s) + s.offsetHeight - innerHeight * 1.04 : arriba($('.reglas-ataque')) - 16; },
+    reglas: () => { const s = $('.reglas'); return ancho.matches ? arriba(s) + s.offsetHeight - innerHeight * 1.04 : arriba($('.retos')) - 32; }, // el ataque se abre en el sitio de la lista
     herramientas: () => arriba($('.banco')) - innerHeight * (ancho.matches ? 0.06 : 0),
-    laboratorio: () => arriba($('.lab-mapa')) - innerHeight * (ancho.matches ? 0.05 : 0.06),
+    laboratorio: () => (ancho.matches ? arriba($('.lab-mapa')) - innerHeight * 0.05 : arriba($('.hueco-lab')) - innerHeight * 0.32), // en el móvil, con la piedra entera a la vista
     hackatones: () => arriba($('.mazo')) - innerHeight * (ancho.matches ? 0.08 : 0.2),
     contacto: () => Math.min(document.documentElement.scrollHeight - innerHeight, arriba($('#contacto h2')) - innerHeight * 0.07), // con el título a la vista
   };
   const alLlegar = {
-    reglas: () => ataque.ataca('7a2e', { foco: false }),
+    reglas: async (yo) => {
+      await ataque.ataca('7a2e', { foco: false });
+      // en el móvil el ataque no cabe entero encima de la barra: cuando se unen las tres alarmas, sube lo justo para leer el aviso
+      const sobra = $('.asalto-final')?.getBoundingClientRect().bottom - caja.getBoundingClientRect().top + 16;
+      if (yo === vez && !ancho.matches && sobra > 0) baja(scrollY + sobra, 650, yo);
+    },
     herramientas: (yo) => { const f = document.querySelectorAll('.herramienta')[ancho.matches ? 3 : 1]; if (!calm()) baja(ancho.matches ? arriba(f) - innerHeight * 0.3 : arriba(f) - 20, 2500, yo); },
-    hackatones: () => tras(700, () => $('#lam-tinta').click()),
+    // en grande se abre el otro premiado; en el móvil se baja hasta la lista, con los diplomas de Ghostrun y el premio de Tinta a la vez
+    hackatones: (yo) => { if (ancho.matches) tras(700, () => $('#lam-tinta').click()); else tras(700, () => baja(arriba($('#lam-tinta')) - innerHeight * 0.42, 1200, yo)); },
+    // en el móvil el título y la piedra no caben a la vez: después de leerlo, baja hasta que la piedra se monta, con el email todavía arriba
+    contacto: (yo) => { if (!ancho.matches && !calm()) tras(1000, () => baja(arriba($('.correo')) - 24, 1300, yo)); },
   };
 
   function baja(hasta, ms, yo) {

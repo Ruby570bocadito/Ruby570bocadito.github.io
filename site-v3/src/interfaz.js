@@ -30,6 +30,31 @@ export function cabecera() {
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) abre(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && cab.hasAttribute('data-abierto')) { abre(false); boton.focus(); } });
   matchMedia('(min-width: 1180px)').addEventListener('change', () => abre(false));
+  // el enlace de la sección que se está leyendo queda marcado
+  const enlaces = $$('a', menu), partes = new Map(enlaces.map((a) => [document.querySelector(a.hash).closest('section'), a]));
+  const lee = new IntersectionObserver((l) => {
+    for (const e of l) if (e.isIntersecting) for (const a of enlaces) { if (a === partes.get(e.target)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
+  }, { rootMargin: '-42% 0px -57% 0px' });
+  for (const s of [$('#inicio'), $('#piedra'), ...partes.keys()]) lee.observe(s);
+}
+
+/** En el móvil, la barra del navegador toma el color de lo que tiene debajo: papel, zafiro o noche. */
+export function barra() {
+  const meta = $('meta[name="theme-color"]');
+  if (!meta || !matchMedia('(pointer: coarse)').matches) return;
+  let espera = 0, ahora = '';
+  const mira = () => {
+    espera = 0;
+    for (const e of document.elementsFromPoint(innerWidth / 2, 1)) {
+      const color = getComputedStyle(e).backgroundColor;
+      if (!color.startsWith('rgb(')) continue; // transparente o a medias: manda lo de detrás
+      if (color !== ahora) meta.content = ahora = color;
+      return;
+    }
+  };
+  const luego = () => { espera ||= setTimeout(mira, 130); };
+  addEventListener('scroll', luego, { passive: true });
+  $('#cabecera').addEventListener('transitionend', luego); // al abrir o cerrar el menú, y al irse o volver la cabecera
 }
 
 /** El otro idioma se abre por donde se iba leyendo: se apunta la sección y a qué altura, y public/idioma.js vuelve ahí. */
@@ -73,17 +98,17 @@ export function copias() {
  *  artículo lleva las suyas. Solo se mueve el vídeo que se está viendo, y se puede parar. */
 export function pantallas() {
   const ventana = $('.ventana'), mandos = $('.mandos'), textos = $$('.herramienta'), pausa = $('.pausa');
-  const todas = $$('.pantalla'), videos = todas.filter((p) => p.tagName === 'VIDEO'), vistas = $$('.vistas');
+  const todas = $$('.pantalla'), videos = todas.filter((p) => p.firstElementChild.tagName === 'VIDEO'), vistas = $$('.vistas');
   const ancho = matchMedia('(min-width: 1180px)');
   const ve = new Map(textos.map((t) => [t.dataset.herramienta, t.dataset.herramienta])); // qué enseña cada una: su vídeo o una captura
   const cerca = new Set();
   let parado = calm(), activa = '', luego = 0;
 
-  const debe = (v) => !parado && !document.hidden && v.hasAttribute('data-activa') && cerca.has(ancho.matches ? 'ventana' : v.dataset.de);
+  const debe = (p) => !parado && !document.hidden && p.hasAttribute('data-activa') && cerca.has(ancho.matches ? 'ventana' : p.dataset.de);
   function marcha() { // el que entra arranca ya; el que se tapa, para cuando ya no se ve
-    for (const v of videos) if (debe(v)) v.play().catch(() => {});
+    for (const p of videos) if (debe(p)) p.firstElementChild.play().catch(() => {});
     clearTimeout(luego);
-    luego = setTimeout(() => { for (const v of videos) if (!debe(v)) v.pause(); }, parado ? 0 : 700);
+    luego = setTimeout(() => { for (const p of videos) if (!debe(p) && p.firstElementChild !== document.fullscreenElement) p.firstElementChild.pause(); }, parado ? 0 : 700);
   }
   function enseña(marco, nueva) { // marco: las pantallas que comparten sitio
     for (const p of marco) {
@@ -91,7 +116,7 @@ export function pantallas() {
       p.toggleAttribute('data-activa', p === nueva);
       p.inert = p !== nueva;
     }
-    pausa.classList.toggle('sin-uso', ancho.matches && nueva.tagName !== 'VIDEO');
+    pausa.classList.toggle('sin-uso', ancho.matches && !videos.includes(nueva));
     marcha();
   }
   const suya = (id) => todas.find((p) => p.dataset.de === id && p.dataset.pantalla === ve.get(id));
@@ -106,8 +131,10 @@ export function pantallas() {
     for (const t of textos) {
       const id = t.dataset.herramienta, casa = $('.herramienta-foto', t);
       for (const p of todas) if (p.dataset.de === id) (ancho.matches ? ventana : casa).append(p);
+      if (!ancho.matches) casa.append($('.amplia', casa));
       (ancho.matches ? mandos : casa).append(vistas.find((v) => v.dataset.de === id));
     }
+    cerca.clear();
     activa = '';
     if (ancho.matches) { elige(textos[0].dataset.herramienta); return; }
     for (const v of vistas) v.hidden = false;
@@ -122,12 +149,56 @@ export function pantallas() {
     enseña(ancho.matches ? todas : todas.filter((p) => p.dataset.de === id), suya(id));
   });
   const centro = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting && ancho.matches) elige(e.target.dataset.herramienta); }, { rootMargin: '-45% 0px -45% 0px' });
-  const vista = new IntersectionObserver((l) => {
-    for (const e of l) cerca[e.isIntersecting ? 'add' : 'delete'](e.target === ventana ? 'ventana' : e.target.dataset.herramienta);
-    marcha();
-  }, { rootMargin: '0px 0px -12% 0px' });
+  const vista = new IntersectionObserver(([e]) => { cerca[e.isIntersecting ? 'add' : 'delete']('ventana'); marcha(); }, { rootMargin: '0px 0px -12% 0px' });
   vista.observe(ventana);
-  for (const t of textos) { centro.observe(t); vista.observe(t); }
+  for (const t of textos) centro.observe(t);
+
+  // en el móvil las herramientas son un mazo: cada carta tapa a la anterior. Solo cuenta la pantalla que de verdad se ve
+  let pide = 0;
+  const destapadas = () => {
+    pide = 0;
+    if (ancho.matches) return;
+    const cajas = textos.map((t) => $('.herramienta-foto', t).getBoundingClientRect()), arribas = textos.map((t) => t.getBoundingClientRect().top);
+    const antes = [...cerca].join();
+    textos.forEach((t, i) => {
+      const seVe = Math.min(innerHeight, cajas[i].bottom, arribas[i + 1] ?? Infinity) - Math.max(0, cajas[i].top);
+      cerca[seVe > innerHeight * 0.14 ? 'add' : 'delete'](t.dataset.herramienta);
+    });
+    if ([...cerca].join() !== antes) marcha();
+  };
+  addEventListener('scroll', () => { pide ||= requestAnimationFrame(destapadas); }, { passive: true });
+  const altos = new ResizeObserver((l) => { for (const { target } of l) target.style.setProperty('--alto', `${target.offsetHeight}px`); destapadas(); });
+  for (const t of textos) altos.observe(t);
+  // quien va con el teclado y vuelve a una carta tapada: las de encima se apartan. Para saber cuánto hay que subir
+  // se mira dónde caería la siguiente si ninguna carta se quedara pegada
+  const suelta = (t) => {
+    for (const x of textos) x.style.position = 'static';
+    const y = t.getBoundingClientRect().top;
+    for (const x of textos) x.style.position = '';
+    return y;
+  };
+  textos.forEach((t, i) => t.addEventListener('focusin', (e) => {
+    if (ancho.matches || !e.target.matches(':focus-visible')) return;
+    const sigue = textos[i + 1] ? suelta(textos[i + 1]) : Infinity;
+    if (sigue < e.target.getBoundingClientRect().bottom + 40) scrollBy({ top: sigue - innerHeight, behavior: 'instant' });
+    const { top } = e.target.getBoundingClientRect();
+    if (top < 90) scrollBy({ top: top - 120, behavior: 'instant' });
+  }));
+
+  /** En grande: una captura se abre en el visor; un vídeo, a pantalla completa y tumbado si el móvil deja. */
+  function amplia(p) {
+    if (!videos.includes(p)) { p.click(); return; }
+    const v = p.firstElementChild;
+    v.play().catch(() => {});
+    if (v.requestFullscreen) v.requestFullscreen().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+    else v.webkitEnterFullscreen?.();
+  }
+  for (const t of textos) t.addEventListener('click', (e) => {
+    if (ancho.matches) return;
+    if (e.target.closest('.amplia')) amplia($('.pantalla[data-activa]', t));
+    else if (e.target.matches('video')) amplia(e.target.parentNode);
+  });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) marcha(); });
   const rotulo = () => { pausa.textContent = parado ? pausa.dataset.reanudar : pausa.dataset.pausar; };
   pausa.addEventListener('click', () => { parado = !parado; rotulo(); marcha(); });
   onCalm(() => { parado = calm(); rotulo(); marcha(); });

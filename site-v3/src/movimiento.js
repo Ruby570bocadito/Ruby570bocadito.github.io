@@ -121,7 +121,7 @@ export function cssSpring(k, c, points = 34) {
  *  Una parte solo se esconde cuando falta menos de una pantalla para verla: lo que está más abajo, o a lo que se llega
  *  de un salto, está siempre puesto; y sin JavaScript o con movimiento reducido no se esconde nada. (Para una captura de
  *  la página entera, recórrela antes o pide movimiento reducido.) */
-export function rises(root = document) {
+export function rises(root = document, { alEntrar } = {}) {
   if (calm()) return () => {};
   const parts = [...root.querySelectorAll('[data-rise]:not([data-in])')];
   const near = new IntersectionObserver((list) => {
@@ -135,6 +135,7 @@ export function rises(root = document) {
       if (!isIntersecting) continue;
       near.unobserve(target);
       view.unobserve(target);
+      if (target.hasAttribute('data-wait')) alEntrar?.(target);
       target.setAttribute('data-in', '');
       target.removeAttribute('data-wait');
     }
